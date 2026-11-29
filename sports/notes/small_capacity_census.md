@@ -501,3 +501,10 @@ field, n_flags = null, ck_blocked = true; new test). Day 2 logged: mtgjson_date 
 mtgjson_date values; the judge moves to the 7th distinct date (~12-01/02). The spot-check gate needs NAMES: before judging,
 name the signal rows another way (MTGJSON AllIdentifiers uuid -> name/set/number, or Scryfall search by price as in
 results/small_capacity_census/scripts/mtg_resolve.py); CK buy quantities must then be read in a real browser by a person.
+
+**2026-11-29 (lead): naming restored in SIGNAL-ONLY mode.** The scanner names every signal row from MTGJSON ids
+(AllPrintingsCSVFiles bundle -> cached uuid map ~/.claude/quant-sports/data/mc1/uuid_names.json.gz, 116,137 cards, rebuilt
+weekly; 0 rows missing name/set/number on the real bundle), applies the pre-1995 / Reserved List exclusions, and links each row
+to TCGplayer (product id, NM/English/printing filters) and Card Kingdom (MTGJSON redirect). n_flags stays null (CK qty
+unknown); the spot-check sample is drawn from named non-excluded rows. 11-28 run: n_signal 21, named 21, 4 pre-1995 excluded.
+Primary bar unchanged (median n_signal >= 15 over 7 distinct mtgjson dates; so far 19/18/18/21). Judge ~12-01/02.

@@ -247,3 +247,82 @@ def test_ck_blocked_degrades_to_signal_only(tmp_path, inputs):
     rep = json.loads((out / f"{D}.json").read_text())
     assert rep["summary"]["ck_blocked"] is True and any("SIGNAL-ONLY" in w for w in rep["summary"]["warnings"])
     assert rep["flags"] == []
+
+
+def _names_bundle(path, uuids):
+    """Tiny AllPrintingsCSVFiles-shaped tar.xz: one card per uuid (first one pre-1995, second Reserved List)."""
+    import io
+    import tarfile
+    files = {
+        "sets.csv": "code,name,releaseDate\nOLD,Old Set,1994-06-01\nNEW,New Set,2024-01-01\n",
+        "cardIdentifiers.csv": "uuid,tcgplayerProductId\n" + "".join(f"{u},{1000 + i}\n" for i, u in enumerate(uuids)),
+        "cardPurchaseUrls.csv": "uuid,cardKingdom,cardKingdomFoil\n" + "".join(
+            f"{u},https://mtgjson.com/links/ck{i},https://mtgjson.com/links/ckf{i}\n" for i, u in enumerate(uuids)),
+        "cards.csv": "uuid,name,setCode,number,isReserved\n" + "".join(
+            f"{u},Card {i},{'OLD' if i == 0 else 'NEW'},{i + 1},{'True' if i == 1 else 'False'}\n"
+            for i, u in enumerate(uuids)),
+    }
+    with tarfile.open(path, "w:xz") as t:
+        for n, txt in files.items():
+            b = txt.encode()
+            ti = tarfile.TarInfo(f"AllPrintingsCSVFiles/{n}")
+            ti.size = len(b)
+            t.addfile(ti, io.BytesIO(b))
+
+
+def test_ck_blocked_names_signal_rows_from_mtgjson(tmp_path, inputs, monkeypatch):
+    mj, ck, out = inputs
+    monkeypatch.setattr(M, "NAMES_MIN_CARDS", 1)
+    uuids = sorted({c["uuid"] for c in M.signal_candidates(MJ)})
+    assert len(uuids) >= 3
+    bundle = tmp_path / "bundle.tar.xz"
+    _names_bundle(bundle, uuids)
+
+    def dl(url, dest, headers=None):
+        if "AllPricesToday" in url:
+            dest.write_bytes(mj.read_bytes())
+        elif "AllPrintingsCSVFiles" in url:
+            dest.write_bytes(bundle.read_bytes())
+        else:
+            raise M.NetError("HTTPError 403: 'Forbidden'")
+
+    assert M.main(["--out", str(out), "--date", D], dl=dl, post=lambda ids: {}) == 0
+    rep = json.loads((out / f"{D}.json").read_text())
+    named = rep["named_signal"]
+    s = rep["summary"]
+    assert s["n_flags"] is None and s["n_named"] == len(named) > 0
+    by = {x["mtgjson_uuid"]: x for x in named}
+    assert by[uuids[0]]["excluded"] == ["pre1995"] and by[uuids[1]]["excluded"] == ["reserved_list"]
+    ok = [x for x in named if not x["excluded"]]
+    assert s["n_named_ok"] == len(ok) and len(rep["spot_sample"]) == min(M.SAMPLE_N, len(ok))
+    x = by[uuids[2]]
+    assert "tcgplayer.com/product/1002" in x["tcg_url"]
+    assert x["ck_url"].endswith("ckf2" if x["foil"] else "ck2")
+    md = (out / f"{D}.md").read_text()
+    assert "named from MTGJSON" in md and "Card 2" in md
+    line = json.loads((out / "daily.jsonl").read_text().splitlines()[-1])
+    assert line["ck_blocked"] is True and line["n_named"] == len(named)
+    # second run reuses the cache (no bundle download)
+    seen = []
+
+    def dl2(url, dest, headers=None):
+        seen.append(url)
+        dl(url, dest, headers)
+
+    assert M.main(["--out", str(out), "--date", D], dl=dl2, post=lambda ids: {}) == 0
+    assert not any("AllPrintingsCSVFiles" in u for u in seen)
+
+
+def test_name_map_failure_never_breaks_the_count(tmp_path, inputs):
+    mj, ck, out = inputs
+
+    def dl(url, dest, headers=None):
+        if "AllPricesToday" in url:
+            dest.write_bytes(mj.read_bytes())
+        else:
+            raise M.NetError("offline")
+
+    assert M.main(["--out", str(out), "--date", D], dl=dl, post=lambda ids: {}) == 0
+    rep = json.loads((out / f"{D}.json").read_text())
+    assert rep["named_signal"] == [] and rep["summary"]["n_signal"] > 0
+    assert any("name map unavailable" in w for w in rep["summary"]["warnings"])

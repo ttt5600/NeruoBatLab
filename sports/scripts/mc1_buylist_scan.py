@@ -165,6 +165,100 @@ def tcg_url(s: dict, foil: bool) -> str:
         {"q": s.get("name") or "", "productLineName": "magic"})
 
 
+NAMES_URL = "https://mtgjson.com/api/v5/AllPrintingsCSVFiles.tar.xz"   # ~110 MB; only fetched in SIGNAL-ONLY mode
+NAMES_MAX_AGE_DAYS = 7
+NAMES_MIN_CARDS = 50000    # a full bundle has ~110k uuids; fewer = partial download
+
+
+def build_name_map(tar_path: Path) -> dict:
+    """MTGJSON AllPrintingsCSVFiles bundle -> {uuid: {name, set, set_name, number, released, reserved, tcgplayer_id,
+    ck_link, ck_foil_link}} (streamed member by member; only the columns we need are kept)."""
+    import codecs
+    import csv
+    import tarfile
+    sets, tcg, links, cards = {}, {}, {}, {}
+    with tarfile.open(tar_path, "r|xz") as t:
+        for m in t:
+            base = m.name.rsplit("/", 1)[-1]
+            if base not in ("sets.csv", "cardIdentifiers.csv", "cardPurchaseUrls.csv", "cards.csv"):
+                continue
+            # stream mode ('r|xz') files are not seekable, so TextIOWrapper refuses them; csv handles quoted newlines
+            # across the decoded line iterator itself
+            rows = csv.DictReader(codecs.iterdecode(t.extractfile(m), "utf-8"))
+            if base == "sets.csv":
+                sets = {r["code"]: (r.get("name"), r.get("releaseDate")) for r in rows}
+            elif base == "cardIdentifiers.csv":
+                tcg = {r["uuid"]: r.get("tcgplayerProductId") or None for r in rows}
+            elif base == "cardPurchaseUrls.csv":
+                links = {r["uuid"]: (r.get("cardKingdom") or None, r.get("cardKingdomFoil") or None) for r in rows}
+            else:
+                cards = {r["uuid"]: (r.get("name"), r.get("setCode"), r.get("number"),
+                                     (r.get("isReserved") or "").lower() == "true") for r in rows}
+    out = {}
+    for u, (name, sc, num, res) in cards.items():
+        sn, rel = sets.get(sc, (None, None))
+        ck, ckf = links.get(u, (None, None))
+        out[u] = dict(name=name, set=sc, set_name=sn, number=num, released=rel, reserved=res,
+                      tcgplayer_id=tcg.get(u), ck_link=ck, ck_foil_link=ckf)
+    return out
+
+
+def load_name_map(cache: Path, dl=None, now: dt.datetime | None = None) -> tuple[dict, str | None]:
+    """Cached uuid -> names map; rebuilt from MTGJSON when missing or older than NAMES_MAX_AGE_DAYS.
+    Returns (map, warning). A failed rebuild falls back to a stale cache (warning) or {} (warning); never raises."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    old = None
+    if cache.exists():
+        try:
+            with gzip.open(cache, "rt") as fh:
+                old = json.load(fh)
+            age = now - dt.datetime.fromisoformat(old["built_utc"])
+            if age < dt.timedelta(days=NAMES_MAX_AGE_DAYS):
+                return old["map"], None
+        except (OSError, ValueError, KeyError):
+            old = None
+    tmp = Path(tempfile.mkdtemp(prefix="mc1_names_"))
+    try:
+        p = tmp / "AllPrintingsCSVFiles.tar.xz"
+        (dl or download)(NAMES_URL, p)
+        m = build_name_map(p)
+        if len(m) < NAMES_MIN_CARDS:
+            raise NetError(f"name map has only {len(m)} cards")
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        part = cache.with_suffix(".part")
+        with gzip.open(part, "wt") as fh:
+            json.dump(dict(built_utc=now.isoformat(timespec="seconds"), source=NAMES_URL, map=m), fh)
+        part.replace(cache)
+        return m, None
+    except Exception as e:  # noqa: BLE001 - naming is best-effort; the n_signal count never depends on it
+        if old:
+            return old["map"], f"name map rebuild failed ({e!r:.120}); using cache from {old.get('built_utc')}"
+        return {}, f"name map unavailable ({e!r:.120}); signal rows unnamed"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def name_signal(cands: list[dict], names: dict) -> list[dict]:
+    """SIGNAL-ONLY naming from MTGJSON ids (CK API blocked): every signal row becomes spot-checkable. CK qty_buying is
+    unknown here, so these rows are NOT flags; exclusions (pre-1995, Reserved List) are applied as in resolve()."""
+    out = []
+    for c in cands:
+        s = names.get(c["uuid"])
+        if not s:
+            continue
+        why = (["pre1995"] if (s.get("released") or "9999") < PRE_CUTOFF else []) + \
+              (["reserved_list"] if s.get("reserved") else [])
+        out.append(dict(name=s["name"], set=s["set"], set_name=s["set_name"], number=s["number"], foil=c["foil"],
+                        released=s.get("released"), reserved=bool(s.get("reserved")),
+                        tcg_price=c["tcg"], tcg_url=tcg_url(s, c["foil"]), manapool_price=c["mp"],
+                        buy_price=c["price"], max_ok_price=max_ok_price(c["ck_buy"]), ck_buy_nm_cash=c["ck_buy"],
+                        ck_url=(s.get("ck_foil_link") if c["foil"] else s.get("ck_link")) or
+                        CK_BASE + "catalog/search?" + urllib.parse.urlencode({"search": "header", "filter[name]": s["name"] or ""}),
+                        mtgjson_uuid=c["uuid"], cost=c["cost"], net=c["net"], excluded=why))
+    out.sort(key=lambda x: (-x["net"], x["name"] or ""))
+    return out
+
+
 def max_ok_price(ck_buy: float) -> float:
     """Highest listing price (with the $1 ship assumption) that still nets >= MARGIN."""
     return round((ck_buy - SHIP - MARGIN) / (1 + TAX), 2)
@@ -274,14 +368,28 @@ def render_md(report: dict) -> str:
     L += ["", "Columns: *price used* = max(TCGplayer, Manapool), what the net assumes you pay; *max OK price* = highest "
           "listing price (with $1 shipping) that still nets >= $3. TCGplayer links open the product filtered to "
           "English / Near Mint / the right printing; card names link to Scryfall (it also lists other shops).", ""]
+    named = report.get("named_signal") or []
+    if named:
+        L += ["## Signal rows named from MTGJSON (SIGNAL-ONLY: CK API blocked, so CK qty_buying is unknown)", "",
+              "| # | card | set (number) | finish | TCGplayer | Manapool | price used | max OK price | CK NM cash buy | net/copy | excluded |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for i, x in enumerate(named, 1):
+            L.append(f"| {i} | {x['name']} | {x['set_name']} ({(x['set'] or '').upper()} #{x['number']}) | "
+                     f"{'foil' if x['foil'] else 'nonfoil'} | [{_money(x['tcg_price'])}]({x['tcg_url']}) | "
+                     f"{_money(x['manapool_price'])} | {_money(x['buy_price'])} | {_money(x['max_ok_price'])} | "
+                     f"[{_money(x['ck_buy_nm_cash'])}]({x['ck_url']}) | {_money(x['net'])} | {', '.join(x['excluded']) or '-'} |")
+        L += ["", "CK links go through MTGJSON's redirect to the card's Card Kingdom page; check the buylist price AND that "
+              "CK is still buying (qty) there by hand.", ""]
+    pool = flags if flags else [x for x in named if not x["excluded"]]
     samp = report.get("spot_sample") or []
-    L += [f"## Spot-check sample ({len(samp)} random flags, seed = date)", "",
+    L += [f"## Spot-check sample ({len(samp)} random {'flags' if flags else 'named signal rows'}, seed = date)", "",
           "For each card: open the TCGplayer link (or Manapool), find the cheapest NEAR MINT English listing in the "
           "right printing, add the seller's shipping. Confirmed iff listing price <= *price used* AND "
           "CK buy - (price x 1.0925 + seller shipping) >= $3. Record price, shipping, seller and a yes/no.", ""]
     for i in samp:
-        x = flags[i]
-        L.append(f"- [ ] #{i + 1} {x['name']} -- {x['set_name']} #{x['number']} {'foil' if x['foil'] else 'nonfoil'}: "
+        x = pool[i]
+        no = i + 1 if flags else named.index(x) + 1     # the row number in the table above
+        L.append(f"- [ ] #{no} {x['name']} -- {x['set_name']} #{x['number']} {'foil' if x['foil'] else 'nonfoil'}: "
                  f"price used {_money(x['buy_price'])}, CK buy {_money(x['ck_buy_nm_cash'])} -> found NM $____ + ship "
                  f"$____ -> net $____  ({x['tcg_url']})")
     L.append("")
@@ -302,6 +410,9 @@ def write_outputs(report: dict, out: Path) -> dict:
     line = {k: report["summary"][k] for k in ("date", "n_flags", "net_1copy", "net_fullqty", "cost_1copy",
                                               "cost_fullqty", "units_fullqty", "n_signal", "n_unresolved",
                                               "mtgjson_date", "ck_created_at", "run_utc")}
+    for k in ("ck_blocked", "n_named", "n_named_ok"):
+        if k in report["summary"]:
+            line[k] = report["summary"][k]
     with open(out / "daily.jsonl", "a") as fh:
         fh.write(json.dumps(line) + "\n")
     return line
@@ -446,11 +557,20 @@ def main(argv=None, *, dl=download, post=scry_post) -> int:
                   warnings=warnings,
                   assumptions=dict(tax=TAX, ship_per_card=SHIP, margin=MARGIN, price_cap=PRICE_CAP,
                                    pre_cutoff=PRE_CUTOFF))
+    named = []
+    if ck_blocked:
+        names, nw = load_name_map(Path(a.out).expanduser() / "uuid_names.json.gz", dl=dl)
+        if nw:
+            warnings.append(nw)
+        named = name_signal(cands, names)
     summary = summarize(date, res, len(cands), stamps)
     if ck_blocked:
-        summary["n_flags"] = None   # not "0 flags": naming was impossible, the count is unknown
-    report = dict(summary=summary, flags=res["flags"], spot_sample=spot_sample(date, res["flags"]),
-                  unresolved=res["unresolved"], excluded=res["excluded"])
+        summary["n_flags"] = None   # not "0 flags": CK qty unknown, so nothing qualifies as a flag
+        summary["n_named"] = len(named)
+        summary["n_named_ok"] = sum(not x["excluded"] for x in named)
+    pool = res["flags"] if res["flags"] else [x for x in named if not x["excluded"]]
+    report = dict(summary=summary, flags=res["flags"], spot_sample=spot_sample(date, pool),
+                  unresolved=res["unresolved"], excluded=res["excluded"], named_signal=named)
     line = write_outputs(report, Path(a.out).expanduser())
     print("mc1:", json.dumps(line))
     for x in res["flags"]:
