@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-11-29 ~01:00Z (session 11-19..29; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-01 ~00:30Z (session 11-19..12-01; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -9,6 +9,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
   $343.65 -> step-3 gate ($370) short by $26.35. Deposit ~$30 -> apply the pre-registered SIZING_RULE step-3 diff.
 - STEP 3 APPLIED 11-27 23:54Z by the user (48 ct at c >= .97; bankroll 448; SIZING_RULE.md 'STEP 3 APPLIED'). Revert to 24 if
   orig7 live P&L <= -$15.12 (baseline +$29.76 @ 68 settled, data/step3.json). First 48-ct orders tonight ~04-06Z. Next step >= 12-11.
+- **12-01 OUTAGE: ALL KALSHI BOTS OFFLINE since ~11-28 06:03Z (last live order).** The Mac is in Taiwan (TZ Asia/Taipei; resolver
+  168.95.1.1 = HiNet). HiNet DNS RPZ-blocks kalshi.com / api.elections.kalshi.com -> 182.173.0.181, self-signed cert CN
+  'rpz10-landing' -> every call SSLError. 1.1.1.1 returns the real CloudFront IPs. Other venues/NWS resolve. NOT bypassed (local
+  gambling block + Kalshi terms): user decides -> wait for a US network (bots resume by themselves) or move bots to a US VPS.
+  Open positions settle on Kalshi's side; nothing at risk except missed nights. Usage 65% weekly at 00:20Z -> no agents till reset.
 - 11-29: L40b (non-weather LIP paper) FINAL KILL (rewards ~= adverse fills); quant-lip-paper-b unloaded. MC1 naming restored
   (MTGJSON uuid map; 11-28: 21 signal rows named, links for the spot-check). KFG1 forward 10 settled / 8 won.
 - 11-28 03:03Z first step-3 night: NY 19 ct (maker q .96 < .97 band), MIA 29 ct (cut by $150 OPEN cap; prior day's ~$103 still open),

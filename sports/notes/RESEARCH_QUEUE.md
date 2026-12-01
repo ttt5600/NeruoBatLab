@@ -38,6 +38,10 @@ orders; money changes stay with the user.
 - wx_bot_flow -- replicate open-source KXHIGH retail bots; is their flow the longshot YES E4 sells? (notes/wx_bot_flow.md)  [DONE 11-24: dead; flow not identifiable, bot brackets fair]
 
 ## Next up (priority order)
+0. (12-01, user 'gotta scale, find more') after Kalshi access returns + usage reset (~12-04): (a) E4 PORT -- the E4 maker
+   recipe on venues with their OWN books and 0 maker fee (PM US, Gemini Predictions, ForecastEx, DK Predictions, Fanatics) +
+   Kalshi weather series not in orig7/X1; (b) the UNTESTED arb cells in LEARNINGS rows 269: Novig (no taker fee pre-game)
+   vs Kalshi, DK Predictions / Fanatics vs Kalshi, props/totals -- SAME-INSTANT quotes only (minute-bar artefact lesson).
 1. K-NFL/K50-NFL/K1 forward scoring after Sunday's games (judge on CLV vs Kalshi's own strike, not ROI).
 2. Information edges (the only lever left given execution cost): late news timing (news_lag), goalie confirmations
    (NHL), weather updates for NFL totals between model runs, official injury designations.
