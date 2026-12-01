@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-01 ~00:30Z (session 11-19..12-01; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-01 ~16:45Z (session 11-19..12-01; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -9,7 +9,13 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
   $343.65 -> step-3 gate ($370) short by $26.35. Deposit ~$30 -> apply the pre-registered SIZING_RULE step-3 diff.
 - STEP 3 APPLIED 11-27 23:54Z by the user (48 ct at c >= .97; bankroll 448; SIZING_RULE.md 'STEP 3 APPLIED'). Revert to 24 if
   orig7 live P&L <= -$15.12 (baseline +$29.76 @ 68 settled, data/step3.json). First 48-ct orders tonight ~04-06Z. Next step >= 12-11.
-- **12-01 OUTAGE: ALL KALSHI BOTS OFFLINE since ~11-28 06:03Z (last live order).** The Mac is in Taiwan (TZ Asia/Taipei; resolver
+- 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
+  /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
+  12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- STEP 3b PRE-REGISTERED (SIZING_RULE 'STEP 3b'): day/open env caps 150 -> 300 (37.5% x B binds), gate bankroll >= $750
+  (now $452, short ~$298 -> user deposit), then USER runs: cd ~/.claude/quant-kalshi && .venv/bin/python
+  <repo>/sports/scripts/step3_apply.py --step 3b --go. Usage 74% weekly (reset 12-04 12Z) -> research agents after reset.
+- (history) **12-01 OUTAGE: ALL KALSHI BOTS OFFLINE since ~11-28 06:03Z (last live order).** The Mac is in Taiwan (TZ Asia/Taipei; resolver
   168.95.1.1 = HiNet). HiNet DNS RPZ-blocks kalshi.com / api.elections.kalshi.com -> 182.173.0.181, self-signed cert CN
   'rpz10-landing' -> every call SSLError. 1.1.1.1 returns the real CloudFront IPs. Other venues/NWS resolve. NOT bypassed (local
   gambling block + Kalshi terms): user decides -> wait for a US network (bots resume by themselves) or move bots to a US VPS.

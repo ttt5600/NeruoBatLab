@@ -138,3 +138,17 @@ the $150 OPEN cap: open $149.84 after). 3 more orig7 + 7 X1 picks skip_cap. Mech
 "3 orders/night" assumed in the pre-registration. Raising KALSHI_MAX_OPEN_USD = raise_caps = human gate and a NEW step
 (not part of step 3); recommendation: keep 150 until >= 2 weeks at 48. Loss-stop interplay: one 48-ct loss (~$47) ~= the
 weekly stop (7 d net <= -10% of B = -$44.80 -> KILL file, user removes) ~= the step-3 revert line (-$44.88 since step).
+
+## STEP 3b PRE-REGISTERED 2026-12-01 (user 12-01: "gotta scale then") -- more orders per night, same order size
+- Change: KALSHI_MAX_DAILY_USD and KALSHI_MAX_OPEN_USD 150 -> 300 (env ceilings). The existing 37.5%-of-bankroll rule
+  (NIGHT_FRAC, caps()) then binds: at B = $750 day/open = $281. Order size unchanged (48 ct; ORIG7_FRAC rescaled so the order
+  cap stays $49.60). Why: two nights share the open cap (first step-3 night), so $150 allows ~1.5 full orig7 orders/night;
+  12-01 night: today $149.48 / open $149.48, both at the cap.
+- Gate (checked by `step3_apply.py --step 3b`): live bankroll (balance + open exposure) >= $750; no KILL file; orig7 live P&L
+  above the step-3 revert line (-$15.12). Applied by the USER (raise_caps = human gate). The earlier "keep 150 >= 2 weeks"
+  recommendation is superseded: 3b does not change order size or depth per order, and the user asked to scale.
+- Expected (arithmetic, not a test): ~2.5 full orig7 orders/night instead of ~1.5 (X1 takes ~$25-30/night of the same caps).
+  Per-loss size unchanged (~$47); at B = $750 the weekly stop is -$75, so one loss no longer fires the KILL.
+- Revert: caps back to 150/150 (backup .env.bak-<date>-preStep3b) if orig7 live P&L falls >= 10% of the step bankroll below
+  the baseline the script writes to data/step3b.json. Step-3 revert rule stays in force.
+- Status 12-01 16:40Z: bankroll $452.35, short $297.65. orig7 live 73 settled, +$33.20 (5 settled since step 3, all won).

@@ -7,6 +7,7 @@ rewrites ~/.claude/quant-kalshi/.env (backup first). The user asked for it on 11
   cd ~/.claude/quant-kalshi && .venv/bin/python <repo>/sports/scripts/step3_apply.py          # check only, prints the diff
   cd ~/.claude/quant-kalshi && .venv/bin/python <repo>/sports/scripts/step3_apply.py --go     # back up + apply
   ... step3_apply.py --wait 960   # poll every 5 min for up to 960 min; exit 0 as soon as the gate is met (no apply)
+  ... step3_apply.py --step 3b [--go]   # day/open caps 150 -> 300 once bankroll >= $750 (SIZING_RULE 'STEP 3b')
 
 Revert rule (pre-registered): back to 24 ct if orig-7 loses >= 10% of the step bankroll after the step; the baseline is
 written to data/step3.json at apply time.
@@ -25,8 +26,17 @@ DEPLOY = Path.home() / ".claude" / "quant-kalshi"
 sys.path.insert(0, str(DEPLOY / "scripts"))
 import kalshi_exec as kx  # noqa: E402
 
-GATE = 370.0
-NEW = {"KALSHI_PRICE_BAND_CAPS": "0.97:48,0:19", "KALSHI_MAX_CONTRACTS": "48", "KALSHI_MAX_ORDER_USD": "49.60"}
+# step "3" (applied 2026-11-27): 24 -> 48 ct. step "3b" (pre-registered 2026-12-01, SIZING_RULE.md 'STEP 3b'): day/open env
+# caps 150 -> 300 so the existing 37.5%-of-bankroll rule (NIGHT_FRAC) binds instead of the flat $150 (two nights overlap in
+# the open cap). Order size unchanged. Gate = bankroll >= $750 (0.375 x 750 = $281), no KILL, step 3 not in revert.
+STEPS = {
+    "3": dict(gate=370.0, new={"KALSHI_PRICE_BAND_CAPS": "0.97:48,0:19", "KALSHI_MAX_CONTRACTS": "48",
+                               "KALSHI_MAX_ORDER_USD": "49.60"}, state="step3.json", tag="preStep3"),
+    "3b": dict(gate=750.0, new={"KALSHI_MAX_DAILY_USD": "300", "KALSHI_MAX_OPEN_USD": "300"}, state="step3b.json", tag="preStep3b"),
+}
+STEP = sys.argv[sys.argv.index("--step") + 1] if "--step" in sys.argv else "3"
+GATE = STEPS[STEP]["gate"]
+NEW = STEPS[STEP]["new"]
 
 
 def bankroll(c) -> tuple[float, float]:
@@ -41,6 +51,17 @@ def orig7_live_settles() -> list[float]:
     cohort = {r["ticker"]: r.get("cohort") for r in rows if r.get("event") == "order" and r.get("mode") == "live"}
     return [float(r.get("pnl") or 0) for r in rows
             if r.get("event") == "settle" and r.get("mode") == "live" and cohort.get(r.get("ticker")) == "orig7"]
+
+
+def blockers() -> list[str]:
+    """Reasons to refuse the step even when the bankroll gate is met."""
+    out = [f"KILL file present: {p}" for p in (DEPLOY / "KILL",) if p.exists()]
+    if STEP == "3b":
+        s3 = json.loads((DEPLOY / "data" / "step3.json").read_text())
+        now, line = sum(orig7_live_settles()), s3["orig7_live_pnl_at_step"] - s3["revert_if_orig7_loss_usd"]
+        if now <= line:
+            out.append(f"orig7 live P&L {now:.2f} <= step-3 revert line {line:.2f}: revert step 3, do not raise caps")
+    return out
 
 
 def new_env(text: str, br: float) -> str:
@@ -83,6 +104,9 @@ def main() -> int:
     if br < GATE:
         print(f"NOT MET: short by {GATE - br:.2f}; nothing changed")
         return 1
+    if blockers():
+        print("REFUSED:", "; ".join(blockers()))
+        return 1
     envp = DEPLOY / ".env"
     old = envp.read_text()
     new = new_env(old, br)
@@ -93,17 +117,17 @@ def main() -> int:
         print("check only (pass --go to back up and apply)")
         return 0
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    bak = DEPLOY / f".env.bak-{stamp}-preStep3"
+    bak = DEPLOY / f".env.bak-{stamp}-{STEPS[STEP]['tag']}"
     shutil.copy2(envp, bak)
     tmp = envp.with_suffix(".tmp")
     tmp.write_text(new)
     tmp.replace(envp)
     settles = orig7_live_settles()
-    (DEPLOY / "data" / "step3.json").write_text(json.dumps(dict(
-        applied_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), bankroll=round(br, 2),
+    (DEPLOY / "data" / STEPS[STEP]["state"]).write_text(json.dumps(dict(
+        step=STEP, applied_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), bankroll=round(br, 2),
         revert_if_orig7_loss_usd=round(0.10 * br, 2), orig7_live_pnl_at_step=round(sum(settles), 2),
         orig7_live_settled_at_step=len(settles), backup=str(bak)), indent=1))
-    print(f"APPLIED; backup {bak}; revert baseline data/step3.json")
+    print(f"APPLIED step {STEP}; backup {bak}; revert baseline data/{STEPS[STEP]['state']}")
     return 0
 
 
