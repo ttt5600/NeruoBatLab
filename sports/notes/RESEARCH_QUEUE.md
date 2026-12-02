@@ -42,6 +42,9 @@ orders; money changes stay with the user.
    recipe on venues with their OWN books and 0 maker fee (PM US, Gemini Predictions, ForecastEx, DK Predictions, Fanatics) +
    Kalshi weather series not in orig7/X1; (b) the UNTESTED arb cells in LEARNINGS rows 269: Novig (no taker fee pre-game)
    vs Kalshi, DK Predictions / Fanatics vs Kalshi, props/totals -- SAME-INSTANT quotes only (minute-bar artefact lesson).
+   (c) LLM1 (pre-registered notes/prereg_LLM1_thin_markets.md): mbot forecaster vs thin non-weather Kalshi markets, forward
+   paper only. (d) prior-art sweep: ML trading competition winners (Jane Street, Optiver, G-Research, Numerai) + LLM-vs-market
+   forecasting papers -> what transfers to a ~$1k account; output notes/ml_prior_art.md.
 1. K-NFL/K50-NFL/K1 forward scoring after Sunday's games (judge on CLV vs Kalshi's own strike, not ROI).
 2. Information edges (the only lever left given execution cost): late news timing (news_lag), goalie confirmations
    (NHL), weather updates for NFL totals between model runs, official injury designations.
