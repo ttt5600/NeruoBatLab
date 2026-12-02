@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-01 ~16:45Z (session 11-19..12-01; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-02 ~18:00Z (session 11-19..12-02; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,7 +12,10 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
-- STEP 3b PRE-REGISTERED (SIZING_RULE 'STEP 3b'): day/open env caps 150 -> 300 (37.5% x B binds), gate bankroll >= $750
+- STEP 3b APPLIED 12-02 17:54Z on the user's order, bankroll TREATED AS $750 (real $445.91; user tops up after a loss):
+  day/open caps $281 (env 300), order $49.58. Revert caps if orig7 live <= -$50.14 (data/step3b.json). Stops: daily -$37.50,
+  weekly -$75 -> KILL (user removes). 12-02 night had placed 0 orig7 (all skip_cap). MIA 12-01 lost -$11.02; orig7 77 / +$24.86.
+- (superseded) STEP 3b PRE-REGISTERED (SIZING_RULE 'STEP 3b'): day/open env caps 150 -> 300 (37.5% x B binds), gate bankroll >= $750
   (now $452, short ~$298 -> user deposit), then USER runs: cd ~/.claude/quant-kalshi && .venv/bin/python
   <repo>/sports/scripts/step3_apply.py --step 3b --go. Usage 74% weekly (reset 12-04 12Z) -> research agents after reset.
 - (history) **12-01 OUTAGE: ALL KALSHI BOTS OFFLINE since ~11-28 06:03Z (last live order).** The Mac is in Taiwan (TZ Asia/Taipei; resolver

@@ -152,3 +152,13 @@ weekly stop (7 d net <= -10% of B = -$44.80 -> KILL file, user removes) ~= the s
 - Revert: caps back to 150/150 (backup .env.bak-<date>-preStep3b) if orig7 live P&L falls >= 10% of the step bankroll below
   the baseline the script writes to data/step3b.json. Step-3 revert rule stays in force.
 - Status 12-01 16:40Z: bankroll $452.35, short $297.65. orig7 live 73 settled, +$33.20 (5 settled since step 3, all won).
+
+**STEP 3b APPLIED 2026-12-02 17:54:09Z by the agent on the user's explicit order (12-03 local: "I would just increase. No sense in
+letting free flow cash sit there. If we lose I'll deposit more so treat it like we have 750").** DEVIATION from the gate above,
+by user decision: the $750 bankroll is a commitment, not cash (real balance $445.91, 0 open). `step3_apply.py --step 3b
+--treat-bankroll 750 --go`: BANKROLL 448 -> 750, MAX_DAILY 150 -> 300, MAX_OPEN 150 -> 300, ORIG7_FRAC 0.1107 -> 0.0661 (order cap
+stays $49.58). Effective caps: orig7 order $49.58, day/open $281.25; X1 still 6 ct / $30 a day (X1_MAX_CONTRACTS, X1_DAY_USD).
+Backup .env.bak-2026-12-02-preStep3b. Revert baseline (data/step3b.json): orig7 live 77 settled, +$24.86 -> revert caps if
+orig7 live P&L <= -$50.14. Stops now key on 750: daily -$37.50 (one 48-ct loss pauses 24 h), weekly -$75 (KILL).
+Why it bound: the 12-02 night placed 0 orig7 orders (6 picks skip_cap; the 12-01 night's ~$149 still open), i.e. full night ->
+empty night. 12-01 night settled: 7 won, MIA B86.5 19 ct @ .58 lost -$11.02 (orig7).

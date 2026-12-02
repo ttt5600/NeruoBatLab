@@ -8,6 +8,7 @@ rewrites ~/.claude/quant-kalshi/.env (backup first). The user asked for it on 11
   cd ~/.claude/quant-kalshi && .venv/bin/python <repo>/sports/scripts/step3_apply.py --go     # back up + apply
   ... step3_apply.py --wait 960   # poll every 5 min for up to 960 min; exit 0 as soon as the gate is met (no apply)
   ... step3_apply.py --step 3b [--go]   # day/open caps 150 -> 300 once bankroll >= $750 (SIZING_RULE 'STEP 3b')
+  ... --treat-bankroll 750   # size on a bankroll the user committed to top up to (recorded with the real one)
 
 Revert rule (pre-registered): back to 24 ct if orig-7 loses >= 10% of the step bankroll after the step; the baseline is
 written to data/step3.json at apply time.
@@ -37,6 +38,9 @@ STEPS = {
 STEP = sys.argv[sys.argv.index("--step") + 1] if "--step" in sys.argv else "3"
 GATE = STEPS[STEP]["gate"]
 NEW = STEPS[STEP]["new"]
+# --treat-bankroll N: size on a bankroll the USER has committed to (user 2026-12-03: "treat it like we have 750 ... if we lose
+# I'll deposit more"). The real balance + exposure is still printed and recorded next to it.
+TREAT = float(sys.argv[sys.argv.index("--treat-bankroll") + 1]) if "--treat-bankroll" in sys.argv else None
 
 
 def bankroll(c) -> tuple[float, float]:
@@ -99,8 +103,10 @@ def main() -> int:
                 return 1
             time.sleep(300)
     bal, exp = bankroll(c)
-    br = bal + exp
-    print(f"balance {bal:.2f} + open exposure {exp:.2f} = bankroll {br:.2f}  (gate {GATE:.0f})")
+    real = bal + exp
+    br = TREAT if TREAT is not None else real
+    print(f"balance {bal:.2f} + open exposure {exp:.2f} = bankroll {real:.2f}"
+          + (f"; TREATED AS {br:.0f} (user commitment to top up)" if TREAT is not None else "") + f"  (gate {GATE:.0f})")
     if br < GATE:
         print(f"NOT MET: short by {GATE - br:.2f}; nothing changed")
         return 1
@@ -125,6 +131,7 @@ def main() -> int:
     settles = orig7_live_settles()
     (DEPLOY / "data" / STEPS[STEP]["state"]).write_text(json.dumps(dict(
         step=STEP, applied_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), bankroll=round(br, 2),
+        real_bankroll=round(real, 2), treated=TREAT is not None,
         revert_if_orig7_loss_usd=round(0.10 * br, 2), orig7_live_pnl_at_step=round(sum(settles), 2),
         orig7_live_settled_at_step=len(settles), backup=str(bak)), indent=1))
     print(f"APPLIED step {STEP}; backup {bak}; revert baseline data/{STEPS[STEP]['state']}")
