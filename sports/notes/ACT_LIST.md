@@ -76,6 +76,9 @@ Kalshi props (CLV -1.5c [-2.5,-0.5], n 115) | L32 totals vs opener 17-20 -8.9% |
 NBA -24.6%/25 | L34 NHL ML -24.8% | L40b LIP interim kill both fill models | Q008 0 qualifying quotes (kill < 25%).
 
 ## Open ops items found 11-05
+- **E5 ForecastEx live RETIRED 2026-12-03** (retire_live_edge = agent_may): maker fills adversely selected (11-10 audit) and no
+  live events since 11-15 06:04Z (IB Gateway :4001 down, live launchd job not loaded; only quant-forecastex-paper runs). The fund no
+  longer needs IB Gateway, so the scoreboard's 'port 4001 / ForecastEx silent' flags are expected. IBKR cash stays idle (user's call).
 - 3 ForecastEx LAS/LAX maker orders from 11-04 have no cancel/settle row; executor lost IB Gateway :4001 from
   11-04 23:48 PT. Check at IBKR, re-login gateway (`launchctl kickstart -k gui/$UID/com.jonathanwang.ibc-gateway`).
 - 11-05 ForecastEx picks all refused by the loss stop on "open B+C risk 2.92u" (non-FX positions, likely needle bets).

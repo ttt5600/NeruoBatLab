@@ -12,6 +12,9 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **E5 ForecastEx live RETIRED 2026-12-03** (retire_live_edge = agent_may): maker fills adversely selected (11-10 audit) and no
+  live events since 11-15 06:04Z (IB Gateway :4001 down, live launchd job not loaded; only quant-forecastex-paper runs). The fund no
+  longer needs IB Gateway, so the scoreboard's 'port 4001 / ForecastEx silent' flags are expected. IBKR cash stays idle (user's call).
 - STEP 3b APPLIED 12-02 17:54Z on the user's order, bankroll TREATED AS $750 (real $445.91; user tops up after a loss):
   day/open caps $281 (env 300), order $49.58. Revert caps if orig7 live <= -$50.14 (data/step3b.json). Stops: daily -$37.50,
   weekly -$75 -> KILL (user removes). 12-02 night had placed 0 orig7 (all skip_cap). MIA 12-01 lost -$11.02; orig7 77 / +$24.86.
