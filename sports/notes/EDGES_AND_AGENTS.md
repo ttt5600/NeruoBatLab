@@ -60,6 +60,10 @@ Older never-scored sealed candidates (none passed their dev bar; not recommended
 maker_dog2050 (kalshi_longshot.py, kalshi_maker.py); NFL lockbox west_coast_night / div_unders_late / pre_rain_unders.
 
 ## 4. LEADS + UNTESTED HYPOTHESES (each needs a NEW pre-registered trial)
+- **FXNWS (lead, 12-04 from gmailx lucky inbox, IBKR email 2026-11-19):** ForecastEx Daily High/Low + Hourly Temperature contracts
+  resolve on NOAA NWS data from 2026-11-23 (was another source). Same settlement data as Kalshi weather -> E4 model applies directly;
+  E5 died as MAKER (adverse selection), so test TAKER at ask + same-instant cross-venue gaps. IBKR market-data snapshots disabled
+  (equity below minimum, email 11-13). Owner: e4_expand agent. Pattern P-1 (settlement-source change).
 
 NBA / NFL / sports
 - L1 **Opening-line models generally**: public models (538, ESPN) lose to the CLOSE but were never tested vs the OPEN; ESPN openers exist for 2024-25 (nba_public_models.md s8). Same idea as O1.
@@ -242,6 +246,11 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
 - **E1X-M media weekly (11-06, notes/e1x_media.md, scripts/e1x_media.py)**: YouTube KXYTVIEWSW maker-NO ytv_m1_maker-55fb9db5 dev FAIL (n 18, +14.5% [5.5,25.2], concentration 0.79, d_min_n) -> dead; capacity median $0/wk (only 3 of 10 weeks had any print through the bid, <= $69). Netflix (FlixPatrol 403, no free dailies) and charts (HDD projections prose-only, Kworb no PIT history, KXBBSINGLE n 8) DROPPED before any trial. Rungs close early on YES, so the locked-YES state is never tradable.
 
 ## 6. AGENTS: who did what, where the output is, how to reach them
+- **2026-12-04 20:15Z launched (user: 'you should be on a cron ... where are you stuck?')**: `e4_expand` (E4 loss audit: maker
+  fill adverse selection 4.1%/98 vs paper 2.4%/165 + sub-.97 band losses; capacity: ForecastEx now NWS-settled as TAKER, same-instant
+  Kalshi-vs-ForecastEx gaps, other Kalshi weather series) -> notes/e4_expand.md; `llm1` (prior art -> notes/ml_prior_art.md; build
+  the pre-registered LLM1 forward paper logger/scorer, spend <= $2) -> notes/llm1.md. Both general-purpose, background, AGENT_PROTOCOL.
+  Lead cron tick 3x/day (session-only, 7-day expiry, re-created by the tick): health + gmailx mail + inbox merge + next agent.
 
 How to reach: the IDs below are background subagents of the session "automated trading system development" (peer id
 f9a9b4). While THAT session is alive, `SendMessage(to="<agent id>")` resumes the agent with its full context. **After a
