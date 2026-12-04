@@ -1,0 +1,21 @@
+id: fxr1_rtma_taker_fwd
+family: kalshi_weather_temp
+dataset: forecastex_rtma_fwd2
+rule: edgelab.rules.forward:unwired
+hypothesis: 'FRESH-WINDOW forward test of fxr0 (agent e4_expand, notes/e4_expand.md T2i). Same frozen FX1-fwd rule and
+  quotes (quant-forecastex-paper log, ~/.claude/quant-kalshi/data/forecastex_paper.jsonl), ForecastEx RTMA-settled
+  daily highs, event dates 2026-12-05..2027-01-15 (none seen at registration). Price = FX side ask + $0.01 (taker), 1
+  contract; picks without an ask are not bets. Success: station-day 95% CI lower > 0 AND n >= 150 AND ask present on
+  >= 25% of rule picks. Kill: ROI CI upper < 0 or ask presence < 25%. Asks >= .80
+  only = CO-PRIMARY (must also have CI lower > 0); night-level t-interval reported. Size is unknown (public feed has no size) -> a pass licenses only a size check, not money.'
+decision_time: 22:00-23:59 station-local on D-1
+price_model: taker
+split: vault:forecastex_rtma_fwd2
+min_n: 150
+kill:
+  kind: roi_ci_below_zero
+  after_n: 150
+fee:
+  rounding: exact
+  contracts_per_order: 1
+legacy: 'new 2026-12-04 (agent e4_expand). Registered before any 2026-12-05+ outcome existed.'

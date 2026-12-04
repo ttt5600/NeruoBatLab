@@ -20,3 +20,16 @@ rates; neither used a per-question model.
   settlement minute (L-65a71eb9).
 - Cost: LLM + news API spend capped and stated to the user before the first run (money gate); no real orders in LLM1.
 - Owner/launch: after the weekly usage reset (12-04 ~12Z), one agent builds the logger + scorer from mbot; lead reviews.
+
+## Amendments 2026-12-04 ~21:30Z (lead; BEFORE any trial forecast was logged or any settlement looked at)
+- Universe (agent's ex-ante definition, notes/llm1.md section 1, signed off): thin = 24h volume <= 100, OI <= 5,000, two-sided book
+  with spread <= 20c, closes in 1-21 days; excluded Sports, Weather, Crypto AND asset-price series (yields, FX, gold, indices).
+  Why the extra exclusion: those are priced off live market feeds by professional makers; a news-reading model has no plausible
+  information edge there. Removes 4,603 of 9,102 open markets.
+- LLM1b registered (second arm, same log, no extra LLM calls): p_blend = 1/3 model + 2/3 mid (fixed weight from prior art,
+  notes/ml_prior_art.md; never re-fit). Question: does the model add information to the price? Success: paired Brier(blend) <
+  Brier(mid) with the event-clustered 97.5% CI excluding 0 after >= 300 settled forecast markets. Kill: at 300 the CI includes 0 or
+  the blend is worse. A pass does NOT license trading; a blend-based bet rule would need its own pre-registration (LLM1c).
+- Family of 2 arms -> both LLM1 and LLM1b are judged at 97.5% intervals (tighter than the original 95%).
+- Spend: Claude via `claude -p` on the user's subscription (not cash). Cap --daily-cap-usd 4 (list-price equivalent, ~35 events/day
+  at the measured $0.111/event, ~= the measured new-event flow), --max-events 12 per hourly run.

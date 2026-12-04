@@ -22,6 +22,8 @@
 #               installed by scripts/install_e4p_agent.sh)
 #   oddlot      READ-ONLY EDGAR odd-lot tender watcher, daily >= 07:15 PT (11-25, notes/money_now.md C;
 #               installed by scripts/install_oddlot_agent.sh)
+#   llm1 / llm1-score   LLM1 forward paper (12-04, notes/prereg_LLM1_thin_markets.md; installed by
+#               scripts/install_llm1_agent.sh). Calls `claude -p` (subscription usage, capped); no orders.
 #   mc1         READ-ONLY MC1 Card Kingdom buylist vs TCGplayer/Manapool scanner, daily >= 06:30 PT (11-25,
 #               notes/small_capacity_census.md 'MC1 scanner'; installed by scripts/install_mc1_agent.sh)
 #   snow-markets READ-ONLY TG1/SD1/SD2 snow paper, daily ~15:30Z (11-16, notes/snow_markets.md;
@@ -236,6 +238,14 @@ case "$job" in
     [ "$((10#$hm))" -ge 715 ] || exit 0
     done_today oddlot_day && exit 0
     run scripts/oddlot_watch.py && echo "$d" > state/oddlot_day ;;
+  llm1)         # LLM1 / LLM1b forward paper (notes/prereg_LLM1_thin_markets.md): hourly; forecasts each NEW thin Kalshi event once
+                # via `claude -p` (user's subscription, no cash), capped at $4/day list-price equivalent and 12 events per run;
+                # read-only Kalshi GETs; writes results/llm1/*.jsonl. No orders, no keys. launchd 3600 s.
+    run scripts/llm1_log.py run --daily-cap-usd 4 --max-events 12 ;;
+  llm1-score)   # LLM1 scorer: once per PT day at the first run >= 08:40 PT; read-only settlement GETs, $0. launchd 3600 s.
+    [ "$((10#$hm))" -ge 840 ] || exit 0
+    done_today llm1_score_day && exit 0
+    run scripts/llm1_score.py && echo "$d" > state/llm1_score_day ;;
   mc1)          # MC1 / T-MTG paper scanner (notes/small_capacity_census.md 'MC1 scanner'): READ-ONLY public downloads
                 # (MTGJSON AllPricesToday.json.xz, CK v2 pricelist gzip, Scryfall /cards/collection), once per PT day at
                 # the first run >= 06:30 PT; writes data/mc1/<date>.json + .md, appends data/mc1/daily.jsonl (stdlib only;

@@ -1,0 +1,25 @@
+id: llm1_thin_paper_fwd
+family: kalshi_llm_forecaster
+dataset: kalshi_llm1_fwd
+rule: edgelab.rules.forward:unwired
+hypothesis: 'LLM1 (prereg sports/notes/prereg_LLM1_thin_markets.md, 2026-12-03; operational definitions sports/notes/llm1.md
+  sec 1, fixed 2026-12-04 before any outcome existed). A per-question model forecast (Google News RSS date-capped + mbot
+  official-data tools + 5 independent Claude samples (3 Opus 5.5 + 2 Sonnet 5.5, effort medium) -> median -> clip
+  [.02,.98]; market price withheld from the prompt) beats THIN Kalshi prices: non-sports/weather/crypto, non asset-price
+  series, close 1-21 d, two-sided spread <= 20c, 24h volume <= 100 and OI <= 5,000 contracts at first sighting. Paper
+  taker bet: side whose ask < p_model - fee - 5c, 10 contracts, at the quote fetched right after the forecast.
+  Success (both): >= 150 settled bets, P&L/$ event-clustered 95% CI lower > 0 AND paired Brier(model) < Brier(mid) with
+  CI excluding 0. Kill: at 150 CI upper < 0 or model Brier worse than mid; at 300 CI still crossing 0. Logger
+  scripts/llm1_log.py, scorer scripts/llm1_score.py (prints the verdict).'
+decision_time: first sighting by the scanner (forecast within minutes; quote re-read right after the forecast)
+price_model: taker
+split: vault:kalshi_llm1_fwd
+min_n: 150
+kill:
+  kind: roi_ci_below_zero
+  after_n: 150
+fee:
+  rounding: exact
+  contracts_per_order: 10
+legacy: 'new 2026-12-04 (agent llm1). Registered before any LLM1 forward forecast settled (9 cost-test forecasts in
+  results/llm1/log_costtest.jsonl are NOT part of the trial; the trial log is results/llm1/log.jsonl).'

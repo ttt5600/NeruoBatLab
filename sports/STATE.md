@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-04 ~20:20Z (session 11-19..12-04; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-04 ~21:00Z (session 11-19..12-04; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-04 ~21:00Z AGENTS MERGED (EDGES_AND_AGENTS sec 6): LLM1/LLM1b forward paper DEPLOYED (launchd quant-sports-llm1 hourly, $4/day
+  subscription cap via claude -p; scorer daily 08:40 PT; prereg amended pre-data: asset-price exclusion, LLM1b blend arm, 97.5% CIs).
+  FXR1 ForecastEx taker forward test registered (events 12-05..01-15; paper; uses the running quant-forecastex-paper log). DEAD:
+  Kalshi-vs-FX weather arb (RTMA grid vs station CLI = basis), other Kalshi weather series. ASK USER: E4 band caps to 1/4-Kelly
+  (FUND_BOOK sec 7 #0; change_size = human; same P&L, lower variance).
 - 12-04 ~20:40Z LOSS CHECK (peer scoreboard session asked; source: live settle rows in ~/.claude/quant-kalshi/data/kalshi_exec.jsonl,
   cohort joined from live orders): cumulative live P&L +$30.01 (end 12-01) -> +$6.96; days 12-02 -$6.60 (8 settles), 12-04 -$16.45 (6).
   NO rule tripped: daily stop -$37.50/24h (24h -$16.45), weekly KILL -$75/7d (-$19.61), step-3 revert orig7 <= -15.12 (+$7.93),

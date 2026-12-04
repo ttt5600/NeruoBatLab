@@ -251,6 +251,12 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
   Kalshi-vs-ForecastEx gaps, other Kalshi weather series) -> notes/e4_expand.md; `llm1` (prior art -> notes/ml_prior_art.md; build
   the pre-registered LLM1 forward paper logger/scorer, spend <= $2) -> notes/llm1.md. Both general-purpose, background, AGENT_PROTOCOL.
   Lead cron tick 3x/day (session-only, 7-day expiry, re-created by the tick): health + gmailx mail + inbox merge + next agent.
+  RESULTS 12-04 ~20:40Z (merged): e4_expand -- (a) maker fills adversely selected (all 16 forward losers traded through q; proxy
+  fill loss 6.2% [3.6,9.2] vs 0/351) but already priced into the sealed E1 number; live-only n.d. (4/98 vs 0/65, p .13); orig7
+  forward maker ROI +3.1% [-0.5,+6.1]; (b) sub-.97 = 20% of picks, 75% of losses, loss rate 9.8% vs ~11% implied -> no band rule;
+  sizing proposal (FUND_BOOK sec 7 #0); FXR1 lead registered; FX-Kalshi arb + other weather series DEAD. llm1 -- built, 48 tests,
+  prior art notes/ml_prior_art.md; universe ~33 new events/day; $0.111/event list; deployed 12-04 20:42Z (install_llm1_agent.sh).
+  Pre-existing: 2 failing tests in tests/test_bet.py (fail without llm1 too) -> fix later.
 
 How to reach: the IDs below are background subagents of the session "automated trading system development" (peer id
 f9a9b4). While THAT session is alive, `SendMessage(to="<agent id>")` resumes the agent with its full context. **After a

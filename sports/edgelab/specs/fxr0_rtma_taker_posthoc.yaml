@@ -1,0 +1,20 @@
+id: fxr0_rtma_taker_posthoc
+family: kalshi_weather_temp
+dataset: forecastex_rtma_fwd
+rule: edgelab.rules.forward:unwired
+hypothesis: 'POST-HOC split (agent e4_expand 2026-12-04, notes/e4_expand.md T2i): the frozen FX1-fwd consensus-reject rule
+  (scripts/forecastex_wx.py candidates, 3F margin, 5 models >= 3, 22:00 station-local D-1) on ForecastEx daily-high
+  contracts AFTER the 2026-11-23 switch to NWS RTMA grid-point hourly-max settlement, bought at the public top-of-book
+  FX side ask + $0.01 (taker). Scored on event dates 2026-11-23..12-02 (already seen): 191 settled picks, 4 losses,
+  ROI +7.48% [+2.1,+12.7] station-day; halves +15.6% / +3.05%. Registered so the family bar counts it; not a pass.'
+decision_time: 22:00-23:59 station-local on D-1
+price_model: taker
+split: vault:forecastex_rtma_fwd
+min_n: 30
+kill:
+  kind: roi_ci_below_zero
+  after_n: 30
+fee:
+  rounding: exact
+  contracts_per_order: 1
+legacy: 'post hoc 2026-12-04 (agent e4_expand); outcome already computed before registration -- counts as a trial only.'

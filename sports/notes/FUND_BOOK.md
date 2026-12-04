@@ -158,6 +158,8 @@ redo without a new mechanism. "dev" = development-period backtest; "sealed" = lo
 ### 3b. PAPER / FORWARD TESTING (13) -- judge rule in the last column
 | ID | Edge | Mechanism | Evidence | Judge rule | Files |
 |---|---|---|---|---|---|
+| LLM1 / LLM1b (12-04) | Claude ensemble forecaster (3 Opus + 2 Sonnet, median; price hidden from the model) vs THIN non-weather/sports/crypto/asset Kalshi markets, forward paper | low-attention markets priced by few retail traders | prior art: no study shows an LLM beating a market after fees; 1/3 model + 2/3 market blend beat markets (notes/ml_prior_art.md) | prereg_LLM1_thin_markets.md (+12-04 amendments; 97.5% CIs; LLM1 P&L+Brier at 150 bets, LLM1b blend Brier at 300 markets) | scripts/llm1_*.py, launchd quant-sports-llm1(+score), $4/day subscription cap |
+| FXR1 (12-04) | E4/FX1 rule as TAKER at ForecastEx ask + $0.01, RTMA-settled temps | FX settles on RTMA grid-point max since 11-23; asks now present on 38.5% of picks | post-hoc fxr0 +7.48% [+2.1,+12.7]/191 (carried by 20 asks < .80); asks >= .80 +3.2% [-0.8,+5.5] | edgelab fxr1_rtma_taker_fwd: events 12-05..01-15, n >= 150, station-day CI lower > 0 AND asks >= .80 co-primary; pass = size check only (no size in public feed) | notes/e4_expand.md T2i, scripts/e4x_fx_taker.py, quant-forecastex-paper log |
 | FX1-fwd | E5 rule on live ForecastEx bid/ask | E5 at real quotes | 93 picks by 10-29 [H5] | originally >= 100 settled before live (overridden) [S] | scripts/forecastex_paper.py |
 | Q008 | ForecastEx econ: buy the Kalshi-favoured side when FX is >= 2c cheaper | FX = compressed copy of Kalshi + FLB at >= .85 | dev exploratory 64 bets/57 events, 0 losses, ROI +16% at last trade [Q] | judge at 60 settled: KILL if ROI <= 0 or qualifying-ask rate < 25%; early kill >= 3 losses in first 30 [Q] | forecastex_paper.py (q008), notes/q007_forecastex_breadth.md |
 | L40/Q002 | Kalshi Liquidity Incentive Program on weather brackets (paper quotes) | LIP pays resting size; 75% of temp brackets paid nobody (YES side < 1,000) | $20/bracket/period; 1,000 YES @1c could claim up to ~$10/period [EA], notes/kalshi_lip.md | pre-registered 10-day test 10-29..11-08; **KILLED 10-29 by pre-registered rule: weather LIP programs ended 08:00Z (0 active/upcoming). Successor L40b (non-weather LIP, paper) notes/kalshi_lip_b.md** **L40b FINAL 11-29: KILL both policies x both fill models (P2 1c-YES completer: LIP $885 vs fills -$1,142 -> net -$256 phi / -$27 fifo; P3 join-cheaper-side net -$6.1k / -$18.4k). Rewards ~= adverse selection. Logger unloaded.** | scripts/lip_paper.py |
@@ -220,6 +222,12 @@ logger (built, NOT installed; PK1 pass = >= 200 legs, ROI > 0, p < .05) [EA].
 | MINT1 | US Mint household-limit releases resold on eBay | per-household cap | CoinNews 2026-07-06 examples | paper 3 releases: 2/3 with eBay sold median >= 1.25x(cost)+$5; CA sales tax open | notes/small_capacity_census.md |
 
 ### 3d. DEAD -- the do-not-redo list (one line each: why it died)
+
+**Weather (12-04, agent e4_expand, notes/e4_expand.md)**
+| ID | Idea | Evidence | Why dead | File |
+|---|---|---|---|---|
+| FXK-arb | Kalshi vs ForecastEx same-instant weather gaps | settlement highs differ mean -0.51F, SD 1.49, >= 3F on 11.4% of 342 city-days | different settlement sources (station CLI vs RTMA grid max) -> a gap is a basis bet, not arb | scripts/e4x_fx_basis.py |
+| E4-series | E4 recipe on other Kalshi weather series (KXRAIN, KXLOWT 24 cities, hourly) | 605 series, 156 untraded with open markets, none qualifies (>= 86 settled event-days and not already dead) | no qualifying series | scripts/e4x_wx_census.py, results/e4_expand/wx_census.csv |
 
 **In-game / live**
 | ID | Idea | Evidence | Why dead | File |
@@ -482,6 +490,7 @@ Deployed tools: `cd ~/.claude/quant-kalshi && .venv/bin/python scripts/<x>.py`. 
 
 | # | Ask / event | Exact wording or action | Source |
 |---|---|---|---|
+| 0 | (12-04) E4 band caps to SIZING_RULE's own 1/4-Kelly (change_size = human) | `KALSHI_PRICE_BAND_CAPS=0.97:48,0.93:19,0.92:18,0.90:15,0.88:12,0.85:10,0.80:7,0.75:6,0.67:4,0:3`; P&L/night -$0.27 [-1.66,+1.21] n.d., orig7 nightly SD $5.42 -> $3.68; MIA .58 would have been 3 ct not 19 | notes/e4_expand.md proposal |
 | 1 | Deposit $2k on Kalshi, then fund the NBA shard | `bet.py allocate 0=70 3=30 --confirm` + raise weather caps | [H5] |
 | 2 | ~~Turn on maker (E4 / Q001)~~ DONE 10-29 | -- | [S] |
 | 3 | ~~Sealed test Q003~~ DONE 10-29: FAIL | -- | [S] |
