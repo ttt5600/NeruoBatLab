@@ -12,6 +12,13 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-04 ~20:40Z LOSS CHECK (peer scoreboard session asked; source: live settle rows in ~/.claude/quant-kalshi/data/kalshi_exec.jsonl,
+  cohort joined from live orders): cumulative live P&L +$30.01 (end 12-01) -> +$6.96; days 12-02 -$6.60 (8 settles), 12-04 -$16.45 (6).
+  NO rule tripped: daily stop -$37.50/24h (24h -$16.45), weekly KILL -$75/7d (-$19.61), step-3 revert orig7 <= -15.12 (+$7.93),
+  step-3b revert <= -50.14, X1 kill (since 11-18: 20 settled, 1 loss; ROI check at 60). WITHIN RANGE: orig7 since step 3 = 12 settled,
+  2 losses vs 0.88 expected at the market's own prices (P(>=2) = 0.22 even with zero edge). All 170 live: 5 losses vs 6.35 implied by
+  fill prices (P(>=5) = 0.76) -> the live record is CONSISTENT with the edge but weak evidence for it; lumpy by design (one 19-48 ct
+  loss = 20-50 wins). Not a failures.csv row (no rule breach). e4_expand agent audits whether sub-.97 / maker fills carry the losses.
 - 12-04 20:15Z: cron tick 3x/day live (session job 17 1,9,15 local, 7-day expiry, self-renewing); agents e4_expand + llm1 running
   (EDGES_AND_AGENTS sec 6). Losses since 3b: AUS 12-03 B83.5 19 ct @.95 -$18.05 (+ MIA 12-01 -$11.02): both sub-.97 19-ct band.
   orig7 live 80 / +$7.93 (revert lines -15.12 / -50.14 not hit); 7d net -$19.61. Maker filled loss 4.1%/98 vs paper 2.4%/165 -> audit.
