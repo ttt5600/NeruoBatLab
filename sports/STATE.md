@@ -12,6 +12,8 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-04 21:15Z LLM1 first launchd run OK (12 ev / 32 mk / 29 paper bets / $1.41). 21/29 bets = 2c longshots where the model says
+  .2-.84 vs mid .015-.025 (ads / CC count series) -> likely the predicted 'hedge to .5' failure; no change mid-test; 150-bet verdict in days.
 - 12-04 ~21:00Z AGENTS MERGED (EDGES_AND_AGENTS sec 6): LLM1/LLM1b forward paper DEPLOYED (launchd quant-sports-llm1 hourly, $4/day
   subscription cap via claude -p; scorer daily 08:40 PT; prereg amended pre-data: asset-price exclusion, LLM1b blend arm, 97.5% CIs).
   FXR1 ForecastEx taker forward test registered (events 12-05..01-15; paper; uses the running quant-forecastex-paper log). DEAD:

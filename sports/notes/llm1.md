@@ -210,3 +210,10 @@ strikes coherent and makes cost scale with events (~33/day) instead of markets (
 Every market-withheld LLM comparison found has the market ahead or tied (AIA 0.1258 vs 0.1106; Halawi .179 vs .149);
 fixed blends win (AIA w = 1/3: .106 vs .111). LLM1's criterion (2) Brier(model) < Brier(mid) is therefore the likely
 failure; the blend / MMC test needs its own prereg. Source: sports/notes/ml_prior_art.md sec 0.
+
+## 10. First launchd run (lead, 2026-12-04 20:42-~21:10Z; ~/.claude/quant-sports/results/llm1/log.jsonl)
+- Works under launchd (claude CLI + keychain OK): 12 events, 32 markets, 29 paper bets, $1.41 list-price equivalent.
+- Observation (forecasts vs prices only; NO outcomes seen): 21 of 29 bets buy the 2c side where the model says 0.2-0.84 and the mid
+  is 0.015-0.025 or 0.985 (KX*ADS, KX*CC series). That is the prior-art failure mode (model hedges to 0.5 on markets whose resolution
+  data the market already sees). Not changed mid-test: the prereg kill rule decides. At ~29 bets per 12 events the 150-bet LLM1 check
+  arrives in days, and the LLM1b 300-market blend check soon after; a fast kill is a cheap answer.
