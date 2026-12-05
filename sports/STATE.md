@@ -12,6 +12,8 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-05 03:20Z arb_cells interim: Novig 0 gaps (KILL course), CDNA 1 gap (open), Fanatics/DK blocked; final 12-08 02:10Z (cron).
+  12-05 03:03Z night traded normally (NY + PHIL 48 ct orig7, 5 X1).
 - 12-05 02:30Z release_lag merged: LEAD PWLAG1 (PortWatch weekly chokepoints; an existing sniper already sweeps ~25 min after the
   layer updates; prize ~$861/Tue [100, 2,062]). Decided by Tue 12-08: score with `cd sports && ../.venv_quant/bin/python
   scripts/rlag_logger_score.py 2026-12-08` after 15:00Z (one-shot cron set). Everything else in that census DEAD.

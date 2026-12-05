@@ -252,6 +252,11 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
   RESULT release_lag (merged 12-05 ~02:30Z): one LEAD (PWLAG1 PortWatch weekly, FUND_BOOK 3b; decided by the 12-08 Tue
   publication: logger PID in results/release_lag/logger/pid stops 12-08 15:00Z, then scripts/rlag_logger_score.py 2026-12-08);
   macro prints / AAA / TSA / Netflix / lock-ins / YouTube DEAD; RCP blocked.
+  INTERIM arb_cells (12-05 03:15Z): Novig 0 gaps (316 size-backed pairs, net median -4.0c, max -0.55c; KILL course); CDNA
+  (Crypto.com/OG book, also behind some DK Predictions markets) 1 pre-registered gap (+3.7c x 100 ct, 2-3 min, live NHL prop; critic
+  OPEN: needs sell-to-open + fee rounding checked by a human); Fanatics + DK Predictions BLOCKED (login / Akamai). 72 h sampler PID
+  61863 ends 12-08 02:10Z -> results/arb_cells/final_report.json (score novig/cdna .prereg.episodes; bar >= 20 events over >= 3 d,
+  kill < 5). One-shot cron set for 12-08 ~03:13Z.
 - **2026-12-04 20:15Z launched (user: 'you should be on a cron ... where are you stuck?')**: `e4_expand` (E4 loss audit: maker
   fill adverse selection 4.1%/98 vs paper 2.4%/165 + sub-.97 band losses; capacity: ForecastEx now NWS-settled as TAKER, same-instant
   Kalshi-vs-ForecastEx gaps, other Kalshi weather series) -> notes/e4_expand.md; `llm1` (prior art -> notes/ml_prior_art.md; build
