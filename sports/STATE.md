@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-05 ~10:10Z (session 11-19..12-05; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-05 ~17:55Z (session 11-19..12-05; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-05 17:50Z TICK: 12-04 night 6/6 won (+$8.72; first 48-ct nights at the $281 cap); live total +$15.68 (176 settled / 171 won);
+  orig7 86 / +$16.65; 0 errors 8 h. LLM1 127 forecasts / 89 paper bets / 31 events, 0 settled; its $1 per-event reserve makes the
+  $4 UTC-day cap stop at ~$3 (events sighted later forecast next day; not changed). MC1 12-05 n_flags 8 (5 valid dates; judge
+  after 12-07). No agent launched: remaining queue items need a user decision (4 hurricane sealed, 5 X1 live, 7 NFLF re-arm) or a
+  paid feed (3), or are ops chores (6, 8); E4-variant family is closed. Waiting on verdicts 12-08 (PWLAG1, arb_cells), LLM1 ~days.
 - 12-05 goalie_lag DEAD (Kalshi NHL barely moves on goalie news: +0.24c vs 2.03c friction; taker -2.12c/ct [-2.42,-1.83]).
 - 12-05 09:50Z TICK: healthy (1x 401 header_timestamp_expired 07:42Z, one-off; reconcile OK after); open $277.52 / cap $281.25;
   orig7 80 / +$7.93. LLM1: daily $4 cap reached 06:52Z (works as designed); scorer updated to the 12-04 amendment (97.5% CIs +
