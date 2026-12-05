@@ -248,6 +248,10 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
 ## 6. AGENTS: who did what, where the output is, how to reach them
 - **2026-12-05 10:05Z launched (cron tick)**: `goalie_lag` (Kalshi NHL price reaction to starting-goalie confirmations,
   logger data ~/.claude/quant-sports/data/nhl_goalie) -> notes/goalie_lag.md.
+  RESULT (merged 12-05): DEAD by its pre-registered kill (FUND_BOOK 3d GLAG; critic accepted). Open bits: post-hoc spec
+  sports/edgelab/specs/glag_s1_seen_taker_posthoc.yaml NOT registered (agent's edgelab register was denied by the classifier ->
+  user's call, not done by the lead); totals prereg in ops_nhl_goalie.md (eligible 12-06) not run; logger's NHL-API starter source
+  wrote 0 rows in 3 weeks (ops bug, DFO source fine).
 - **2026-12-05 01:55Z launched (cron tick)**: `arb_cells` (same-instant Kalshi vs Novig / DK Predictions / Fanatics, 3-day bounded
   sampler) -> notes/arb_cells.md; `release_lag` (Kalshi series settling on published sources: post-release staleness census) ->
   notes/release_lag.md.

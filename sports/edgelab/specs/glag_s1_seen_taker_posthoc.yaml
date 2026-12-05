@@ -1,0 +1,22 @@
+id: glag_s1_seen_taker_posthoc
+family: nhl_lines
+dataset: kalshi_nhl_goalie_lag
+rule: edgelab.rules.forward:unwired
+hypothesis: 'goalie_lag (agent 2026-12-05, prereg sports/notes/goalie_lag.md written before prices were read): on Kalshi
+  KXNHLGAME, at the first logger snapshot after our first sighting of a DailyFaceoff Likely/Confirmed starting-goalie report
+  naming a goalie who is NOT the team''s modal starter over its last 10 games (S1), buy the opponent at the taker ask
+  (min of YES-opponent ask, 1 - side YES bid) + exact taker fee (20-ct order, ceil to cent); valued at the close mid
+  (<= 10 min before puck drop). Logger games 2026-11-15..12-04. Primary result: 70 events / 54 games, net -2.12c
+  [-2.42,-1.83] game-clustered -> pre-registered KILL. Descriptive variants (S1_strong, S2, CONF clock, E_fast, E_tweet,
+  placebo) all -1.5..-2.3c. Registered so the family bar counts it; not a pass.'
+decision_time: first logger snapshot after the DFO report is seen (pre-game, typically T-7 h or warmups)
+price_model: taker
+split: vault:kalshi_nhl_goalie_lag
+min_n: 30
+kill:
+  kind: roi_ci_below_zero
+  after_n: 30
+fee:
+  rounding: exact
+  contracts_per_order: 20
+legacy: 'post hoc 2026-12-05 (agent goalie_lag); outcome computed before registration -- counts as a trial only; dead.'

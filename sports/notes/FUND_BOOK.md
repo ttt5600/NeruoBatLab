@@ -238,6 +238,11 @@ logger (built, NOT installed; PK1 pass = >= 200 legs, ROI > 0, p < .05) [EA].
 | RL-lockin | AAA min/max lock-in rungs, Billboard runner-up, Treasury par-yield DIR, YouTube views, measles | AAA $3.83 mean [0, 11.10], median window 0 min; Billboard $23.56 total; yields $9.17 (~$51/yr); YouTube $0/236; AAA terms forbid scripts | too small / no window | results/release_lag/onset_* |
 | RL-rcp | Approval series settling on RealClearPolling | 403 + DataDome captcha | blocked (not bypassed) | notes/release_lag.md |
 
+**Info lag (12-05, agent goalie_lag, notes/goalie_lag.md)**
+| ID | Idea | Evidence | Why dead | File |
+|---|---|---|---|---|
+| GLAG | Buy the opponent on Kalshi NHL winners after a surprise starting-goalie report (DFO) | 116 surprises / 133 games; move +0.24c (strong +0.46c), at puck drop +0.06c [-0.35,+0.43]; taker net -2.12c/ct [-2.42,-1.83] (70 ev / 54 games); zero-fee -0.43c; placebo diff -0.07c | market barely moves on goalie news (92/116 'surprises' were already projected); friction 2.03c >> move | scripts/glag_*.py |
+
 **In-game / live**
 | ID | Idea | Evidence | Why dead | File |
 |---|---|---|---|---|
