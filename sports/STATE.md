@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-05 ~02:00Z (session 11-19..12-05; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-05 ~10:10Z (session 11-19..12-05; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-05 09:50Z TICK: healthy (1x 401 header_timestamp_expired 07:42Z, one-off; reconcile OK after); open $277.52 / cap $281.25;
+  orig7 80 / +$7.93. LLM1: daily $4 cap reached 06:52Z (works as designed); scorer updated to the 12-04 amendment (97.5% CIs +
+  LLM1b verdict; +1 test, 49 pass; deployed) before any settlement. Agent goalie_lag launched (queue #2: Kalshi NHL price lag after
+  starting-goalie confirmations, 3 weeks of logger data). No new E4 recipe-variant agents: E4C/HT1/e4_maker_x1 arms all lost
+  (stop sampling that family).
 - 12-05 03:20Z arb_cells interim: Novig 0 gaps (KILL course), CDNA 1 gap (open), Fanatics/DK blocked; final 12-08 02:10Z (cron).
   12-05 03:03Z night traded normally (NY + PHIL 48 ct orig7, 5 X1).
 - 12-05 02:30Z release_lag merged: LEAD PWLAG1 (PortWatch weekly chokepoints; an existing sniper already sweeps ~25 min after the

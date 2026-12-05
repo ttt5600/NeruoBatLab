@@ -320,3 +320,14 @@ def test_lookahead_checks_flag_bad_rows():
     msgs = S.lookahead_checks([good, bad])
     assert any("news after forecast: B" in m for m in msgs) and any("forecast after close: B" in m for m in msgs)
     assert not any(": A" in m for m in msgs)
+
+
+def test_amendment_alpha_and_llm1b_verdict():
+    import numpy as np
+    import llm1_score as S
+    g = np.repeat(np.arange(40), 2); num = np.linspace(-1, 1, 80); den = np.ones(80)
+    a95, a975 = S.cluster_boot(g, num, den, B=2000), S.cluster_boot(g, num, den, B=2000, alpha=S.ALPHA)
+    assert a975["level"] == 0.975 and a975["lo"] <= a95["lo"] and a975["hi"] >= a95["hi"]
+    assert S.verdict_1b(299, {"lo": -0.02, "hi": -0.01})[0] == "PENDING"
+    assert S.verdict_1b(300, {"lo": -0.02, "hi": -0.01})[0] == "PASS"
+    assert S.verdict_1b(300, {"lo": -0.02, "hi": 0.001})[0] == "DEAD"

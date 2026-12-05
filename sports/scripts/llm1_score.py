@@ -32,8 +32,11 @@ import llm1_log as L  # noqa: E402
 VERDICT_RULE = ("Success (both): (1) after >= 150 settled paper bets, mean P&L per $ > 0 with the 95% CI lower bound > 0, "
                 "bootstrap CLUSTERED BY EVENT; (2) paired Brier(model) < Brier(mid) on all forecast markets, CI excludes 0. "
                 "Kill: at 150 settled, CI upper bound < 0 OR model Brier worse than mid -> dead. At 300 settled, CI still "
-                "crosses 0 -> 'not distinguishable' -> dead.")
+                "crosses 0 -> 'not distinguishable' -> dead. AMENDED 2026-12-04 before any outcome: family of 2 arms -> all "
+                "primary intervals are 97.5%; LLM1b = fixed blend 1/3 model + 2/3 mid, success = paired Brier(blend) < "
+                "Brier(mid) with the 97.5% CI excluding 0 after >= 300 settled forecast markets, kill = CI includes 0 or worse.")
 N_FIRST, N_FINAL = 150, 300
+ALPHA = 0.025            # amendment 12-04: two primary arms (LLM1, LLM1b) -> 97.5% intervals
 BLEND_W = 1 / 3          # ml_prior_art.md takeaway 1 (AIA Forecaster weight), fixed before any outcome
 SETTLED_STATUSES = {"finalized", "settled", "determined"}
 
@@ -72,7 +75,8 @@ def bet_pnl(bet: dict, y: int) -> tuple[float, float]:
 
 
 # ------------------------------------------------------------------------------------------------ stats
-def cluster_boot(groups: np.ndarray, num: np.ndarray, den: np.ndarray, B: int = 10000, seed: int = 20261204) -> dict:
+def cluster_boot(groups: np.ndarray, num: np.ndarray, den: np.ndarray, B: int = 10000, seed: int = 20261204,
+                 alpha: float = 0.05) -> dict:
     """Ratio sum(num)/sum(den) with a bootstrap over clusters (events): resample whole events with replacement."""
     if len(num) == 0:
         return {"n": 0, "n_clusters": 0, "point": None, "lo": None, "hi": None}
@@ -91,7 +95,8 @@ def cluster_boot(groups: np.ndarray, num: np.ndarray, den: np.ndarray, B: int = 
     ok = sd > 0
     stats = sn[ok] / sd[ok]
     return {"n": int(len(num)), "n_clusters": int(k), "point": float(num.sum() / den.sum()),
-            "lo": float(np.percentile(stats, 2.5)), "hi": float(np.percentile(stats, 97.5)), "B": B}
+            "lo": float(np.percentile(stats, 100 * alpha / 2)), "hi": float(np.percentile(stats, 100 * (1 - alpha / 2))),
+            "B": B, "level": 1 - alpha}
 
 
 def _logit(p):
@@ -150,6 +155,15 @@ def verdict(n_bets: int, roi: dict, brier: dict) -> tuple[str, str]:
     return "CONTINUE", f"{n_bets} settled bets: neither pass nor kill yet (judge again at {N_FINAL})"
 
 
+def verdict_1b(n: int, b: dict) -> tuple[str, str]:
+    """LLM1b (amendment 2026-12-04): fixed blend vs mid on paired Brier, judged once >= N_FINAL settled markets."""
+    if n < N_FINAL:
+        return "PENDING", f"{n}/{N_FINAL} settled forecast markets"
+    if b.get("hi") is not None and b["hi"] < 0:
+        return "PASS", f"blend-minus-mid Brier CI upper {b['hi']:+.5f} < 0 (model adds information; NOT a trading license)"
+    return "DEAD", f"blend-minus-mid Brier CI [{b.get('lo')}, {b.get('hi')}] includes 0 or the blend is worse"
+
+
 def price_bucket(p: float) -> str:
     for hi, lab in ((0.10, "<=10c"), (0.30, "11-30c"), (0.70, "31-70c"), (0.90, "71-90c")):
         if p <= hi + 1e-9:
@@ -175,7 +189,7 @@ def score(rows: list[dict], settle: dict) -> dict:
     pm = np.array([r["p_model"] for r in Bm], float)
     mid = np.array([r["mid"] for r in Bm], float)
     d = (pm - y) ** 2 - (mid - y) ** 2
-    brier = cluster_boot(g, d, np.ones_like(d))
+    brier = cluster_boot(g, d, np.ones_like(d), alpha=ALPHA)
     brier.update({"brier_model": float(((pm - y) ** 2).mean()) if len(y) else None,
                   "brier_mid": float(((mid - y) ** 2).mean()) if len(y) else None})
     out["paired_brier_model_minus_mid"] = brier
@@ -184,12 +198,20 @@ def score(rows: list[dict], settle: dict) -> dict:
     Bt = [r for r in S if r.get("bet")]
     pnl = np.array([bet_pnl(r["bet"], y_of[r["ticker"]])[0] for r in Bt], float)
     stk = np.array([bet_pnl(r["bet"], y_of[r["ticker"]])[1] for r in Bt], float)
-    roi = cluster_boot(np.array([r["event_ticker"] for r in Bt]), pnl, stk)
+    roi = cluster_boot(np.array([r["event_ticker"] for r in Bt]), pnl, stk, alpha=ALPHA)
     roi["pnl_usd"] = float(pnl.sum()) if len(pnl) else 0.0
     roi["stake_usd"] = float(stk.sum()) if len(stk) else 0.0
     out["paper_pnl_per_dollar"] = roi
     v, why = verdict(len(Bt), roi, brier)
     out["verdict"], out["verdict_reason"] = v, why
+    # LLM1b primary arm (amendment 12-04)
+    if len(Bm):
+        db1 = (BLEND_W * pm + (1 - BLEND_W) * mid - y) ** 2 - (mid - y) ** 2
+        b1b = cluster_boot(g, db1, np.ones_like(db1), alpha=ALPHA)
+    else:
+        b1b = {"n": 0, "n_clusters": 0, "point": None, "lo": None, "hi": None}
+    out["llm1b_blend_minus_mid_brier"] = b1b
+    out["llm1b_verdict"], out["llm1b_reason"] = verdict_1b(len(Bm), b1b)
 
     # baseline: the same rule with p = mid (prereg: "= 0 minus fees"; it cannot fire when ask >= mid)
     Bmid = [r for r in S if r.get("bet_mid_rule")]
