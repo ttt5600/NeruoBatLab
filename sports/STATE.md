@@ -12,6 +12,10 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-05 02:30Z release_lag merged: LEAD PWLAG1 (PortWatch weekly chokepoints; an existing sniper already sweeps ~25 min after the
+  layer updates; prize ~$861/Tue [100, 2,062]). Decided by Tue 12-08: score with `cd sports && ../.venv_quant/bin/python
+  scripts/rlag_logger_score.py 2026-12-08` after 15:00Z (one-shot cron set). Everything else in that census DEAD.
+  USER (formality): add vault.yaml split windows for portwatch_pubsnipe_fwd, kalshi_llm1_fwd, kalshi_temp_e4c_fwd, forecastex_rtma_fwd2.
 - 12-05 01:50Z TICK: bots healthy (0 errors 8 h; no KILL); orig7 live 80 / +$7.93 (revert lines -15.12/-50.14 not hit); X1 since
   11-18 20 settled / 1 loss / -$0.88 (kill not fired; ROI check at 60). Mail: routine fills/settles only. User said 'yeah continue'
   after the band-cap ask -> agent apply DENIED by the auto-mode classifier (change_size = human) -> user pastes the command

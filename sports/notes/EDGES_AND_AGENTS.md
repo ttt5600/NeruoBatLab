@@ -249,6 +249,9 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
 - **2026-12-05 01:55Z launched (cron tick)**: `arb_cells` (same-instant Kalshi vs Novig / DK Predictions / Fanatics, 3-day bounded
   sampler) -> notes/arb_cells.md; `release_lag` (Kalshi series settling on published sources: post-release staleness census) ->
   notes/release_lag.md.
+  RESULT release_lag (merged 12-05 ~02:30Z): one LEAD (PWLAG1 PortWatch weekly, FUND_BOOK 3b; decided by the 12-08 Tue
+  publication: logger PID in results/release_lag/logger/pid stops 12-08 15:00Z, then scripts/rlag_logger_score.py 2026-12-08);
+  macro prints / AAA / TSA / Netflix / lock-ins / YouTube DEAD; RCP blocked.
 - **2026-12-04 20:15Z launched (user: 'you should be on a cron ... where are you stuck?')**: `e4_expand` (E4 loss audit: maker
   fill adverse selection 4.1%/98 vs paper 2.4%/165 + sub-.97 band losses; capacity: ForecastEx now NWS-settled as TAKER, same-instant
   Kalshi-vs-ForecastEx gaps, other Kalshi weather series) -> notes/e4_expand.md; `llm1` (prior art -> notes/ml_prior_art.md; build

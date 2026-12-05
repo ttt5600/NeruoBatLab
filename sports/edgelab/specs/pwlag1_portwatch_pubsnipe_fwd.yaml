@@ -1,0 +1,29 @@
+id: pwlag1_portwatch_pubsnipe_fwd
+family: kalshi_data_ladders
+dataset: portwatch_pubsnipe_fwd
+rule: edgelab.rules.forward:unwired
+hypothesis: 'FORWARD-ONLY post-publication lag test (agent release_lag, notes/release_lag.md). Kalshi PortWatch weekly
+  series (KXHORMUZWEEKLY, KXSUEZWEEKLY, KXBABELMANDEBWEEKLY, KXPANAMAWEEKLY, KXHORMUZPEAK) keep trading after
+  IMF PortWatch posts the Mon..Sun week on Tuesday. Rule: poll the public ArcGIS layer Daily_Chokepoints_Data every 30 s
+  Tue 10-15Z with a unique cache-busting param (the layer is CDN-cached, max-age 3600; X-Cache logged); T_seen = first
+  poll at which all 7 days of the target week are present for all four chokepoints. For every rung decided by the first-print sum (and HORMUZPEAK by the max daily Hormuz count), paper-buy
+  1 contract of the winning side at the best ask in the book snapshot at T_seen + 60 s (scripts/rlag_logger.py books),
+  only if ask <= 0.97; cost ask + ceil_cent(0.07 a (1-a)); payout = Kalshi settlement. Primary quantities: (a) lead =
+  sweep start (first 2-min bin with >= 200 contracts of winning-side taker buys) minus T_seen; (b) paper ROI and ask
+  presence; (c) $ depth at winning-side asks <= .97 at T_seen + 60 s (capacity). SUCCESS: >= 4 Tuesdays with T_seen
+  before close, median lead >= 2 min, ROI 95% CI lower > 0 over >= 60 paper bets. KILL: median lead < 1 min (we are not
+  first) or ask present on < 20% of decided rungs at T_seen + 60 s. Evidence before registration: one Tuesday
+  (2026-12-01): lastEditDate 11:33:48Z, main sweep 11:58:47Z, 50k contracts / $6,264 net 11:56-12:06Z
+  (results/release_lag/); visibility at lastEditDate unproven (CDN cache).'
+decision_time: 'T_seen + 60 s on publication Tuesdays (Kalshi close 14:00-15:00Z)'
+price_model: taker
+split: vault:portwatch_pubsnipe_fwd
+min_n: 60
+kill:
+  kind: roi_ci_below_zero
+  after_n: 60
+fee:
+  rounding: exact
+  contracts_per_order: 1
+legacy: 'new 2026-12-05 (agent release_lag). Registered before any 2026-12-08+ publication or book was observed.
+  Amended 02:2xZ the same night, before any data: cache-busted polling (critic), HORMUZMAX dropped (scalar), sweep time.'

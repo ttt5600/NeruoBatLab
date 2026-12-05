@@ -158,6 +158,7 @@ redo without a new mechanism. "dev" = development-period backtest; "sealed" = lo
 ### 3b. PAPER / FORWARD TESTING (13) -- judge rule in the last column
 | ID | Edge | Mechanism | Evidence | Judge rule | Files |
 |---|---|---|---|---|---|
+| PWLAG1 (12-05) | PortWatch weekly chokepoint series (KXHORMUZWEEKLY, KXSUEZWEEKLY, KXBABELMANDEBWEEKLY, KXPANAMAWEEKLY, KXHORMUZPEAK): trade after the IMF PortWatch ArcGIS layer updates, before Kalshi reprices | release lag (P-2) | 12-01: layer lastEditDate 11:33:48Z, an existing sniper swept 11:56-12:06Z (50,026 ct, $6,264 net); prize per Tuesday $861 [90% CI 100, 2,062], window 26 min [19, 50] -- mostly timed from the sniper, ONE verified publication time, layer CDN-cached 1 h | edgelab pwlag1_portwatch_pubsnipe_fwd: sweep start minus first fresh (cache-busted) view on Tue 12-08; >= 2 min keeps it (paper), < 1 min kills | notes/release_lag.md, scripts/rlag_*.py, logger PID until 12-08 15:00Z |
 | LLM1 / LLM1b (12-04) | Claude ensemble forecaster (3 Opus + 2 Sonnet, median; price hidden from the model) vs THIN non-weather/sports/crypto/asset Kalshi markets, forward paper | low-attention markets priced by few retail traders | prior art: no study shows an LLM beating a market after fees; 1/3 model + 2/3 market blend beat markets (notes/ml_prior_art.md) | prereg_LLM1_thin_markets.md (+12-04 amendments; 97.5% CIs; LLM1 P&L+Brier at 150 bets, LLM1b blend Brier at 300 markets) | scripts/llm1_*.py, launchd quant-sports-llm1(+score), $4/day subscription cap |
 | FXR1 (12-04) | E4/FX1 rule as TAKER at ForecastEx ask + $0.01, RTMA-settled temps | FX settles on RTMA grid-point max since 11-23; asks now present on 38.5% of picks | post-hoc fxr0 +7.48% [+2.1,+12.7]/191 (carried by 20 asks < .80); asks >= .80 +3.2% [-0.8,+5.5] | edgelab fxr1_rtma_taker_fwd: events 12-05..01-15, n >= 150, station-day CI lower > 0 AND asks >= .80 co-primary; pass = size check only (no size in public feed) | notes/e4_expand.md T2i, scripts/e4x_fx_taker.py, quant-forecastex-paper log |
 | FX1-fwd | E5 rule on live ForecastEx bid/ask | E5 at real quotes | 93 picks by 10-29 [H5] | originally >= 100 settled before live (overridden) [S] | scripts/forecastex_paper.py |
@@ -228,6 +229,14 @@ logger (built, NOT installed; PK1 pass = >= 200 legs, ROI > 0, p < .05) [EA].
 |---|---|---|---|---|
 | FXK-arb | Kalshi vs ForecastEx same-instant weather gaps | settlement highs differ mean -0.51F, SD 1.49, >= 3F on 11.4% of 342 city-days | different settlement sources (station CLI vs RTMA grid max) -> a gap is a basis bet, not arb | scripts/e4x_fx_basis.py |
 | E4-series | E4 recipe on other Kalshi weather series (KXRAIN, KXLOWT 24 cities, hourly) | 605 series, 156 untraded with open markets, none qualifies (>= 86 settled event-days and not already dead) | no qualifying series | scripts/e4x_wx_census.py, results/e4_expand/wx_census.csv |
+
+**Release lag (12-05, agent release_lag, notes/release_lag.md)**
+| ID | Idea | Evidence | Why dead | File |
+|---|---|---|---|---|
+| RL-macro | Trade Kalshi macro prints after the release (CPI, NFP, U3, claims, retail, PCE, ADP, Census/NAR, Fed, BoC, SOFR, TGA) | rules text: markets close before the release (e.g. 8:29 ET) | no post-release window by construction | results/release_lag/rules_econ.txt |
+| RL-close | AAA daily gas, TSA, Netflix after publication | close before the source publishes | same | notes/release_lag.md |
+| RL-lockin | AAA min/max lock-in rungs, Billboard runner-up, Treasury par-yield DIR, YouTube views, measles | AAA $3.83 mean [0, 11.10], median window 0 min; Billboard $23.56 total; yields $9.17 (~$51/yr); YouTube $0/236; AAA terms forbid scripts | too small / no window | results/release_lag/onset_* |
+| RL-rcp | Approval series settling on RealClearPolling | 403 + DataDome captcha | blocked (not bypassed) | notes/release_lag.md |
 
 **In-game / live**
 | ID | Idea | Evidence | Why dead | File |
