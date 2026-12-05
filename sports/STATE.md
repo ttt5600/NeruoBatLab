@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-04 ~21:00Z (session 11-19..12-04; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-05 ~02:00Z (session 11-19..12-05; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,14 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-05 01:50Z TICK: bots healthy (0 errors 8 h; no KILL); orig7 live 80 / +$7.93 (revert lines -15.12/-50.14 not hit); X1 since
+  11-18 20 settled / 1 loss / -$0.88 (kill not fired; ROI check at 60). Mail: routine fills/settles only. User said 'yeah continue'
+  after the band-cap ask -> agent apply DENIED by the auto-mode classifier (change_size = human) -> user pastes the command
+  (FUND_BOOK sec 7 #0). MC1: CK back since 12-02 -> n_flags 10/9/10 (11-24: 14; 11-26..12-01 missing, CK blocked) -> 4 valid of 7;
+  judge after 3 more valid days (~12-07); trajectory = 'neither' zone (5-14/day) -> spot-check only if the bar is met.
+  Agents launched (usage 7%): arb_cells (Novig / DK Predictions / Fanatics vs Kalshi same-instant) and release_lag (census of
+  Kalshi series settling on published sources: post-release staleness). edgelab: llm1/e4c/fxr1 lack vault split entries (scored by
+  their own scripts meanwhile).
 - 12-04 21:15Z LLM1 first launchd run OK (12 ev / 32 mk / 29 paper bets / $1.41). 21/29 bets = 2c longshots where the model says
   .2-.84 vs mid .015-.025 (ads / CC count series) -> likely the predicted 'hedge to .5' failure; no change mid-test; 150-bet verdict in days.
 - 12-04 ~21:00Z AGENTS MERGED (EDGES_AND_AGENTS sec 6): LLM1/LLM1b forward paper DEPLOYED (launchd quant-sports-llm1 hourly, $4/day
