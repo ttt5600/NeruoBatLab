@@ -1,5 +1,6 @@
 # ACT LIST -- what we can put money on now, including the not-proven ones (2026-11-05)
 
+- **2026-12-06 14:03Z: X1 cohort KILLED (pre-registered: 2 losses in the first 30 settled since 11-18; sticky cohort_kill row). orig7 only.**
 User 11-05: "add to our list of edges even if some aren't 100% -- we should be able to act on something."
 This is NOT an edgelab verdict. edgelab (GOAL.md) passes exactly one strategy; everything in tier B is a LEAD that the
 USER chooses to bet at judgment size under the 10-31 bet policy ($1-3/bet, own strategy tag in bet.py, never sized up

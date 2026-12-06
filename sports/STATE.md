@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-05 ~17:55Z (session 11-19..12-05; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-06 ~18:00Z (session 11-19..12-06; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,10 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-06 14:03Z X1 COHORT KILLED by its pre-registered rule** (executor cohort_kill row, sticky): 2 losses within the first 23 settled
+  fills since 11-18 (KXHIGHTATL-26NOV19-T69 -$4.98, KXHIGHTATL-26DEC05-B79.5 -$4.98); X1 since 11-18 ~-$5.3. orig7 continues
+  (87 settled / +$16.79). Restarting X1 = new KALSHI_X1_KILL_SINCE + a new pre-registration (user). Live total +$11.38 / 180 settled.
+  Mac now on PT (user back in US); laptop sleeps overnight -> LLM1 hourly runs skip while asleep (order window 19-22 PT unaffected).
 - 12-05 17:50Z TICK: 12-04 night 6/6 won (+$8.72; first 48-ct nights at the $281 cap); live total +$15.68 (176 settled / 171 won);
   orig7 86 / +$16.65; 0 errors 8 h. LLM1 127 forecasts / 89 paper bets / 31 events, 0 settled; its $1 per-event reserve makes the
   $4 UTC-day cap stop at ~$3 (events sighted later forecast next day; not changed). MC1 12-05 n_flags 8 (5 valid dates; judge
