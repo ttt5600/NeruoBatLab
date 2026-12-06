@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-06 ~18:00Z (session 11-19..12-06; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-06 ~23:55Z (session 11-19..12-06; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,13 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-06 23:50Z TICK: bots healthy; 1x 401 header_timestamp_expired 20:18Z (3rd in 2 days; clock offset +0.03 s via sntp, so
+  not drift; outside the order window, next run recovers). KFG1 live $2 fills: BUF@NE NE2 YES won +$2.25 -> 11 settled, 9 won,
+  +$10.77 (exp_settle_probe.py; market-implied ~5.3 wins = sum of fill prices; measurement stake, forward judge at 100 paper
+  bets per notes/kalshi_fg_markets.md sec 5). LLM1 first settlements (score_20261206.json, NOT a verdict, 11-13 events): 36/150
+  paper bets, paper P&L +$24.01 / $45.99 carried by 5 'no 31-70c' bets (+$30.29); all 28 bets at <=10c lost (-$7.12); Brier
+  model .217 vs mid .062 (model worse); LLM1b blend-mid +0.0097 [-0.027,+0.035]. MC1 12-06 n_flags 9 (6 valid dates; judge
+  after 12-07). Usage 63% weekly.
 - **12-06 14:03Z X1 COHORT KILLED by its pre-registered rule** (executor cohort_kill row, sticky): 2 losses within the first 23 settled
   fills since 11-18 (KXHIGHTATL-26NOV19-T69 -$4.98, KXHIGHTATL-26DEC05-B79.5 -$4.98); X1 since 11-18 ~-$5.3. orig7 continues
   (87 settled / +$16.79). Restarting X1 = new KALSHI_X1_KILL_SINCE + a new pre-registration (user). Live total +$11.38 / 180 settled.
