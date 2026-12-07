@@ -12,12 +12,16 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-07 00:35Z KFG1 -> money scoreboard: new sports/scripts/exp_settle_export.py rebuilds ~/.claude/quant-kalshi/data/exp_exec.jsonl
+  (settle rows, read only by `money`), run from the kfg1 qs_job case at most every 3 h (deployed; manual run placed no order).
+  KFG1 live now 13 settled / 10 won / +$10.58, market-implied 6.70 wins (HOU@PIT 12-06: 1 won, 1 lost). Peer added lead_exec.
 - 12-07 scoreboard peer: non-trading money goes in via `money earned|spent|potential`; trading P&L is auto-read but ONLY from
   kalshi_exec + forecastex_exec -> told the peer lead_exec (53 live settles, -$13.57) and KFG1 exp fills (+$10.77) are missing.
   USER: c04 DraftKings last $50 welcome claim by ~12-11 22:19 PT (DK = user-only; then `money checked c04`).
 - 12-06 23:50Z TICK: bots healthy; 1x 401 header_timestamp_expired 20:18Z (3rd in 2 days; clock offset +0.03 s via sntp, so
   not drift; outside the order window, next run recovers). KFG1 live $2 fills: BUF@NE NE2 YES won +$2.25 -> 11 settled, 9 won,
-  +$10.77 (exp_settle_probe.py; market-implied ~5.3 wins = sum of fill prices; measurement stake, forward judge at 100 paper
+  +$10.77 (exp_settle_probe.py; market-implied 5.39 wins = sum of the cost of the side bought [CORRECTED 12-07: first
+  written as 'sum of fill prices', wrong for NO buys]; measurement stake, forward judge at 100 paper
   bets per notes/kalshi_fg_markets.md sec 5). LLM1 first settlements (score_20261206.json, NOT a verdict, 11-13 events): 36/150
   paper bets, paper P&L +$24.01 / $45.99 carried by 5 'no 31-70c' bets (+$30.29); all 28 bets at <=10c lost (-$7.12); Brier
   model .217 vs mid .062 (model worse); LLM1b blend-mid +0.0097 [-0.027,+0.035]. MC1 12-06 n_flags 9 (6 valid dates; judge

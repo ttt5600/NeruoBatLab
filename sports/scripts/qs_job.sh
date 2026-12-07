@@ -166,6 +166,11 @@ case "$job" in
              ( cd "$HOME/.claude/quant-kalshi" && /usr/bin/caffeinate -i .venv/bin/python scripts/exp_exec.py kfg1 ); r3=$?;
              m=$(( r1 > r2 ? r1 : r2 )); exit $(( m > r3 ? m : r3 )); } 2>&1); rc=$?
     echo "$(date '+%F %T %Z') rc=$rc" > state/kfg1_heartbeat
+    # money scoreboard: rebuild data/exp_exec.jsonl (KFG1 live settle rows) at most every 3 h; read-only GETs, own state file
+    xf="$HOME/.claude/quant-kalshi/data/exp_exec.jsonl"
+    if [ ! -f "$xf" ] || [ -n "$(find "$xf" -mmin +180 2>/dev/null)" ]; then
+      "$PY" scripts/exp_settle_export.py > state/exp_export_last 2>&1 || echo "exp_settle_export failed: $(tail -1 state/exp_export_last)" >> "$LOG"
+    fi
     if [ $rc -ne 0 ] || [ -n "$out" ]; then
       { echo "=== $(date '+%F %T %Z') $job: kfg1_paper.py tick+settle"; printf '%s\n' "$out"; echo "exit $rc"; } >> "$LOG"
     fi ;;
