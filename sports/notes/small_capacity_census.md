@@ -434,8 +434,22 @@ pre-registration does not say what happens then -- lead/user decide extend-or-st
 Seven daily scans starting the PT day the lead installs the job (launchd's first tick comes ~30 min after bootstrap,
 so an install before ~22:00 PT scans the same day). **Judge date = install date + 7 days**, using the last
 `daily.jsonl` row per date for the 7 scan dates (median of `n_flags`) plus the user's spot-check sheet. Example: install
-2026-11-25 -> scan days 11-25..12-01 -> judge 2026-12-02. Lead: write the actual install date here: INSTALL_DATE = ____.
+2026-11-25 -> scan days 11-25..12-01 -> judge 2026-12-02. Lead: write the actual install date here: INSTALL_DATE = 2026-11-25.
 Missing days (exit 2 all 6 tries) count as missing, not as 0; if >= 2 of 7 are missing, extend by the missing days.
+
+### MC1 7-day judgement (lead, 2026-12-07 ~18:10Z)
+- Valid scan dates (last daily.jsonl row per date, n_flags not null): 11-24 14, 12-02 10, 12-03 9, 12-04 10, 12-05 8, 12-06 9,
+  12-07 10. 11-26..12-01 missing (CK pricelist blocked), extended per the missing-days rule. **Median 10 flags/day.**
+- Verdict: **NEITHER** (below the >= 15/day success bar, above the < 5/day kill bar). The volume half of success fails, so
+  the spot-check cannot rescue a pass. Rule for 'neither' written before the final days (STATE 12-05 01:50Z): spot-check
+  only if the bar is met -> no spot-check requested; paper phase STOPPED (no extension). Not a kill by the prereg.
+- Post-hoc (not part of the prereg; computed after judging from data/mc1/<date>.json flags keyed by name+set+foil): the
+  daily flags are mostly the SAME cards: 20 unique cards over the 7 scans, 10 of them flagged on >= 3 dates. One copy of
+  each at its latest scan = $124.58 nominal net (unverified, before condition grading). So the daily net_1copy sums
+  ($47-102/day) are not additive income: the stream is a ~$125 one-time pool plus about one new card per day.
+- Lesson: a daily scan count measures how many gaps are visible, not how many new ones open; count unique items
+  (and their arrival rate) before reading a daily total as capacity.
+- Scanner job left running ($0, read-only). Harvesting the pool (buy ~20 cards, ship to CK) is the user's call.
 
 ### What the user must do (spot-check, ~20-30 min, $0, no purchases)
 1. On ONE scan day inside the week (same morning as the scan -- prices move daily), open

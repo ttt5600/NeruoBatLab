@@ -37,7 +37,7 @@ def sh(cmd, timeout=120):
     try:
         return subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout).stdout
     except subprocess.TimeoutExpired:
-        return "TIMEOUT"
+        return f"TIMEOUT after {timeout}s: {cmd[:60]}"
 
 
 def main():
@@ -47,7 +47,7 @@ def main():
     since = prev.get("ts") or (now - dt.timedelta(hours=8)).isoformat()
     flags, info = [], []
 
-    st = sh(f"cd {K} && .venv/bin/python scripts/kalshi_exec.py status 2>&1").splitlines()
+    st = sh(f"cd {K} && .venv/bin/python scripts/kalshi_exec.py status 2>&1", 75).splitlines()
     info += [l.rstrip() for l in st[5:8] if l.strip()]
 
     kills = [p for p in ("KILL", "data/KILL", "LEAD_KILL", "data/LEAD_KILL") if (K / p).exists()]
@@ -102,7 +102,7 @@ def main():
     seen_mail = set(prev.get("mail", []))
     mail_now = []
     if "--no-mail" not in args:
-        out = sh("gmailx search all 'from:(kalshi.com OR interactivebrokers.com OR forecastex.com) newer_than:1d' -n 25 2>&1", 90)
+        out = sh("gmailx search all 'from:(kalshi.com OR interactivebrokers.com OR forecastex.com) newer_than:1d' -n 25 2>&1", 60)
         if "invalid_grant" in out or "expired" in out.lower() and "token" in out.lower():
             flags.append("gmailx token expired -> user re-login")
         mail_now = [l.strip() for l in out.splitlines() if l.startswith("*") and not any(k in l for k in ROUTINE_MAIL)]

@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-07 ~08:50Z (session 11-19..12-07; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-07 ~18:15Z (session 11-19..12-07; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,10 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-07 18:10Z MC1 JUDGED: NEITHER** (median 10 flags/day over 7 valid dates; success needs >= 15, kill < 5). Paper phase
+  stopped, no spot-check (pre-written 12-05 rule). Post-hoc: 20 unique cards in 7 scans (~$125 one-time pool, ~1 new/day),
+  so the daily sums were not capacity. Notes: small_capacity_census.md 'MC1 7-day judgement'. Weather 12-06 night: 5 settled
+  +$8.71; live total +$20.09 (185 settled / 179 won); orig7 91 / +$25.48.
 - 12-07 08:50Z TICK v2 (peer token audit: this session $103 API-equivalent since 11-30, 875 calls at 183k ctx/call; 7 idle
   cache rebuilds $16): new sports/scripts/tick_digest.py does health/mail/inbox/LLM1/MC1/KFG1/usage in ONE call and prints
   NOCHANGE or CHANGED: items (state ~/.claude/quant-sports/state/tick_digest.json). Cron 39003ffd replaced by d41624b2 (same
