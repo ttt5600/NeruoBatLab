@@ -21,7 +21,7 @@ REPO = Path(__file__).resolve().parents[1]
 STATE = QS / "state/tick_digest.json"
 TRANSIENT = ("header_timestamp_expired", "ConnectionError", "ConnectTimeout", "ReadTimeout")
 ROUTINE_MAIL = ("Traders' Insight", "Traders Insight", "Markets settled", "Market Settled", "Sold ", "Bought ",
-                "Market Paid Out", "Order Filled", "Think Before You Click")
+                "Market Paid Out", "Order Filled", "Think Before You Click", "Webinars", "Upcoming Events")
 SMALL_LOSS = -3.0        # lead_exec / exp_exec ($2-5 measurement and lead bets): only flag losses at or below this
 CRON_RENEW_DAYS = 6
 
