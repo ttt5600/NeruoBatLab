@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-07 ~18:15Z (session 11-19..12-07; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-08 ~10:00Z (session 11-19..12-08; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-08 PARKED (needs the user here): headless launchd tick (tick_digest.py; fresh `claude -p` only on CHANGED). Cost peer
+  relayed the user's 'agreed on fund scheduled check' from another session; `hub verify fund --action install_scheduled_agent`
+  = unknown -> park. Wrinkle: launchd cannot read ~/Desktop (TCC), where this repo lives -> headless run would write to
+  ~/.claude/quant-sports/state/ + a Mac notification and the next session merges, unless the user grants Full Disk Access.
+  In-session cron d41624b2 keeps running until then.
 - **12-07 18:10Z MC1 JUDGED: NEITHER** (median 10 flags/day over 7 valid dates; success needs >= 15, kill < 5). Paper phase
   stopped, no spot-check (pre-written 12-05 rule). Post-hoc: 20 unique cards in 7 scans (~$125 one-time pool, ~1 new/day),
   so the daily sums were not capacity. Notes: small_capacity_census.md 'MC1 7-day judgement'. Weather 12-06 night: 5 settled
