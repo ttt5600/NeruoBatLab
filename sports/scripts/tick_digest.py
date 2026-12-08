@@ -22,6 +22,9 @@ STATE = QS / "state/tick_digest.json"
 TRANSIENT = ("header_timestamp_expired", "ConnectionError", "ConnectTimeout", "ReadTimeout")
 ROUTINE_MAIL = ("Traders' Insight", "Traders Insight", "Markets settled", "Market Settled", "Sold ", "Bought ",
                 "Market Paid Out", "Order Filled", "Think Before You Click", "Webinars", "Upcoming Events")
+NEWSLETTER_FROM = "noresponse@email.in"   # IBKR marketing sender (truncated in gmailx output): flag only on IMPORTANT words
+IMPORTANT = ("rule", "settle", "resolution", "resolve", "source", "change", "restrict", "deposit", "withdraw", "account",
+             "terms", "notice", "specification", "action required", "verify", "suspend", "close")
 SMALL_LOSS = -3.0        # lead_exec / exp_exec ($2-5 measurement and lead bets): only flag losses at or below this
 CRON_RENEW_DAYS = 6
 
@@ -105,7 +108,8 @@ def main():
         out = sh("gmailx search all 'from:(kalshi.com OR interactivebrokers.com OR forecastex.com) newer_than:1d' -n 25 2>&1", 60)
         if "invalid_grant" in out or "expired" in out.lower() and "token" in out.lower():
             flags.append("gmailx token expired -> user re-login")
-        mail_now = [l.strip() for l in out.splitlines() if l.startswith("*") and not any(k in l for k in ROUTINE_MAIL)]
+        mail_now = [l.strip() for l in out.splitlines() if l.startswith("*") and not any(k in l for k in ROUTINE_MAIL)
+                    and not (NEWSLETTER_FROM in l and not any(w in l.lower() for w in IMPORTANT))]
         fresh = [m for m in mail_now if m not in seen_mail]
         if fresh:
             flags.append("new venue mail: " + " || ".join(m[:150] for m in fresh))
