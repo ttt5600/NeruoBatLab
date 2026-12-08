@@ -238,6 +238,13 @@ logger (built, NOT installed; PK1 pass = >= 200 legs, ROI > 0, p < .05) [EA].
 | RL-lockin | AAA min/max lock-in rungs, Billboard runner-up, Treasury par-yield DIR, YouTube views, measles | AAA $3.83 mean [0, 11.10], median window 0 min; Billboard $23.56 total; yields $9.17 (~$51/yr); YouTube $0/236; AAA terms forbid scripts | too small / no window | results/release_lag/onset_* |
 | RL-rcp | Approval series settling on RealClearPolling | 403 + DataDome captcha | blocked (not bypassed) | notes/release_lag.md |
 
+**Cross-venue same-instant arb (12-08, agent arb_cells, notes/arb_cells.md; results/arb_cells/final_report.json)**
+| ID | Idea | Evidence | Why dead | File |
+|---|---|---|---|---|
+| ARB-NOVIG | Kalshi vs Novig two-leg arb (sports props/totals/winners) | 72 h sampler 12-05 02:10Z..12-08 01:59Z, 2,495 cycles, 0 errors; 6,832 size-backed confirms, net@10ct median -4.1c; prereg episodes 1 (< 5) | KILL by prereg | scripts/arb_cells_sampler.py |
+| ARB-CDNA | Kalshi vs Crypto.com (CDNA) two-leg arb | prereg episodes 10 over 4 days / 9 games (RARE 5-19 = 'not a strategy' per prereg); sensitivities 7-16, all < 20; episode max net median 2.6c, most last one ~60 s cycle | rare + fleeting; sell-to-open + fee rounding never verified | scripts/arb_cells_sampler.py |
+(DK Predictions, Fanatics: blocked/not sampled. Coverage caveat: by-design Kalshi blackout 03:00-06:00Z and :00-:09 each hour -> 41.6 Kalshi-open hours covered; prime-time US evenings partly unsampled.)
+
 **Info lag (12-05, agent goalie_lag, notes/goalie_lag.md)**
 | ID | Idea | Evidence | Why dead | File |
 |---|---|---|---|---|

@@ -263,6 +263,8 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
   OPEN: needs sell-to-open + fee rounding checked by a human); Fanatics + DK Predictions BLOCKED (login / Akamai). 72 h sampler PID
   61863 ends 12-08 02:10Z -> results/arb_cells/final_report.json (score novig/cdna .prereg.episodes; bar >= 20 events over >= 3 d,
   kill < 5). One-shot cron set for 12-08 ~03:13Z.
+  FINAL (scored 12-08 by lead): Novig 1 prereg episode -> KILL; CDNA 10 episodes / 4 days -> RARE ('not a strategy');
+  71.8 h span, 2,495 cycles, 0 errors; FUND_BOOK 3d ARB-NOVIG / ARB-CDNA.
 - **2026-12-04 20:15Z launched (user: 'you should be on a cron ... where are you stuck?')**: `e4_expand` (E4 loss audit: maker
   fill adverse selection 4.1%/98 vs paper 2.4%/165 + sub-.97 band losses; capacity: ForecastEx now NWS-settled as TAKER, same-instant
   Kalshi-vs-ForecastEx gaps, other Kalshi weather series) -> notes/e4_expand.md; `llm1` (prior art -> notes/ml_prior_art.md; build
