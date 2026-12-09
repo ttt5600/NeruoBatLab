@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-08 ~19:20Z (session 11-19..12-08; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-09 ~07:30Z (session 11-19..12-09; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,10 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-08 PWLAG1 KILLED by its pre-registered rule** (rlag_logger_score.py 2026-12-08): PortWatch weekly layer edited 13:18:09Z,
+  first cache-busted view 13:27:02Z, but winning sides were already being bought from 06:08Z (lead -439 min; < 1 min = kill)
+  and the book at 13:31Z had 0 asks <= .97 on 70 decided markets. Logger healthy (median poll 0.5 min, ended 15:08Z). Likely
+  cause: the sweeper reads an earlier source (PortWatch daily data), so the weekly layer is not first. Release-lag family closed.
 - **12-08 arb_cells FINAL** (final_report.json, window 12-05 02:10Z..12-08 01:59Z, 71.8 h, 2,495 cycles, 0 errors): Novig
   1 prereg episode -> KILL; CDNA 10 episodes over 4 days / 9 games -> RARE 5-19 ('not a strategy' per prereg; sensitivities
   7-16, all < 20; median max net 2.6c, mostly one ~60 s cycle). Caveat: by-design Kalshi blackout 03-06Z + :00-:09 -> 41.6

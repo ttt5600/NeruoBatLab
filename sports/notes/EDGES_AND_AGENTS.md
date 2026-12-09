@@ -265,6 +265,8 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
   kill < 5). One-shot cron set for 12-08 ~03:13Z.
   FINAL (scored 12-08 by lead): Novig 1 prereg episode -> KILL; CDNA 10 episodes / 4 days -> RARE ('not a strategy');
   71.8 h span, 2,495 cycles, 0 errors; FUND_BOOK 3d ARB-NOVIG / ARB-CDNA.
+  PWLAG1 DECIDED 12-08 (lead): KILL. Logger ran to 15:08Z (413 polls since 12-07 12Z, median 0.5 min, max gap 44 min);
+  layer edit 13:18:09Z seen 13:27:02Z (TCP_MISS); sweep 06:08Z -> lead -439 min; 0 asks <= .97 at 13:31Z. FUND_BOOK 3b PWLAG1 struck.
 - **2026-12-04 20:15Z launched (user: 'you should be on a cron ... where are you stuck?')**: `e4_expand` (E4 loss audit: maker
   fill adverse selection 4.1%/98 vs paper 2.4%/165 + sub-.97 band losses; capacity: ForecastEx now NWS-settled as TAKER, same-instant
   Kalshi-vs-ForecastEx gaps, other Kalshi weather series) -> notes/e4_expand.md; `llm1` (prior art -> notes/ml_prior_art.md; build
