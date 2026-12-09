@@ -217,3 +217,17 @@ failure; the blend / MMC test needs its own prereg. Source: sports/notes/ml_prio
   is 0.015-0.025 or 0.985 (KX*ADS, KX*CC series). That is the prior-art failure mode (model hedges to 0.5 on markets whose resolution
   data the market already sees). Not changed mid-test: the prereg kill rule decides. At ~29 bets per 12 events the 150-bet LLM1 check
   arrives in days, and the LLM1b 300-market blend check soon after; a fast kill is a cheap answer.
+
+## 11. VERDICT LLM1: DEAD (2026-12-09, ~/.claude/quant-sports/results/llm1/score_20261209.json)
+- Pre-registered kill (prereg_LLM1_thin_markets.md line 16): at 150 settled, model Brier worse than mid -> dead. 153 settled
+  paper bets / 233 settled forecast markets / 68 events (lookahead_flagged 0, void 0).
+- Paired Brier model - mid +0.111 [97.5% event-clustered CI +0.052, +0.180]: model 0.216 vs mid 0.105. The market's own
+  price is about twice as accurate as the 5-model ensemble with the price hidden.
+- Paper P&L +$16.89 on $303.11 (+5.6% per $, CI -48.9% to +52.2%: not distinguishable). 85 bets at <= 10c lost $24.93 of
+  $34.93 staked; the 'no 31-70c' bucket (+$27.47 on 17 bets) carries the positive point. No re-slicing (prereg line 17).
+- LLM1b (blend 1/3 model + 2/3 mid) still PENDING: 233/300 settled, point +0.0095 [-0.0057, +0.025]. It needs no new
+  LLM calls, so new forecasting is paused (state/llm1_forecast_stop; qs_job.sh llm1); llm1-score keeps scoring the 519
+  logged forecasts until >= 300 settle.
+- Lesson: with the price hidden, a general LLM ensemble is far worse calibrated than even thin Kalshi markets, mostly by
+  putting 20-80% on outcomes the market prices at 1-3% (section 10). The disagreement was the model's error, not the
+  market's. Retail 'vibe' pricing on thin markets is not where an LLM beats the crowd.

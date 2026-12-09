@@ -246,6 +246,9 @@ case "$job" in
   llm1)         # LLM1 / LLM1b forward paper (notes/prereg_LLM1_thin_markets.md): hourly; forecasts each NEW thin Kalshi event once
                 # via `claude -p` (user's subscription, no cash), capped at $4/day list-price equivalent and 12 events per run;
                 # read-only Kalshi GETs; writes results/llm1/*.jsonl. No orders, no keys. launchd 3600 s.
+    # 2026-12-09: LLM1 DEAD at 153 settled (model Brier worse than mid); LLM1b needs no new forecasts (519 logged, judged
+    # at >= 300 settled) -> state/llm1_forecast_stop pauses new forecasts; llm1-score keeps running.
+    [ -f state/llm1_forecast_stop ] && exit 0
     run scripts/llm1_log.py run --daily-cap-usd 4 --max-events 12 ;;
   llm1-score)   # LLM1 scorer: once per PT day at the first run >= 08:40 PT; read-only settlement GETs, $0. launchd 3600 s.
     [ "$((10#$hm))" -ge 840 ] || exit 0

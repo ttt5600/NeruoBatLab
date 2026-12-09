@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-09 ~07:30Z (session 11-19..12-09; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-09 ~23:55Z (session 11-19..12-09; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,10 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-09 LLM1 DEAD by its pre-registered rule** (score_20261209.json): 153 settled paper bets, model Brier .216 vs mid .105
+  (paired +0.111, 97.5% CI [+0.052, +0.180], 68 events). Paper P&L +5.6%/$ not distinguishable. LLM1b (blend) pending 233/300
+  settled, point +0.0095 [-0.006, +0.025]; new forecasts paused (state/llm1_forecast_stop), scorer keeps running on the 519
+  logged forecasts. Weather: live +$26.03 / 191 settled; orig7 97 / +$31.42.
 - **12-08 PWLAG1 KILLED by its pre-registered rule** (rlag_logger_score.py 2026-12-08): PortWatch weekly layer edited 13:18:09Z,
   first cache-busted view 13:27:02Z, but winning sides were already being bought from 06:08Z (lead -439 min; < 1 min = kill)
   and the book at 13:31Z had 0 asks <= .97 on 70 decided markets. Logger healthy (median poll 0.5 min, ended 15:08Z). Likely

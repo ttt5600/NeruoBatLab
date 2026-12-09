@@ -21,7 +21,7 @@ REPO = Path(__file__).resolve().parents[1]
 STATE = QS / "state/tick_digest.json"
 TRANSIENT = ("header_timestamp_expired", "ConnectionError", "ConnectTimeout", "ReadTimeout")
 ROUTINE_MAIL = ("Traders' Insight", "Traders Insight", "Markets settled", "Market Settled", "Sold ", "Bought ",
-                "Market Paid Out", "Order Filled", "Think Before You Click", "Webinars", "Upcoming Events")
+                "Market Paid Out", "Order Filled", "Think Before You Click", "Webinars", "Upcoming Events", "up next")
 NEWSLETTER_FROM = "noresponse@email.in"   # IBKR marketing sender (truncated in gmailx output): flag only on IMPORTANT words
 IMPORTANT = ("rule", "settle", "resolution", "resolve", "source", "change", "restrict", "deposit", "withdraw", "account",
              "terms", "notice", "specification", "action required", "verify", "suspend", "close")
