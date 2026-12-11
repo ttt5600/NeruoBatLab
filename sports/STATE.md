@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-11 ~12:20Z (session 11-19..12-11; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-11 ~18:00Z (session 11-19..12-11; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,9 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-11 LLM1b DEAD by prereg** (338 settled / 86 events): blend - mid Brier -0.00009 [97.5% CI -0.0137, +0.0135]. Both LLM arms
+  dead. gmailx tokens (lucky, berkeley) EXPIRED 17:47Z -> QUEUE F3 (`gmailx login lucky` / `gmailx login berkeley`); until then
+  the digest flags it every tick and venue mail is unread. Weather: live +$27.95 / 193; orig7 99 / +$33.34; 7d +$20.99.
 - 12-11 nba_injury_lag DEAD (prereg kill, critic OK): Kalshi NBA reprices within a minute of the official injury PDF (often
   before its Last-Modified second); taker -1.94c/ct [-2.54,-1.31]. Q011 (10-30) had already killed it but was not in FUND_BOOK 3d
   -> row added. Queue #2 left: news_lag (general), NFL weather between model runs. All info-lag tests so far: the news is in

@@ -231,3 +231,12 @@ failure; the blend / MMC test needs its own prereg. Source: sports/notes/ml_prio
 - Lesson: with the price hidden, a general LLM ensemble is far worse calibrated than even thin Kalshi markets, mostly by
   putting 20-80% on outcomes the market prices at 1-3% (section 10). The disagreement was the model's error, not the
   market's. Retail 'vibe' pricing on thin markets is not where an LLM beats the crowd.
+
+## 12. VERDICT LLM1b: DEAD (2026-12-11, score_20261211.json)
+- Prereg (prereg_LLM1_thin_markets.md amendment): success = paired Brier(blend 1/3 model + 2/3 mid) < Brier(mid) with the 97.5%
+  event-clustered CI excluding 0 after >= 300 settled forecast markets; kill = CI includes 0 or blend worse.
+- 338 settled forecast markets / 86 events (first daily score past 300; 249 the day before): blend - mid -0.00009,
+  97.5% CI [-0.0137, +0.0135] -> includes 0 -> DEAD (not distinguishable). LLM1 at the same date: model .194 vs mid .131,
+  +0.064 [+0.016, +0.118] (still dead).
+- Both arms dead. Forecasting already paused (state/llm1_forecast_stop); llm1-score still runs daily (harmless, $0).
+- Lesson: even at a fixed 1/3 weight the LLM adds no information over a thin market's own price.
