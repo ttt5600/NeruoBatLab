@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-09 ~23:55Z (session 11-19..12-09; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-11 ~10:30Z (session 11-19..12-11; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,10 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-11 E4 filled-loss audit refreshed** (SIZING_RULE.md 'FILLED-LOSS AUDIT REFRESH'): orig7 98 live fills, ROI +2.40%
+  [-1.85, +5.84] (83 events) ~ sealed E1 +2.87%, n.d. from 0; 3 losses vs 5.0 priced. No alarm, no size step: step 4 gate
+  (depth evidence + own prereg) unmet. User away (portfolio relay 12-11): band-cap command + headless-check yes/no added to
+  ~/.claude/manual-tasks/QUEUE.md (F1, F2). c04 DK claim tracked by money-scout.
 - **12-09 LLM1 DEAD by its pre-registered rule** (score_20261209.json): 153 settled paper bets, model Brier .216 vs mid .105
   (paired +0.111, 97.5% CI [+0.052, +0.180], 68 events). Paper P&L +5.6%/$ not distinguishable. LLM1b (blend) pending 233/300
   settled, point +0.0095 [-0.006, +0.025]; new forecasts paused (state/llm1_forecast_stop), scorer keeps running on the 519

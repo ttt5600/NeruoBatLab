@@ -162,3 +162,16 @@ Backup .env.bak-2026-12-02-preStep3b. Revert baseline (data/step3b.json): orig7 
 orig7 live P&L <= -$50.14. Stops now key on 750: daily -$37.50 (one 48-ct loss pauses 24 h), weekly -$75 (KILL).
 Why it bound: the 12-02 night placed 0 orig7 orders (6 picks skip_cap; the 12-01 night's ~$149 still open), i.e. full night ->
 empty night. 12-01 night settled: 7 won, MIA B86.5 19 ct @ .58 lost -$11.02 (orig7).
+
+**FILLED-LOSS AUDIT REFRESH 2026-12-11 (lead; criteria = notes/e4_expand.md T1a pre-registration: decision number is the
+fill-conditional ROI vs 0 and vs sealed E1 maker +2.87% [+1.84, +3.87])**
+- Data: kalshi_exec fold(journal, live), cohort orig7, settled with held > 0: 98 fills 10-23..12-09, 83 events.
+- Fill-conditional ROI +2.40% per $ committed ($32.38 on $1,348.22), 95% event-clustered bootstrap CI [-1.85%, +5.84%]
+  (B 20,000, seed 20261211); P(ROI < 0) 0.12 in the bootstrap.
+- Losses 3 vs 5.0 implied by fill prices (sum of 1 - price); P(>= 3 | market prices) 0.90 -> fewer losses than priced.
+- Since step 3 (11-27 23:54Z): 27 fills, +$0.52 (+0.07%), 2 losses (MIA 12-01, AUS 12-03, both sub-.97 19-ct band).
+- VERDICT: consistent with sealed E1 (+2.87% inside the CI); not distinguishable from 0 (CI crosses 0). No evidence that
+  filled orders are worse than the sealed fill model already assumed. The audit does not block anything and passes nothing.
+- Step 4 (96 ct) stays OFF: its own gate (this file, STEP 3 APPLIED: fresh depth evidence >= 192 contracts through our price
+  on > half of nights + its own pre-registration) is not met: neither exists. A 96-ct order (~$93 at .97) would also exceed
+  the weekly stop on one loss at B $750 (-$75). Size changes are the user's (hub change_size).
