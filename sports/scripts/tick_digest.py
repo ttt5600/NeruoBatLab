@@ -103,11 +103,14 @@ def main():
             info.append(f"{name}: {len(errs)} transient error(s) in 8 h (ignored)")
 
     seen_mail = set(prev.get("mail", []))
-    mail_now = []
+    mail_now, gmail_expired = [], bool(prev.get("gmail_expired"))
     if "--no-mail" not in args:
         out = sh("gmailx search all 'from:(kalshi.com OR interactivebrokers.com OR forecastex.com) newer_than:1d' -n 25 2>&1", 60)
-        if "invalid_grant" in out or "expired" in out.lower() and "token" in out.lower():
-            flags.append("gmailx token expired -> user re-login")
+        gmail_expired = "invalid_grant" in out or ("expired" in out.lower() and "token" in out.lower())
+        if gmail_expired and not prev.get("gmail_expired"):
+            flags.append("gmailx token expired -> user re-login (flagged once; info line until it clears)")
+        elif gmail_expired:
+            info.append("gmailx token still expired (user queue F3) -> venue mail unread")
         mail_now = [l.strip() for l in out.splitlines() if l.startswith("*") and not any(k in l for k in ROUTINE_MAIL)
                     and not (NEWSLETTER_FROM in l and not any(w in l.lower() for w in IMPORTANT))]
         fresh = [m for m in mail_now if m not in seen_mail]
@@ -161,7 +164,7 @@ def main():
     if "--dry" not in args:
         STATE.write_text(json.dumps({"ts": now.isoformat(), "mail": sorted(set(mail_now) | seen_mail)[-200:],
                                      "mc1_judge_flagged": prev.get("mc1_judge_flagged") or len(mc) >= 7,
-                                     "cron_created": cron_created, **cur_llm}, indent=1))
+                                     "cron_created": cron_created, "gmail_expired": gmail_expired, **cur_llm}, indent=1))
     return 0
 
 
