@@ -47,7 +47,8 @@ orders; money changes stay with the user.
    forecasting papers -> what transfers to a ~$1k account; output notes/ml_prior_art.md.
 1. K-NFL/K50-NFL/K1 forward scoring after Sunday's games (judge on CLV vs Kalshi's own strike, not ROI).
 2. Information edges (the only lever left given execution cost): late news timing (news_lag), goalie confirmations
-   (NHL), weather updates for NFL totals between model runs, official injury designations.
+   (NHL), weather updates for NFL totals between model runs, ~~official injury designations~~ (DEAD 12-11: NIL / Q011; goalie
+   confirmations DEAD 12-05: GLAG).
 3. Live in-game Kalshi vs a real-time sharp feed (depends on sharp_feed_research cost).
 4. Hurricane-landfall NO (LX2 climate +3.0%, 36 events, 0 losses) -- sealed 2025 needs the user's yes.
 5. X1 maker forward paper (17 cities; user call to go live).

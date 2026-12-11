@@ -250,6 +250,7 @@ logger (built, NOT installed; PK1 pass = >= 200 legs, ROI > 0, p < .05) [EA].
 **Info lag (12-05, agent goalie_lag, notes/goalie_lag.md)**
 | ID | Idea | Evidence | Why dead | File |
 |---|---|---|---|---|
+| NIL / Q011 | Buy the opponent on Kalshi NBA winners after the official NBA injury-report PDF moves a high-impact player to Out/Doubtful | Q011 (10-30): -1.61c on 884 bets; fresh window 10-30..12-10 (agent nba_injury_lag, prereg notes/nba_injury_lag_prereg.md): 45 events / 43 games, taker at ~116 s net -1.94c/ct [-2.54,-1.31]; every variant < 0; zero-latency bound -0.43c [-0.87,+0.03] | the PDF is real news (+2.05c) but 97% is in the book within a minute; repricing prints start ~0.4 s BEFORE the PDF's Last-Modified (10/18); Rotowire/ESPN come ~5.7 min after; median move 1.00c < friction 1.95c | scripts/nil_*.py |
 | GLAG | Buy the opponent on Kalshi NHL winners after a surprise starting-goalie report (DFO) | 116 surprises / 133 games; move +0.24c (strong +0.46c), at puck drop +0.06c [-0.35,+0.43]; taker net -2.12c/ct [-2.42,-1.83] (70 ev / 54 games); zero-fee -0.43c; placebo diff -0.07c | market barely moves on goalie news (92/116 'surprises' were already projected); friction 2.03c >> move | scripts/glag_*.py |
 
 **In-game / live**

@@ -1,0 +1,22 @@
+id: nil_p1_high_toout_t1_taker
+family: kalshi_news
+dataset: nba_injury_lag_fresh
+rule: edgelab.rules.forward:unwired
+hypothesis: 'nba_injury_lag (agent 2026-12-11; prereg sports/notes/nba_injury_lag_prereg.md written 12:40Z before any fresh-window
+  price was read). NBA official injury report (15-min PDFs, T0 = max(Last-Modified, header)): a HIGH-impact player (last-10
+  played: >= 5 games, >= 30.0 min, >= 18.0 pts, ESPN box) moves to Out/Doubtful from Probable/Available/unlisted/Questionable
+  between consecutive reports, T0 in [tip-10h, tip-2min]. At the first 1-min candle >= T0+60 s (<= +180 s) buy the opponent
+  on KXNBAGAME at min(ask_opp, 1 - bid_player_team) + fee_total(20, P)/20; valued at the both-market mid at scheduled tip.
+  Window 2026-10-30..2026-12-10 (fresh; Q011 dev/sealed untouched). SUCCESS: n >= 30, mean >= +1c, game-clustered CI lo > 0,
+  size check. KILL: CI hi < 0 or median move T0->close < median friction.'
+decision_time: 'injury-report publication + 1 min'
+price_model: taker
+split: fresh 2026-10-30..2026-12-10 (single scored window; no sealed half)
+min_n: 30
+kill:
+  kind: roi_ci_below_zero
+  after_n: 30
+fee:
+  rounding: exact
+  contracts_per_order: 20
+legacy: 'new 2026-12-11 (agent nba_injury_lag). Same mechanism as Q011 (dead 10-30, family kalshi_news); scored by scripts/nil_prices.py score fresh.'

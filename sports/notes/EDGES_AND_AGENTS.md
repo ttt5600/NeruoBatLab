@@ -248,6 +248,8 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
 ## 6. AGENTS: who did what, where the output is, how to reach them
 - **2026-12-11 ~10:40Z launched (user away; portfolio relay)**: `nba_injury_lag` (queue #2: Kalshi NBA game-price reaction
   to official NBA injury-report status changes; GLAG method) -> notes/nba_injury_lag.md.
+  RESULT (merged 12-11): DEAD by prereg kill, critic accepted (FUND_BOOK 3d NIL / Q011). Lesson: Q011 (10-30) had already
+  killed this idea but was missing from FUND_BOOK 3d, so the do-not-redo check missed it; the agent tested a fresh window instead.
 - **2026-12-05 10:05Z launched (cron tick)**: `goalie_lag` (Kalshi NHL price reaction to starting-goalie confirmations,
   logger data ~/.claude/quant-sports/data/nhl_goalie) -> notes/goalie_lag.md.
   RESULT (merged 12-05): DEAD by its pre-registered kill (FUND_BOOK 3d GLAG; critic accepted). Open bits: post-hoc spec
