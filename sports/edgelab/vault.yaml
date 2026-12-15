@@ -699,3 +699,21 @@ datasets:
       dev: [2026-09-11, 2026-10-25]
       sealed: [2026-10-26, 2026-11-20]     # candles not fetched; user yes only
       forward: [2026-11-21, null]
+  kalshi_nfl_team_sacks:   # kfg_port 12-15: KXNFLTEAMSACK team N+ sacks (KSACK1); prereg notes/kfg_port.md
+    loader: kx_forward_adapter_only   # dev scored by scripts/kfp_sack_dev.py; no edgelab loader -> unwired
+    family: kalshi_sports_pregame
+    hidden: [result]
+    outcome: {kind: result_side, key: bet_id}
+    splits:                                # date = NFL kickoff (UTC); set 2026-12-15 before any quote/outcome join
+      dev: [2026-09-13, 2026-10-26]        # kickoff < 2026-10-26 00:20Z (derived_ladders cut)
+      sealed: [2026-10-26, 2026-12-15]     # weeks 8-15, untouched
+      forward: [2026-12-16, null]
+  kalshi_soccer_corners:   # kfg_port 12-15: big-5 total + team corners ladders (KCORN1); prereg notes/kfg_port.md
+    loader: kx_forward_adapter_only   # dev scored by scripts/kfp_corners_dev.py; no edgelab loader -> unwired
+    family: kalshi_sports_pregame
+    hidden: [result]
+    outcome: {kind: result_side, key: bet_id}
+    splits:                                # date = match start (UTC); set 2026-12-15 before any quote/outcome join
+      dev: [2026-08-15, 2026-10-25]        # start < 2026-10-25 15:00Z
+      sealed: [2026-10-25, 2026-12-15]     # not fetched; user yes only
+      forward: [2026-12-16, null]
