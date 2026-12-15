@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-11 ~18:00Z (session 11-19..12-11; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-15 ~03:35Z (session 11-19..12-15; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- 12-15 03:30Z: kalshi_exec ConnectionError every hourly run 12-14 18:12Z..12-15 02:20Z (laptop network, not Kalshi: public +
+  authenticated calls fine at 03:15Z); 03:03Z night run placed NY B68.5 48 ct orig7 normally. User: 'keep trying' -> agent
+  kfg_port (KFG1-structure count ladders). KFG1 forward paper 20 bets / 13 games, 13 won, +18.5%/$, CLV +0.25c; at ~6/week the
+  100-bet judge falls after the NFL season -> the user's sealed weeks 8-10 (~22 bets) are the only faster evidence (their yes).
+  Weather: live +$33.40 / 198 settled; orig7 104 / +$38.79.
 - **12-11 LLM1b DEAD by prereg** (338 settled / 86 events): blend - mid Brier -0.00009 [97.5% CI -0.0137, +0.0135]. Both LLM arms
   dead. gmailx tokens (lucky, berkeley) EXPIRED 17:47Z -> QUEUE F3 (`gmailx login lucky` / `gmailx login berkeley`); until then
   the digest flags it every tick and venue mail is unread. Weather: live +$27.95 / 193; orig7 99 / +$33.34; 7d +$20.99.
