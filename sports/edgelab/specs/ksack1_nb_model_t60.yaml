@@ -1,0 +1,19 @@
+id: ksack1_nb_model_t60
+family: kalshi_sports_pregame
+dataset: kalshi_nfl_team_sacks
+rule: edgelab.rules.forward:unwired
+hypothesis: 'KSACK1 (prereg notes/kfg_port.md, written before any quote/outcome join). KXNFLTEAMSACK team N+ sacks (2+..6+).
+  Model M_SACK: NB2 on nflverse 2021-25 (log D sack rate, log O sacked rate, spread, total, home; rates shrunk K=200 dropbacks),
+  frozen sha e25e1340. T = kickoff - 60 min; quote = last 1-min candle <= T. YES cost = ask, NO = 1 - bid, cost in [.03,.97];
+  10-lot quadratic taker fee cent-rounded; per team-game the max-edge (rung, side) if edge >= 0.04, 1 ct, hold. Clusters: game.
+  Pass also needs mean CLV > 0 and placebo (ladders shuffled x200) > p95.'
+decision_time: 'kickoff - 60 min (nflverse gameday+gametime ET)'
+price_model: taker
+split: vault:kalshi_nfl_team_sacks
+min_n: 50
+kill:
+  kind: roi_ci_below_zero
+  after_n: 50
+fee:
+  rounding: cent
+legacy: 'new 2026-12-15 (agent kfg_port, KFG1 port). Dev scored by scripts/kfp_sack_dev.py.'

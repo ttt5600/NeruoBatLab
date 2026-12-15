@@ -1,0 +1,20 @@
+id: kcorn1_nb_model_t60
+family: kalshi_sports_pregame
+dataset: kalshi_soccer_corners
+rule: edgelab.rules.forward:unwired
+hypothesis: 'KCORN1 (prereg notes/kfg_port.md, written before any quote/outcome join). Kalshi big-5 soccer total corners
+  (KX<LG>CORNERS) + team corners (KX<LG>TCORNERS). Model M_CORN: side-level NB2 on football-data 2022-26 (causal team
+  corner rates, de-vigged pre-match 1X2 supremacy, O/U 2.5, home, league), total = NB2(mu_h+mu_a); frozen sha a1532d4e.
+  T = start - 60 min; quote = last 1-min candle <= T. YES = ask, NO = 1 - bid, cost in [.03,.97]; 10-lot quadratic taker
+  fee cent-rounded; per unit the max-edge (rung, side) if edge >= 0.04, 1 ct, hold. Clusters: match. Pass also needs mean
+  CLV > 0 and placebo (ladders shuffled within type x200) > p95.'
+decision_time: 'match start - 60 min (occurrence - 3h)'
+price_model: taker
+split: vault:kalshi_soccer_corners
+min_n: 50
+kill:
+  kind: roi_ci_below_zero
+  after_n: 50
+fee:
+  rounding: cent
+legacy: 'new 2026-12-15 (agent kfg_port, KFG1 port). Dev scored by scripts/kfp_corners_dev.py.'

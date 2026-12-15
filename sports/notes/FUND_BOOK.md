@@ -248,6 +248,13 @@ logger (built, NOT installed; PK1 pass = >= 200 legs, ROI > 0, p < .05) [EA].
 | ARB-CDNA | Kalshi vs Crypto.com (CDNA) two-leg arb | prereg episodes 10 over 4 days / 9 games (RARE 5-19 = 'not a strategy' per prereg); sensitivities 7-16, all < 20; episode max net median 2.6c, most last one ~60 s cycle | rare + fleeting; sell-to-open + fee rounding never verified | scripts/arb_cells_sampler.py |
 (DK Predictions, Fanatics: blocked/not sampled. Coverage caveat: by-design Kalshi blackout 03:00-06:00Z and :00-:09 each hour -> 41.6 Kalshi-open hours covered; prime-time US evenings partly unsampled.)
 
+**Count ladders like KFG1 (12-15, agent kfg_port, notes/kfg_port.md; census results/kfg_port/census.csv, 57 series)**
+| ID | Idea | Evidence | Why dead | File |
+|---|---|---|---|---|
+| KSACK1 | Frozen negative-binomial NFL team-sacks model vs KXNFLTEAMSACK ladders, taker T-60 | dev 09-13..10-25: 97 bets / 78 games ROI +26.2% [+10.2,+41.9], placebo p99.5 BUT CLV -1.56c [-2.60,-0.52]; once spreads tightened (.05-.07) +10.3% [-15.7,+34.9] n34; model adds nothing over a base-rate ladder (+6.3pp [-9.7,+22.0]) | pre-registered CLV kill; edge = wide early-season books | scripts/kfp_*.py |
+| KCORN1 | Corners model (football-data) vs Kalshi EPL/LaLiga corner ladders | 20 bets (< 50 min), +7.0% [-31.3,+47.8], placebo p78 (< 80 = kill); Kalshi mid = model on every rung, spreads .01-.02 | prereg kill | scripts/kfp_*.py |
+(No settled markets: Bundesliga/SerieA/Ligue1/MLS corners, every NCAAF team count incl. bowls, NFL team turnovers/TDs, UCL shots, tennis aces, golf birdies; NBA/NCAAB have no team-count ladders. NHL goalie saves = one median line per goalie at .01 spread, not a ladder. Kalshi historical cutoff now 2026-10-16: older events keep only traded-minute candles.)
+
 **Info lag (12-05, agent goalie_lag, notes/goalie_lag.md)**
 | ID | Idea | Evidence | Why dead | File |
 |---|---|---|---|---|
