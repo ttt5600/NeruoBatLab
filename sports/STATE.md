@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-15 ~10:00Z (session 11-19..12-15; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-17 ~09:55Z (session 11-19..12-17; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-17 09:50Z TICKS PAUSED** (weekly_all usage 87% >= the away rule's 80% hand-off line, relayed by portfolio 12-11;
+  resets 12-18 12:00Z): cron 388bf090 deleted; one-shot d28acbdb (12-18 05:13 PT = 13:13Z) re-creates the 3x/day
+  [fund cron tick v2] job (same prompt as before; `python3 sports/scripts/tick_digest.py`). Bots unaffected (launchd; own
+  stops/KILL + notify). No agents running. Live: +$37.24 / 202 settled (196 won); orig7 108 / +$42.63; tonight open $172.08.
+  Open user items: ~/.claude/manual-tasks/QUEUE.md F1 (band caps), F2 (headless check yes/no); KFG1 sealed weeks 8-10 (yes/no).
 - 12-15 kfg_port DONE: no KFG1-like count ladder survives (KSACK1 sacks dead by CLV rule despite dev ROI +26% [+10,+42];
   KCORN1 corners dead; most count families have no settled markets). CAUTION for KFG1 itself: the same signature (ROI up,
   CLV ~0: forward CLV +0.25c) is what killed KSACK1 -> KFG1's 100-bet ROI judge stands, but read its CLV next to ROI.
