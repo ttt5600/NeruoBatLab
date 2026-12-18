@@ -6,10 +6,13 @@ Flags: KILL/LEAD_KILL files, orig7 live P&L at/below a revert line, new cohort_k
 (kalshi_exec, lead_exec, exp_exec), SSL/DNS or non-transient errors (or >= 3 transient) in 8 h, new non-routine venue mail,
 unmerged findings_inbox rows, LLM1/LLM1b verdict not PENDING, MC1 judge due (>= 7 valid dates), usage >= 85%, cron renewal.
 Run: python3 sports/scripts/tick_digest.py [--no-mail] [--dry] (--dry = do not save state).
+Headless (launchd, fund_tick_headless.sh; FUND_TICK_HEADLESS=1): no cron-renewal flag; usage and unmerged inbox rows are
+info lines only; an unreadable findings inbox (~/Desktop is TCC-blocked for launchd) is an info line, not a silent zero.
 """
 import datetime as dt
 import glob
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +20,8 @@ from pathlib import Path
 H = Path.home()
 K = H / ".claude/quant-kalshi"
 QS = H / ".claude/quant-sports"
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(os.environ.get("FUND_REPO") or Path(__file__).resolve().parents[1])   # deployed copy: FUND_REPO = repo sports/
+HEADLESS = os.environ.get("FUND_TICK_HEADLESS") == "1"
 STATE = QS / "state/tick_digest.json"
 TRANSIENT = ("header_timestamp_expired", "ConnectionError", "ConnectTimeout", "ReadTimeout")
 ROUTINE_MAIL = ("Traders' Insight", "Traders Insight", "Markets settled", "Market Settled", "Sold ", "Bought ",
@@ -117,10 +121,14 @@ def main():
         if fresh:
             flags.append("new venue mail: " + " || ".join(m[:150] for m in fresh))
 
-    inbox = jl(REPO / "notes/findings_inbox.jsonl")
-    last = max([i for i, r in enumerate(inbox) if r.get("kind") == "merged"], default=-1)
-    if len(inbox) - last - 1 > 0:
-        flags.append(f"{len(inbox) - last - 1} unmerged findings_inbox rows")
+    try:
+        inbox = [json.loads(l) for l in open(REPO / "notes/findings_inbox.jsonl") if l.strip()]
+        last = max([i for i, r in enumerate(inbox) if r.get("kind") == "merged"], default=-1)
+        if len(inbox) - last - 1 > 0:
+            # headless: agents report to the lead session, which merges; a mid-run agent row must not wake claude -p
+            (info if HEADLESS else flags).append(f"{len(inbox) - last - 1} unmerged findings_inbox rows")
+    except (FileNotFoundError, PermissionError) as e:
+        info.append(f"findings inbox not readable here ({type(e).__name__}; launchd cannot read ~/Desktop) -> lead merges")
 
     sc = sorted(glob.glob(str(QS / "results/llm1/score_2*.json")))
     if sc:
@@ -147,13 +155,13 @@ def main():
     try:
         u = json.loads((H / ".claude/usage-watch/state.json").read_text()).get("percent")
         info.append(f"usage {u}% weekly")
-        if u is not None and u >= 85:
+        if u is not None and u >= 85 and not HEADLESS:
             flags.append(f"usage {u}% >= 85%")
     except (FileNotFoundError, ValueError):
         pass
 
     cron_created = prev.get("cron_created") or now.date().isoformat()
-    if (now.date() - dt.date.fromisoformat(cron_created)).days >= CRON_RENEW_DAYS:
+    if not HEADLESS and (now.date() - dt.date.fromisoformat(cron_created)).days >= CRON_RENEW_DAYS:
         flags.append(f"cron created {cron_created}: re-create the fund tick (7-day expiry), then run with --cron-renewed")
     if "--cron-renewed" in args:
         cron_created = now.date().isoformat()

@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-17 ~09:55Z (session 11-19..12-17; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-18 ~07:45Z (session 11-19..12-18; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,21 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-18 07:45Z USER (12-17, multi-select answer to 'go for it'): all four YES.**
+  (1) F1 band caps APPLIED: ~/.claude/quant-kalshi/.env KALSHI_PRICE_BAND_CAPS=0.97:48,0.93:19,0.92:18,0.90:15,0.88:12,0.85:10,
+  0.80:7,0.75:6,0.67:4,0:3 (backup .env.bak-2026-12-17-preKellyBands); contract_cap() checked: .97->48 .95->19 .91->15 .86->10
+  .77->6 .58->3. Undo: cp that backup over .env.
+  (2)+(3) checks resumed AS A HEADLESS launchd job (option a): com.jonathanwang.quant-fund-tick at 01:17/09:17/15:17 local runs
+  scripts/fund_tick_headless.sh (deployed ~/.claude/quant-sports/scripts/): tick_digest.py (FUND_TICK_HEADLESS=1: no cron-renewal
+  flag; usage + inbox = info lines) -> NOCHANGE = $0; CHANGED = Mac notification + one `claude -p` (dontAsk; Read/Grep/Glob,
+  gmailx search/read, Edit only ~/projects/fund-tick/**; .env read denied; no MCP/web/agents; $1.50 cap; 600 s) writing
+  ~/projects/fund-tick/{LATEST,NOTES}.md. Tested: launchd auth OK; inside-write allowed, outside-write/shell/.env denied;
+  headless writes under ~/.claude are refused even with an allow rule (hence ~/projects). ctx_inject.py shows run.log + NOTES
+  since the last '## merged' line at session start -> lead merges. Session cron 11c3bf5a DELETED (replaced). Research agents now
+  launch only when this lead session is active. Default model from user settings (claude-fable-5-2; CLI warns 'unrecognized').
+  (4) KFG1 SEALED weeks 8-10 unseal approved -> agent kfg1_sealed running (one-time score vs kalshi_fg_markets.md prereg).
+  First headless run 07:36Z: kalshi_exec ConnectionError 12-17 19:08Z..23:08Z (5 runs, daytime again); orders resumed 03:03Z,
+  last 06:03Z; no errors after 23:08Z. KFG1 exp: 20 settled, 14 won, +$11.01 (implied 10.39).
 - **12-17 09:50Z TICKS PAUSED** (weekly_all usage 87% >= the away rule's 80% hand-off line, relayed by portfolio 12-11;
   resets 12-18 12:00Z): cron 388bf090 deleted; one-shot d28acbdb (12-18 05:13 PT = 13:13Z) re-creates the 3x/day
   [fund cron tick v2] job (same prompt as before; `python3 sports/scripts/tick_digest.py`). Bots unaffected (launchd; own

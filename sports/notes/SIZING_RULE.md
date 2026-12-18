@@ -175,3 +175,9 @@ fill-conditional ROI vs 0 and vs sealed E1 maker +2.87% [+1.84, +3.87])**
 - Step 4 (96 ct) stays OFF: its own gate (this file, STEP 3 APPLIED: fresh depth evidence >= 192 contracts through our price
   on > half of nights + its own pre-registration) is not met: neither exists. A 96-ct order (~$93 at .97) would also exceed
   the weekly stop on one loss at B $750 (-$75). Size changes are the user's (hub change_size).
+
+## BAND CAPS APPLIED 2026-12-17 (user yes; QUEUE F1)
+KALSHI_PRICE_BAND_CAPS=0.97:48,0.93:19,0.92:18,0.90:15,0.88:12,0.85:10,0.80:7,0.75:6,0.67:4,0:3 in ~/.claude/quant-kalshi/.env
+(backup .env.bak-2026-12-17-preKellyBands, previous 0.97:48,0:19). contract_cap(cfg,'orig7',p,'live') after the edit:
+.98/.97 -> 48, .95/.93 -> 19, .91 -> 15, .89 -> 12, .86 -> 10, .82 -> 7, .77 -> 6, .70 -> 4, .58 -> 3. Only bets below .97 shrink;
+the 48-ct top band (step 3b) is unchanged. Undo: cp the backup over .env.

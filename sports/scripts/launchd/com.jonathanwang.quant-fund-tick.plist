@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.jonathanwang.quant-fund-tick</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>/Users/jonathanwang/.claude/quant-sports/scripts/fund_tick_headless.sh</string></array>
+  <key>WorkingDirectory</key><string>/Users/jonathanwang/.claude/quant-sports</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key><string>/Users/jonathanwang</string>
+  </dict>
+  <key>StartCalendarInterval</key><array>
+    <dict><key>Hour</key><integer>1</integer><key>Minute</key><integer>17</integer></dict>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>17</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>17</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/Users/jonathanwang/.claude/quant-sports/logs/launchd-fund-tick.out</string>
+  <key>StandardErrorPath</key><string>/Users/jonathanwang/.claude/quant-sports/logs/launchd-fund-tick.err</string>
+</dict></plist>

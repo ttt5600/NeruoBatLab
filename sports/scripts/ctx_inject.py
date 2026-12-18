@@ -65,6 +65,20 @@ def oddlot_recent(days: int = 10, n: int = 6) -> str:
     return "\n".join(out) + "\n(read the filing + check price vs floor before acting; notes/money_now.md section B)"
 
 
+def fund_tick_notes(n_log: int = 6, n_notes: int = 25) -> str:
+    """Headless launchd fund checks (scripts/fund_tick_headless.sh, user 2026-12-17): recent run lines + the end of NOTES.md.
+    The lead merges anything new into STATE.md and then adds a '## merged <ts>' line to NOTES.md."""
+    d = Path.home() / "projects/fund-tick"
+    try:
+        log = (d / "run.log").read_text().splitlines()[-n_log:]
+        notes = (d / "NOTES.md").read_text().splitlines()
+    except OSError as e:
+        return f"(no headless notes: {e})"
+    last = max([i for i, l in enumerate(notes) if l.startswith("## merged")], default=-1)
+    new = notes[last + 1:][-n_notes:]
+    return ("\n".join(log) + "\n-- NOTES.md since the last '## merged' line --\n" + ("\n".join(new) if new else "(none)"))
+
+
 def main() -> None:
     ctx = ("## Re-injected after compact/clear/resume (sports/scripts/ctx_inject.py)\n"
            "Quant-trader lead. Source of truth = files, not memory: sports/STATE.md (top = latest), "
@@ -72,6 +86,8 @@ def main() -> None:
            "`cd sports && ../.venv_quant/bin/python -m edgelab status`.\n\n"
            "### sports/STATE.md (top 40 lines)\n" + head(SPORTS / "STATE.md", 40) +
            "\n\n### Live bots now\n" + bot_status() +
+           "\n\n### Headless fund checks (~/projects/fund-tick; merge new notes into STATE, then append '## merged <ts>')\n" +
+           fund_tick_notes() +
            "\n\n### Odd-lot tender filings: open or filed in the last 10 days (oddlot_watch, daily 07:15 PT)\n" + oddlot_recent())
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": ctx}}))
 
