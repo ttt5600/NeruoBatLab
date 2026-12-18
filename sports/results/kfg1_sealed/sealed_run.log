@@ -1,0 +1,27 @@
+sealed markets 344 with >=1 candle 344 with quote at T 344 games 43 path {'series': 344}
+games with no quote on any rung: [] | games with < 8 quoted rungs: {}
+quote staleness min (T - q_end)/60: {'count': 344.0, 'mean': 7.6, 'std': 15.2, 'min': 0.0, '25%': 0.0, '50%': 2.0, '75%': 8.0, 'max': 176.0}
+missing preds 0
+spread (ask-bid) by k: {1: 0.05, 2: 0.01, 3: 0.04, 4: 0.06}
+
+== calibration per strike (sealed, descriptive): k n outcome-rate mid p Brier-mid Brier-model
+1 86 0.849 0.822 0.83 0.1409 0.1303
+2 86 0.558 0.523 0.52 0.2575 0.2485
+3 86 0.279 0.238 0.231 0.2042 0.2036
+4 86 0.093 0.086 0.087 0.0861 0.0867
+
+== KFG1 SEALED: n 24 (yes 9, no 15) games 20 wins 15 vs market-implied 11.44 ROI +0.2668 game-CI [-0.1242, 0.675] p 0.0908 | date-CI [-0.0492, 0.4491] p 0.0372; mean edge 0.082
+        n    pnl   cost      p    win
+side k                               
+no   1  1 -0.138  0.138  0.811  0.000
+     2  9  1.779  0.469  0.450  0.667
+     3  5 -0.409  0.682  0.210  0.600
+yes  2  8  1.086  0.489  0.557  0.625
+     3  1  0.841  0.159  0.266  1.000
+by week pnl: {8: 1.25, 9: 1.2, 10: 0.71}
+placebo ROI mean +0.1399 p95 +0.3342; observed pct 85.0
+CLV mean +0.0017 game-CI [-0.0067, 0.0127] (n 24 of 24)
+traps: {'ci_roi': "[insufficient-n] n=24 < 30: report 'insufficient n', not ci=[-0.1242, 0.675] p=0.0908", 'clv': 'ok'}
+VERDICT (prereg section 2): NOT DISTINGUISHABLE | n >= 50 bar met: False
+
+== SECONDARY pooled (NOT the prereg verdict): n 101 games 78 wins 65 vs implied 50.91 ROI +0.2361 game-CI [0.0435, 0.4259] p 0.0071 | by src: {'dev': (56, np.float64(0.23)), 'fwd': (21, np.float64(0.22)), 'sealed': (24, np.float64(0.2668))} | fwd alone CI [-0.2391, 0.658] | CLV sealed+fwd mean +0.0018 game-CI [-0.0049, 0.0095] (n 45)

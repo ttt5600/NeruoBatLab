@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-18 ~07:45Z (session 11-19..12-18; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-18 ~08:20Z (session 11-19..12-18; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-18 KFG1 SEALED wk 8-10 scored once: NOT DISTINGUISHABLE** (result_sealed.json): 24 bets / 20 games, 15 won vs 11.44
+  market-implied, ROI +26.7% (n < 30 -> insufficient n for a CI), placebo p85 (no kill), CLV +0.17c [-0.67,+1.27]. Points the same
+  way as dev and forward, but ~half the profit is the league-wide ladder shape and CLV ~0 (KSACK1 signature). Pooled 101 bets
+  +23.6% [+4.4,+42.6] is secondary only. Verdict path stays the forward 100-bet judge (21 fwd bets so far). Forward misses =
+  laptop offline/asleep (wk 12 DNS block; 12-06 morning slate), wk 14 complete.
 - **12-18 07:45Z USER (12-17, multi-select answer to 'go for it'): all four YES.**
   (1) F1 band caps APPLIED: ~/.claude/quant-kalshi/.env KALSHI_PRICE_BAND_CAPS=0.97:48,0.93:19,0.92:18,0.90:15,0.88:12,0.85:10,
   0.80:7,0.75:6,0.67:4,0:3 (backup .env.bak-2026-12-17-preKellyBands); contract_cap() checked: .97->48 .95->19 .91->15 .86->10

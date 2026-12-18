@@ -1,0 +1,58 @@
+{
+ "n": 24,
+ "games": 20,
+ "wins": 15,
+ "implied_wins": 11.440000000000001,
+ "roi": 0.26678489992399296,
+ "ci_game": [
+  -0.1242,
+  0.675
+ ],
+ "p_game": 0.0908,
+ "ci_date": [
+  -0.0492,
+  0.4491
+ ],
+ "p_date": 0.0372,
+ "placebo_mean": 0.13987697029357346,
+ "placebo_p95": 0.334220198748776,
+ "placebo_pct": 85.0,
+ "clv_mean": 0.001666666666666674,
+ "clv_ci_game": [
+  -0.0067,
+  0.0127
+ ],
+ "clv_n": 24,
+ "verdict": "NOT DISTINGUISHABLE",
+ "n50_met": false,
+ "markets": 344,
+ "markets_quoted": 344,
+ "traps": {
+  "ci_roi": "[insufficient-n] n=24 < 30: report 'insufficient n', not ci=[-0.1242, 0.675] p=0.0908",
+  "clv": "ok"
+ },
+ "secondary_pooled": {
+  "n": 101,
+  "games": 78,
+  "roi": 0.2360939431396786,
+  "ci_game": [
+   0.0435,
+   0.4259
+  ],
+  "p_game": 0.0071,
+  "wins": 65,
+  "implied_wins": 50.91,
+  "fwd_n": 21,
+  "fwd_roi": 0.2200435729847495,
+  "fwd_ci_game": [
+   -0.2391,
+   0.658
+  ],
+  "clv_sealed_fwd_mean": 0.0017777777777777818,
+  "clv_sealed_fwd_ci": [
+   -0.0049,
+   0.0095
+  ],
+  "clv_n": 45
+ }
+}

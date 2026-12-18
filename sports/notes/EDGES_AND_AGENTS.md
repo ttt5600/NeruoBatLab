@@ -248,6 +248,10 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
 ## 6. AGENTS: who did what, where the output is, how to reach them
 - **2026-12-18 ~07:30Z launched (user yes 12-17: score KFG1 sealed weeks 8-10)**: `kfg1_sealed` -> notes/kalshi_fg_markets.md
   section 6 (one-time unseal vs the written prereg; n >= 50 bar cannot be met by ~22 sealed bets).
+  RESULT (merged 12-18): NOT DISTINGUISHABLE -- 24 bets / 20 games, 15 won vs 11.44 implied, ROI +26.7% (insufficient n for a CI),
+  placebo p85, CLV +0.17c [-0.67,+1.27]; critic: no lookahead/drift; 344/344 markets quoted. Forward verdict path unchanged.
+  Critic aside: forward logger covered 33/59 games wk 11-15 -> lead check: wk 12 = Kalshi DNS block (11-28..12-01), 12-06 early
+  slate missing (laptop offline/asleep), wk 14 complete -> not code.
 - **2026-12-15 ~03:30Z launched (user: 'keep trying')**: `kfg_port` (census of Kalshi team/game COUNT ladders with the KFG1
   structure + dev test of the top 1-2 with sealed windows kept) -> notes/kfg_port.md.
   RESULT (merged 12-15): no family deserves a sealed ask or forward paper. KSACK1 dead by its CLV rule (dev ROI +26.2% came from
