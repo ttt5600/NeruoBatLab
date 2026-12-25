@@ -253,6 +253,7 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
   RESULT forward_review_1225: no canary; F1 / Q014-D / ESP1 / L32 / early form KILL, Q004 / L37 / EV closed, F4 not canary-ready, DUL retired,
   2 loggers fixed. 07:45Z launched `gs1_fit` (state gas FIT) -> notes/state_gas.md.
   RESULT gs1_fit: GS1 DEAD at the FIT kill, GS1-NO not eligible.
+  RESULT calendar_flow: CAL-A, CAL-C KILL; CAL-B1 weakened lead (user decides by 12-31). RESULT perps_basis: no lead.
 - **2026-12-18 ~07:30Z launched (user yes 12-17: score KFG1 sealed weeks 8-10)**: `kfg1_sealed` -> notes/kalshi_fg_markets.md
   section 6 (one-time unseal vs the written prereg; n >= 50 bar cannot be met by ~22 sealed bets).
   RESULT (merged 12-18): NOT DISTINGUISHABLE -- 24 bets / 20 games, 15 won vs 11.44 implied, ROI +26.7% (insufficient n for a CI),

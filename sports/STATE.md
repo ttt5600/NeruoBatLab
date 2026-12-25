@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-25 ~07:50Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-25 ~08:20Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -35,6 +35,11 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-25 Christmas combo terms confirmed (CFTC filing rules12102667947 + the email): NBA and NFL picks can mix, credit goes to the Kalshi account,
   never expires, one per day, do not sell early, bought before the first game (9 am PT). Program runs to 2027-06-01 on announced days
   -> repeatable ~+$5-8 each; days are posted on kalshi.com/regulatory/notices >= 24 h ahead (429 to scripts; do not bypass).
+- 12-25 08:15Z calendar_flow + perps_basis DONE. TLT month-end and dividend payday KILLED, all perps ideas dead (one open at ~$11-16/yr per $1,000).
+  CAL-B1 muni CEF January = weakened lead, card in notes/calendar_flow.md. TIME: entry Thu 12-31 3:50 pm ET, exit Fri 01-08; rerun
+  scripts/cal_b_current.py after the 12-30 close for the final 3 (provisional NIM, NCA, NMI). NEEDS USER: yes to score sealed Januaries
+  2022-26 once (can only weaken it), then yes/no on $500 of idle cash. Not distinguishable from holding SPY.
+  Sealed-window note: the perps critic accidentally printed SPY perp marks for 12-10..12-24 (says unused; window recommended unspent).
 - 12-25 NEEDS USER (policy unknown action): stop 7 loggers of finished tests: esports-pin, lx1, mc1, llm1, llm1-score, nhl-goalie, nfl-fade;
   since 07:55Z also state-gas-books (GS1 dead).
 - 12-25 CANARY BUDGET EXHAUSTED: exp_exec $50 cap (user 11-21) blocks KFG1 since 12-20 (skip_budget, room -0.2287). Raising = user
