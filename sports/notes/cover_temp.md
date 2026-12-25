@@ -167,3 +167,8 @@ Boosted trees with lat/lon beat the linear model by 0.196 with weeks blocked and
 Hourly HRRR max is 0.75 F below the official station high and its min 1.23 F above the station low (594 stations, October-April); day-to-day SD 1.6 and 2.3 F. In mountains the nearest station's high is 5 F off on average.
 ### Compare the live tool with the scored rows feature by feature
 The tool crashed on five missing features, and a 32-bit height grid moved some forecasts by 0.29 F because tree splits sat exactly on fitted values. My first explanation (tied hours) was wrong; the feature-by-feature diff found it in one run.
+
+## Forward trial on the demo site (started 2026-12-25 19:12Z by the lead; user: "yees try it out")
+scripts/cvt_demo_fwd.py, daily in the series-watch job; log `~/.claude/quant-sports/results/cover_temp/demo_fwd.jsonl`. First batch: 80 markets = 40 events (each event has a mirrored
+"below 41" / "above 40" pair, so count events, not markets), windows starting 12-26 00Z and 12-27 00Z. Rule written before the first prediction: pass = log loss under .693 and under raw NBM, every
+probability third within 10 points, once >= 60 events on >= 5 window dates settled. Limit: every strike is 40 F, so most probabilities are near 0 or 1; the settled temperature against the median is the more informative check.

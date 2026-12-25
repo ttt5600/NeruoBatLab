@@ -187,6 +187,9 @@ case "$job" in
     export SW_NO_MIRROR=1 PYTHONUNBUFFERED=1   # never open ~/Desktop from launchd (TCC open() hangs)
     # 12-25: on-request products (KXRFQ*) are hidden from every feed series_watch reads; own done-flag, own retry
     done_today cover_watch_done || { run scripts/cover_watch.py && echo "$d" > state/cover_watch_done; }
+    # 12-25: forward trial of the frozen temperature forecaster on Kalshi DEMO markets (public GET, no orders; notes/cover_temp.md)
+    done_today cvt_demo_done || { PY="$QS/data/rain_cover/venv_grib/bin/python"
+      run scripts/cvt_demo_fwd.py settle; run scripts/cvt_demo_fwd.py predict && echo "$d" > state/cvt_demo_done; PY="$QS/.venv/bin/python"; }
     done_today series_watch_done && exit 0
     run scripts/series_watch.py run --date "$d" && echo "$d" > state/series_watch_done ;;
   # ---- ops_state_gas_book (11-15, notes/ops_state_gas_book.md): READ-ONLY; installed by scripts/install_state_gas_books_agent.sh
