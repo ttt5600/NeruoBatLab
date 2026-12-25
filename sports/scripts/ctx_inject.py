@@ -79,12 +79,19 @@ def fund_tick_notes(n_log: int = 6, n_notes: int = 25) -> str:
     return ("\n".join(log) + "\n-- NOTES.md since the last '## merged' line --\n" + ("\n".join(new) if new else "(none)"))
 
 
+def state_size_warning(limit: int = 40) -> str:
+    """STATE.md grew to 277 lines with a month-old Next line (12-25): say so at session start instead of silently truncating."""
+    n = len((SPORTS / "STATE.md").read_text().splitlines())
+    return (f"WARNING: STATE.md has {n} lines (limit {limit}); lines past {limit} are not shown. Move history to notes/ and rewrite the "
+            "'Next:' line before other work.\n" if n > limit else "")
+
+
 def main() -> None:
     ctx = ("## Re-injected after compact/clear/resume (sports/scripts/ctx_inject.py)\n"
            "Quant-trader lead. Source of truth = files, not memory: sports/STATE.md (top = latest), "
            "notes/ACT_LIST.md (what is live), notes/FUND_BOOK.md (every edge), notes/EDGES_AND_AGENTS.md (log), "
            "`cd sports && ../.venv_quant/bin/python -m edgelab status`.\n\n"
-           "### sports/STATE.md (top 40 lines)\n" + head(SPORTS / "STATE.md", 40) +
+           "### sports/STATE.md (top 40 lines)\n" + state_size_warning() + head(SPORTS / "STATE.md", 40) +
            "\n\n### Live bots now\n" + bot_status() +
            "\n\n### Headless fund checks (~/projects/fund-tick; merge new notes into STATE, then append '## merged <ts>')\n" +
            fund_tick_notes() +
