@@ -1,5 +1,5 @@
 # fund STATE -- Updated: 2026-12-25T10:15Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
-Next: build the HRRR temperature forecaster for COVER-T (notes/cover_markets.md); after 12-25 15:30Z check the snow and ILOCK-F loggers wrote good rows; then act on the user's answers below.
+Next: merge agent cover_temp (HRRR temperature forecaster for COVER-T, notes/cover_temp.md) when it reports; after 12-25 15:30Z check the snow and ILOCK-F loggers wrote good rows; then act on the user's answers below.
 Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). User 12-25: backtest, then canary, then pilot, fast.
 
 ## Live money (Kalshi; launchd from ~/.claude/quant-kalshi)
