@@ -94,7 +94,7 @@ orders; money changes stay with the user.
 
 ## Dated re-checks (do not lose)
 - 2026-11-24..30  L39 live window (monthly rain); 11-27 TG1 Thanksgiving snow settles.
-- ~2026-12-14     State gas: 30-date freeze -> fit lag model, score GS1 (notes/state_gas.md).
+- DONE 12-25 State gas: fit done, GS1 DEAD at the FIT kill (notes/state_gas.md).
 - ~2026-12-15     Home values: does Zillow's page show the Nov value before Kalshi closes 12-17 15:00Z? Browser check only
                   (script got 403-blocked) (notes/home_values.md).
 - 2026-12-20     Econ-event ladders: makers arrived? EV1 forward (notes/econ_event_ladders.md).

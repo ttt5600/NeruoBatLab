@@ -271,6 +271,7 @@ logger (built, NOT installed; PK1 pass = >= 200 legs, ROI > 0, p < .05) [EA].
 | Q014-D | Truth Social daily post counts | KILL 12-25: 316 bets / 43 events, ROI -13.7% [-22.6,-2.9]; Brier .132 vs mid .079 | notes/forward_review_2026-12-25.md |
 | B3 | NBA early-form sides | KILL 12-25 (window shut ~11-08): n 29, ROI +0.1% [-32,+33], CLV -0.7c [-1.2,-0.2] | notes/forward_review_2026-12-25.md |
 | L37 | NBA mid-game | NOT PASSED 12-25: n 173, ROI +1.2% [-9.6,+11.7], p .41; sealed FAIL 10-26 stands | notes/forward_review_2026-12-25.md |
+| GS1 / GS1-NO | State AAA gas daily-change brackets (KXAAAGASCD*), lag + RBOB model | DEAD 12-25 at the pre-registered FIT kill: 1,230 state-days / 26 dates, model log-loss worse than the book by +0.085 [+0.035,+0.138] in-sample, +0.133 [+0.074,+0.194] leave-one-date-out; NO arm not eligible (3.4% vs 20% bar). Spreads ~3c -> ~15c since 11-28. Reopen only with a new information source | notes/state_gas.md |
 | EV1/EV2 | Econ-event ladders | DO NOT REGISTER 12-25: 0 eligible quotes in 60 releases | notes/forward_review_2026-12-25.md |
 | -- | NBA who-guards-whom matchup graph -> props at OPEN (user 10-30) | pair effects noise (r .07); defender effect = position; G1/G2 -2.4%/-4.1%; G3 slope +.118 real but << hold | notes/nba_matchup_graph.md |
 | L11 | Earnings ATM straddle T-5 -> pre-release, real bid/ask (10-30) | -3.95%/311 [-5.34,-2.53]; mid +1.19% n.d.; spread x2 eats run-up; weekly-expiry version untested | notes/l11_earnings_straddle.md |

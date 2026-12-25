@@ -31,11 +31,12 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
   voided; 22 valid settled, 9 won, ROI -21.6%, n < 30 = insufficient); snow_markets crashed on the new STL city since 11-21 (SD2 lost
   12-02..12-24; forward count starts 12-25). First real SD2 rows due after 15:30Z 12-25: CHECK FV is not null. On scratch data its 11 fires
   were all YES = one bet on a snowier winter, so cluster by season.
-- 12-25 agent gs1_fit launched: overdue state-gas FIT (closed ~12-14) -> notes/state_gas.md.
+- 12-25 07:55Z GS1 state gas DEAD at its FIT kill (model worse than the book even on its own fitting dates); TEST never opened. notes/state_gas.md.
 - 12-25 Christmas combo terms confirmed (CFTC filing rules12102667947 + the email): NBA and NFL picks can mix, credit goes to the Kalshi account,
   never expires, one per day, do not sell early, bought before the first game (9 am PT). Program runs to 2027-06-01 on announced days
   -> repeatable ~+$5-8 each; days are posted on kalshi.com/regulatory/notices >= 24 h ahead (429 to scripts; do not bypass).
-- 12-25 NEEDS USER (policy unknown action): stop 7 loggers of finished tests: esports-pin, lx1, mc1, llm1, llm1-score, nhl-goalie, nfl-fade.
+- 12-25 NEEDS USER (policy unknown action): stop 7 loggers of finished tests: esports-pin, lx1, mc1, llm1, llm1-score, nhl-goalie, nfl-fade;
+  since 07:55Z also state-gas-books (GS1 dead).
 - 12-25 CANARY BUDGET EXHAUSTED: exp_exec $50 cap (user 11-21) blocks KFG1 since 12-20 (skip_budget, room -0.2287). Raising = user
   (raise_caps). KFG1 forward paper 28 settled: 17 won, +$1.58 on $14.94, mean CLV -0.38c (was +0.25c at 20) -> new canary money
   should go to a test that passes, not to KFG1.
