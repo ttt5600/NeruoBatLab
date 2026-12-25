@@ -249,6 +249,7 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
 - **2026-12-25 ~07:15Z launched (user: 'backtest and then canary and pilot')**: `forward_review_1225` -> notes/forward_review_2026-12-25.md;
   `combo_seller` -> notes/combo_seller.md; `perps_basis` -> notes/perps_basis.md; `new_series_nowcast` -> notes/new_series_nowcast.md.
   Codex (ask-codex, project fund): cover markets + combo RFQ economics; 12 untested ideas -> ~/.claude/codex-pilot/reports/.
+  07:40Z follow-ups: `rain_cover` -> notes/rain_cover.md; `calendar_flow` -> notes/calendar_flow.md.
 - **2026-12-18 ~07:30Z launched (user yes 12-17: score KFG1 sealed weeks 8-10)**: `kfg1_sealed` -> notes/kalshi_fg_markets.md
   section 6 (one-time unseal vs the written prereg; n >= 50 bar cannot be met by ~22 sealed bets).
   RESULT (merged 12-18): NOT DISTINGUISHABLE -- 24 bets / 20 games, 15 won vs 11.44 implied, ROI +26.7% (insufficient n for a CI),

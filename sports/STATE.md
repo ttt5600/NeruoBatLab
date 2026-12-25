@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-25 ~07:30Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-25 ~07:45Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -18,6 +18,10 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
   ROI), perps_basis (Kalshi perps funding/basis/overnight; never looked at before), new_series_nowcast (series listed since 11-16 with
   a free official source + year-end one-offs). Codex: cover-market + combo RFQ economics; 12 untested ideas. Reports ->
   ~/.claude/codex-pilot/reports/, verify then `ask-codex mark`. Sealed windows stay closed; no orders by agents.
+- 12-25 07:40Z both Codex runs DONE (same-second id collision; ideas report recovered as cx-20261225-001255-ideas-recovered.md) ->
+  two more agents: rain_cover (KXRFQRAIN / KXRFQRAINHOURS custom rain markets, launched ~11-19, settle on free NOAA MRMS, public tape,
+  40-67 ct trades; best family fit) and calendar_flow (TLT month-end 12-28..31, muni CEF January rebound entry 12-31, dividend payday).
+  Codex's own estimate: none of its 12 ideas doubles the account; cover quoting ~$5/month (inferred, untested).
 - 12-25 CANARY BUDGET EXHAUSTED: exp_exec $50 cap (user 11-21) blocks KFG1 since 12-20 (skip_budget, room -0.2287). Raising = user
   (raise_caps). KFG1 forward paper 28 settled: 17 won, +$1.58 on $14.94, mean CLV -0.38c (was +0.25c at 20) -> new canary money
   should go to a test that passes, not to KFG1.
