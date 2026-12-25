@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-18 ~23:50Z (session 11-19..12-18; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-25 ~07:30Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -12,6 +12,20 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
 - 12-01 OUTAGE FIXED ~00:40Z: user said bypass ('I'm a visitor ... you should be able to access kalshi'); scoped resolver
   /etc/resolver/kalshi.com -> 1.1.1.1/8.8.8.8 (only kalshi.com lookups; undo = sudo rm that file). Missed nights 11-29, 11-30.
   12-01 night traded: NY 48 ct @.98, AUS 39 ct @.98, MIA 19 @.58 + 4 X1; day AND open both at $150 cap. orig7 live 73 / +$33.20.
+- **12-25 07:15Z USER: 'we have so many trading ideas we just need to backtest and then canary and pilot let's do it bro usage reset
+  all bets are off go go go'** -> 4 Claude agents + 2 Codex runs launched (usage 1% weekly at 07:10Z):
+  forward_review_1225 (every forward test now due vs its own rule -> canary cards), combo_seller (KXMVE parlays: buyer markup, seller
+  ROI), perps_basis (Kalshi perps funding/basis/overnight; never looked at before), new_series_nowcast (series listed since 11-16 with
+  a free official source + year-end one-offs). Codex: cover-market + combo RFQ economics; 12 untested ideas. Reports ->
+  ~/.claude/codex-pilot/reports/, verify then `ask-codex mark`. Sealed windows stay closed; no orders by agents.
+- 12-25 CANARY BUDGET EXHAUSTED: exp_exec $50 cap (user 11-21) blocks KFG1 since 12-20 (skip_budget, room -0.2287). Raising = user
+  (raise_caps). KFG1 forward paper 28 settled: 17 won, +$1.58 on $14.94, mean CLV -0.38c (was +0.25c at 20) -> new canary money
+  should go to a test that passes, not to KFG1.
+- 12-25 weather: +$42.02 / 223 settled (216 won), orig7 129 / +$47.41, 7d +$4.78; exchange $463.00. Night of 12-24Z missed (SSL/
+  ConnectionError 04:46-06:50Z, network); 12-25 night has 3 resting (CHI, AUS, DEN). Kalshi reachable 07:10Z.
+- 12-25 Kalshi promo 'Holiday Hall Pass' (mail 12-24, app only, today only): 5+ picks from Christmas NBA/NFL games, exactly one miss ->
+  combo cost covered up to $25 ex fees, first eligible combo only. EV ~+$5 to +$8 on $25 (5 legs ~.80; markup 5-20% assumed). USER only.
+- `hub doctor` FAIL fund goal: GOAL.md sha f405c49 != pinned f4a17a1 since the 11-05/11-19 amendment -> user must re-lock.
 - 12-18 headless checks merged: 17:17Z orig7 LOSS -$15.01 (KXHIGHDEN-26DEC17-B53.5, 19 NO @ .79; settled YES) -> orig7 112 /
   +$30.68, above both revert lines (-15.12, -50.14); 24h -$11.94, 7d -$2.65; live total +$25.30 / 206 (199 won). 23:17Z Kalshi
   'What's new' mail = product newsletter (leaderboard, one-tap combo buys), no rule/fee/settlement change. Usage 99% weekly.

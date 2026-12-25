@@ -246,6 +246,9 @@ slate card (notes/slate_2026-10-25.md: 0 flags, in-game cheat sheets). Re-launch
 - **E1X-M media weekly (11-06, notes/e1x_media.md, scripts/e1x_media.py)**: YouTube KXYTVIEWSW maker-NO ytv_m1_maker-55fb9db5 dev FAIL (n 18, +14.5% [5.5,25.2], concentration 0.79, d_min_n) -> dead; capacity median $0/wk (only 3 of 10 weeks had any print through the bid, <= $69). Netflix (FlixPatrol 403, no free dailies) and charts (HDD projections prose-only, Kworb no PIT history, KXBBSINGLE n 8) DROPPED before any trial. Rungs close early on YES, so the locked-YES state is never tradable.
 
 ## 6. AGENTS: who did what, where the output is, how to reach them
+- **2026-12-25 ~07:15Z launched (user: 'backtest and then canary and pilot')**: `forward_review_1225` -> notes/forward_review_2026-12-25.md;
+  `combo_seller` -> notes/combo_seller.md; `perps_basis` -> notes/perps_basis.md; `new_series_nowcast` -> notes/new_series_nowcast.md.
+  Codex (ask-codex, project fund): cover markets + combo RFQ economics; 12 untested ideas -> ~/.claude/codex-pilot/reports/.
 - **2026-12-18 ~07:30Z launched (user yes 12-17: score KFG1 sealed weeks 8-10)**: `kfg1_sealed` -> notes/kalshi_fg_markets.md
   section 6 (one-time unseal vs the written prereg; n >= 50 bar cannot be met by ~22 sealed bets).
   RESULT (merged 12-18): NOT DISTINGUISHABLE -- 24 bets / 20 games, 15 won vs 11.44 implied, ROI +26.7% (insufficient n for a CI),
