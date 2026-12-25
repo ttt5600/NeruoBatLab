@@ -1,0 +1,30 @@
+slices 664 bets 59958 {'X': 31173, 'S': 25124, 'O': 3661} steady X 14261
+
+Buyer markup on fair, class X steady: sum(P)/sum(fair)-1 (equal $ of payout) and median, then seller EV per $ collateral
+all        P~0.125 markup +2.424% [+2.275,+2.557] n=14261 days=35 med +3.53% | EV/$coll +0.144% [+0.073,+0.215] n=14261 days=35 | 1 tick better +0.015% [-0.057,+0.085] n=14261 days=35 | $-weighted +0.260% [+0.154,+0.372] n=14261 days=35
+k=2        P~0.336 markup +1.474% [+1.307,+1.632] n=2820 days=32 med +1.85% | EV/$coll +0.001% [-0.106,+0.117] n=2820 days=32 | 1 tick better -0.169% [-0.277,-0.054] n=2820 days=32 | $-weighted +0.235% [-0.114,+0.609] n=2820 days=32
+k=3        P~0.219 markup +1.993% [+1.757,+2.225] n=2692 days=32 med +2.41% | EV/$coll +0.098% [+0.003,+0.197] n=2692 days=32 | 1 tick better -0.042% [-0.136,+0.056] n=2692 days=32 | $-weighted +0.298% [+0.113,+0.493] n=2692 days=32
+k=4        P~0.149 markup +2.711% [+2.510,+2.932] n=2193 days=34 med +3.32% | EV/$coll +0.199% [+0.079,+0.343] n=2193 days=34 | 1 tick better +0.073% [-0.046,+0.215] n=2193 days=34 | $-weighted +0.154% [+0.085,+0.217] n=2193 days=34
+k=5        P~0.093 markup +3.304% [+3.089,+3.508] n=1683 days=34 med +4.04% | EV/$coll +0.183% [+0.101,+0.261] n=1683 days=34 | 1 tick better +0.067% [-0.014,+0.144] n=1683 days=34 | $-weighted +0.322% [+0.121,+0.470] n=1683 days=34
+k=6        P~0.074 markup +3.900% [+3.599,+4.216] n=1769 days=30 med +4.86% | EV/$coll +0.190% [+0.116,+0.261] n=1769 days=30 | 1 tick better +0.080% [+0.006,+0.150] n=1769 days=30 | $-weighted +0.167% [+0.104,+0.228] n=1769 days=30
+k=7        P~0.055 markup +4.894% [+4.461,+5.343] n=1020 days=33 med +5.87% | EV/$coll +0.225% [+0.155,+0.296] n=1020 days=33 | 1 tick better +0.118% [+0.048,+0.188] n=1020 days=33 | $-weighted +0.156% [+0.108,+0.203] n=1020 days=33
+k=8        P~0.040 markup +5.689% [+5.178,+6.260] n=779 days=32 med +6.47% | EV/$coll +0.228% [+0.168,+0.292] n=779 days=32 | 1 tick better +0.123% [+0.063,+0.186] n=779 days=32 | $-weighted +0.572% [+0.148,+1.403] n=779 days=32
+k=9        P~0.033 markup +5.902% [+5.060,+6.804] n=696 days=33 med +7.84% | EV/$coll +0.226% [+0.161,+0.286] n=696 days=33 | 1 tick better +0.121% [+0.056,+0.179] n=696 days=33 | $-weighted +0.212% [+0.159,+0.255] n=696 days=33
+k=10       P~0.036 markup +7.263% [+6.488,+8.005] n=609 days=33 med +8.13% | EV/$coll +0.243% [+0.202,+0.278] n=609 days=33 | 1 tick better +0.139% [+0.099,+0.174] n=609 days=33 | $-weighted +0.196% [+0.156,+0.229] n=609 days=33
+P 0.01-0.05 P~0.026 markup +6.944% [+6.533,+7.324] n=3690 days=34 med +7.15% | EV/$coll +0.112% [+0.091,+0.133] n=3690 days=34 | 1 tick better +0.012% [-0.009,+0.033] n=3690 days=34 | $-weighted +0.130% [+0.099,+0.164] n=3690 days=34
+P 0.05-0.1 P~0.073 markup +4.197% [+3.837,+4.515] n=2556 days=34 med +4.52% | EV/$coll +0.121% [+0.082,+0.156] n=2556 days=34 | 1 tick better +0.015% [-0.023,+0.051] n=2556 days=34 | $-weighted +0.152% [+0.112,+0.183] n=2556 days=34
+P 0.1-0.2  P~0.144 markup +3.101% [+2.865,+3.324] n=2911 days=33 med +3.44% | EV/$coll +0.119% [+0.056,+0.179] n=2911 days=33 | 1 tick better +0.005% [-0.058,+0.065] n=2911 days=33 | $-weighted +0.256% [+0.053,+0.415] n=2911 days=33
+P 0.2-0.35 P~0.266 markup +2.368% [+2.186,+2.557] n=2571 days=33 med +2.62% | EV/$coll +0.103% [+0.015,+0.184] n=2571 days=33 | 1 tick better -0.032% [-0.118,+0.050] n=2571 days=33 | $-weighted +0.167% [+0.033,+0.280] n=2571 days=33
+P 0.35-0.5 P~0.422 markup +1.731% [+1.568,+1.907] n=1636 days=31 med +2.00% | EV/$coll +0.045% [-0.124,+0.211] n=1636 days=31 | 1 tick better -0.126% [-0.295,+0.039] n=1636 days=31 | $-weighted +0.717% [+0.218,+1.109] n=1636 days=31
+P 0.5-0.95 P~0.577 markup +1.452% [+1.212,+1.713] n=896 days=30 med +1.53% | EV/$coll +0.693% [+0.225,+1.186] n=896 days=30 | 1 tick better +0.413% [-0.048,+0.904] n=896 days=30 | $-weighted +3.207% [+0.688,+5.136] n=896 days=30
+
+Class S (same game), price / plain product (NOT a markup: legs are correlated):
+k=2 n=1751 median P/prod 1.04  IQR 1.00-1.16
+k=3 n=1332 median P/prod 1.06  IQR 1.00-1.20
+k=4 n=1574 median P/prod 1.09  IQR 1.02-1.25
+k=5 n=1161 median P/prod 1.13  IQR 1.04-1.34
+k=6 n=1193 median P/prod 1.14  IQR 1.05-1.37
+k=7 n=881 median P/prod 1.21  IQR 1.08-1.49
+k=8 n=772 median P/prod 1.21  IQR 1.09-1.52
+k=9 n=541 median P/prod 1.22  IQR 1.11-1.56
+k=10 n=508 median P/prod 1.23  IQR 1.11-1.55

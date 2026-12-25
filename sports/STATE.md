@@ -1,5 +1,5 @@
-# fund STATE -- Updated: 2026-12-25 ~08:35Z (rewritten; older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
-Next: merge rain_cover + combo_seller when they report (notes/findings_inbox.jsonl); after 12-25 15:30Z check the snow and ILOCK-F loggers wrote good rows; then act on the user's answers below.
+# fund STATE -- Updated: 2026-12-25 ~09:25Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
+Next: merge rain_cover when it reports (notes/findings_inbox.jsonl); after 12-25 15:30Z check the snow and ILOCK-F loggers wrote good rows; then act on the user's answers below.
 Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). User 12-25: backtest, then canary, then pilot, fast.
 
 ## Live money (Kalshi; launchd from ~/.claude/quant-kalshi)
@@ -11,14 +11,16 @@ Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). Use
 - Nights are missed when the laptop is offline or asleep (last: 12-24Z). DNS fix for Kalshi: /etc/resolver/kalshi.com.
 
 ## Tests in progress (each rule: notes/forward_review_2026-12-25.md, FUND_BOOK.md 3b)
-- Running agents: rain_cover (custom rain markets, NOAA radar settlement) -> notes/rain_cover.md; combo_seller (sell parlays) -> notes/combo_seller.md.
+- Running agent: rain_cover (custom rain markets, NOAA radar settlement) -> notes/rain_cover.md.
 - Due next: L33 ~Jan 1-4, K50-NFL ~Jan 3 (76/100 on 12-25), K1 ~Jan 8, FXR1 01-15. Slower: L32b, E4-0600, E4C, E4P-C, Q017, L39, KFG1 paper 28/100.
 - ILOCK-F (international daily temperatures) paper logger live since 12-25, hourly :12; kill check at 40 bets, score at 90.
 - Snow logger fixed 12-25 (it had lost 33 days): first real SD2 rows are due after 15:30Z; check that FV is not null.
-- Dead 12-25: F1, Q014-D, ESP1, L32, NBA early form, Q004, L37, EV1/EV2, GS1 state gas, RMAX, TLT month-end, dividend payday, Kalshi perps.
+- Dead 12-25: F1, Q014-D, ESP1, L32, NBA early form, Q004, L37, EV1/EV2, GS1 state gas, RMAX, TLT month-end, dividend payday, Kalshi perps,
+  selling parlays.
 
 ## Waiting on user
-1. TODAY before 9 am PT: Christmas combo in the Kalshi app (user only). Credit program repeats on announced days to 2027-06-01, ~+$5-8 each.
+1. TODAY before 9 am PT: Christmas combo in the Kalshi app (user only). Repriced 09:18Z: 31% win / 41% one miss / 28% lose; expect
+   ~$75-78 back on $25, EV ~+$7-8; minimum payout $65. Credit program repeats on announced days to 2027-06-01.
 2. Cincinnati bet: YES KXHDDCVG-KCVG-01OCT26-31DEC26-T1350 <= .56, 8 ct, max loss $4.62. On a yes: rerun nsn_hddcvg.py + NWS, skip if P < .65.
 3. CAL-B1 muni funds, before 12-31: yes to score the sealed Januaries 2022-26 once; then yes/no on $500 (buy 12-31 close, sell 01-08 close;
    rerun scripts/cal_b_current.py after the 12-30 close; provisional NIM, NCA, NMI). Not distinguishable from holding SPY.

@@ -1,0 +1,22 @@
+dropped (a leg's book empty 15 min later): 0.0016
+all X steady               EV at trade +0.144% [+0.073,+0.215] n=14238 days=35
+                           EV at +15m +0.102% [-0.008,+0.216] n=14238 days=35  98.3%[-0.03,+0.24] | adverse +0.042 [-0.092,+0.174] | +15m & 1 tick better -0.029% [-0.139,+0.085] n=14238 days=35
+R1 (EV>=1%)                EV at trade +2.397% [+2.093,+2.945] n=866 days=31
+                           EV at +15m +1.613% [+0.588,+2.895] n=866 days=31  98.3%[+0.37,+3.21] | adverse +0.783 [-0.328,+1.747] | +15m & 1 tick better +1.399% [+0.377,+2.676] n=866 days=31
+R1, max leg spread<=2c     EV at trade +1.995% [+1.799,+2.338] n=573 days=31
+                           EV at +15m +0.346% [-0.889,+1.697] n=573 days=31  98.3%[-1.13,+2.04] | adverse +1.649 [+0.390,+2.886] | +15m & 1 tick better +0.117% [-1.122,+1.456] n=573 days=31
+R1, max leg spread>2c      EV at trade +3.182% [+2.528,+4.271] n=293 days=31
+                           EV at +15m +4.093% [+2.569,+5.833] n=293 days=31  98.3%[+2.27,+6.21] | adverse -0.911 [-2.486,+0.445] | +15m & 1 tick better +3.906% [+2.384,+5.645] n=293 days=31
+EV 0.3-1%                  EV at trade +0.527% [+0.515,+0.541] n=2820 days=35
+                           EV at +15m +0.357% [+0.059,+0.670] n=2820 days=35  98.3%[+0.00,+0.74] | adverse +0.170 [-0.140,+0.463] | +15m & 1 tick better +0.219% [-0.078,+0.530] n=2820 days=35
+EV<0                       EV at trade -0.616% [-0.680,-0.562] n=3890 days=31
+                           EV at +15m -0.483% [-0.662,-0.305] n=3890 days=31  98.3%[-0.71,-0.27] | adverse -0.133 [-0.312,+0.051] | +15m & 1 tick better -0.622% [-0.802,-0.443] n=3890 days=31
+size coll<=$100            EV at trade +0.158% [+0.064,+0.251] n=8330 days=35
+                           EV at +15m +0.105% [-0.062,+0.273] n=8330 days=35  98.3%[-0.10,+0.31] | adverse +0.053 [-0.133,+0.230] | +15m & 1 tick better -0.038% [-0.205,+0.130] n=8330 days=35
+size coll>$1000            EV at trade +0.215% [+0.141,+0.290] n=628 days=31
+                           EV at +15m +0.073% [-0.192,+0.369] n=628 days=31  98.3%[-0.26,+0.44] | adverse +0.142 [-0.137,+0.387] | +15m & 1 tick better -0.041% [-0.306,+0.255] n=628 days=31
+
+Kelly growth: bets to double = ln2 / (EV^2 / (2*P/(1-P)))  (independent bets, full Kelly)
+  all steady X, control: EV +0.144%  full-Kelly fraction 1.01%  bets to double 94,935
+  R1 control: EV +2.397%  full-Kelly fraction 3.11%  bets to double 1,858
+  R1 +15m, 1 tick: EV +1.399%  full-Kelly fraction 1.82%  bets to double 5,456

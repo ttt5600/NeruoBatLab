@@ -1,0 +1,4 @@
+R1 n 867 distinct legs 1718 sim mean +4.76%  SD 8.63%  detectable (80% power, 98.33% CI) 27.91%
+R2 n 20344 distinct legs 22868 sim mean +4.15%  SD 1.37%  detectable (80% power, 98.33% CI) 4.44%
+X_all_steady n 14261 distinct legs 14298 sim mean +1.44%  SD 1.92%  detectable (80% power, 98.33% CI) 6.20%
+X_const n 11973 distinct legs 12113 sim mean +0.74%  SD 2.06%  detectable (80% power, 98.33% CI) 6.68%

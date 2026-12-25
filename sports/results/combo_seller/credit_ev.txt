@@ -1,0 +1,10 @@
+2702 same-day combos; 28 days; leg results missing for 0.004
+P (0.0, 0.02]: n=394 days=28 P(one loses) mids 0.089 actual +9.391% [+5.000,+13.948] n=394 days=28 | EV/$ no credit -15.308% [-16.001,-14.496] n=394 days=28 | with credit -6.414% [-7.344,-5.334] n=394 days=28 | realised with credit -3.478% [-81.139,+72.652] n=394 days=28
+P (0.02, 0.05]: n=723 days=28 P(one loses) mids 0.156 actual +16.528% [+10.709,+22.013] n=720 days=28 | EV/$ no credit -12.237% [-12.558,-11.830] n=723 days=28 | with credit +3.379% [+2.847,+3.971] n=723 days=28 | realised with credit -3.563% [-50.244,+49.437] n=720 days=28
+P (0.05, 0.1]: n=668 days=28 P(one loses) mids 0.244 actual +23.874% [+18.265,+29.319] n=666 days=28 | EV/$ no credit -10.951% [-11.208,-10.655] n=668 days=28 | with credit +13.496% [+12.937,+14.153] n=668 days=28 | realised with credit +25.613% [-29.117,+89.614] n=666 days=28
+P (0.1, 0.2]: n=569 days=28 P(one loses) mids 0.338 actual +30.810% [+24.222,+37.805] n=568 days=28 | EV/$ no credit -9.560% [-10.015,-9.090] n=569 days=28 | with credit +24.212% [+23.431,+25.095] n=569 days=28 | realised with credit +28.714% [-34.131,+106.313] n=568 days=28
+P (0.2, 0.6]: n=337 days=26 P(one loses) mids 0.403 actual +44.776% [+35.474,+53.211] n=335 days=26 | EV/$ no credit -8.130% [-8.364,-7.865] n=337 days=26 | with credit +32.221% [+31.813,+32.559] n=337 days=26 | realised with credit +17.560% [-9.400,+52.880] n=335 days=26
+P (0.6, 0.95]: n=11 days=10 P(one loses) mids 0.257 actual +22.222% [+0.000,+55.556] n=9 days=8 | EV/$ no credit -3.989% [-7.400,-1.220] n=11 days=10 | with credit +22.038% [+19.343,+24.623] n=11 days=10 | realised with credit +29.914% [+14.778,+43.202] n=9 days=8
+
+band 0.2-0.6: per $25 stake: first combo EV $+8.06; second independent combo $+3.98; third $+1.56
+per-day P&L for one $25 combo at mean price 0.303: win +56.31 (p 0.29), one miss -1.22 (p 0.40), else -26.22 (p 0.30); mean +8.08, SD 32.77

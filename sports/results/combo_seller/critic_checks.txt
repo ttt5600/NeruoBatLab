@@ -1,0 +1,10 @@
+all n 14238 pre-fee EV vs leg asks -0.264% [-0.307,-0.226] n=14238 days=35 | net of fee -0.774% [-0.870,-0.685] n=14238 days=35 | fee/coll 0.51%
+R1 n 866 pre-fee EV vs leg asks +0.072% [-0.113,+0.236] n=866 days=31 | net of fee -0.941% [-1.388,-0.656] n=866 days=31 | fee/coll 1.01%
+R1 tight n 573 pre-fee EV vs leg asks +0.284% [+0.062,+0.563] n=573 days=31 | net of fee -0.648% [-1.196,-0.363] n=573 days=31 | fee/coll 0.93%
+R1 wide n 293 pre-fee EV vs leg asks -0.344% [-0.763,+0.070] n=293 days=31 | net of fee -1.513% [-1.967,-1.128] n=293 days=31 | fee/coll 1.18%
+collateral-weighted, 1 tick better, all steady X +0.146% [+0.041,+0.256] n=14238 days=35
+R1 tight realised -7.316% [-29.249,+17.495] n=574 days=31 population/day 14760 median coll $22.0 share<=$100 0.78 median P 0.461 hold h 6.4
+R1 wide realised +3.540% [-9.514,+19.679] n=293 days=31 population/day 7534 median coll $25.2 share<=$100 0.77 median P 0.381 hold h 7.4
+quoted non-steady X control +0.713% [+0.553,+0.903] n=11245 days=35 realised +0.733% [-1.499,+2.836] n=11245 days=35
+P(point<=0 | true EV 2.4%, SD 8.63%) = 0.39
+R1 wide markout by half ['+3.831% [+1.753,+6.688] n=143 days=15', '+4.343% [+2.370,+6.500] n=150 days=16'] sports {'NBA': 58, 'NFL': 43, 'NCAAB': 41, 'tennis': 24, 'NCAAF': 22}
