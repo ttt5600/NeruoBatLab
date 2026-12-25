@@ -26,3 +26,12 @@ Question: in the first weeks after launch, do requesters who use a free forecast
    0.5 forecast. That null "earned" +18% on the rain tape, so it is mandatory. Kill: point ROI <= 0 after 100 bets, or our picks against the requester lose.
 4. Live RFQs need the user's yes (a new kind of order) and must be real requests, not price probes (Rule 5.3).
 Limit: rain shows the window can close in ~3.5 weeks, and accepted prices are not the quotes we would get.
+
+## Launch day (forecaster frozen 2026-12-25, notes/cover_temp.md; run from sports/ with PY=~/.claude/quant-sports/data/rain_cover/venv_grib/bin/python)
+1. After the first ~20 settled markets: `$PY scripts/cvt_settle_check.py settled.csv`. The demo site adds a fixed, undocumented height shift per location (-0.3 to +2.9 F);
+   production may not. If plain HRRR wins, add `--no-elev` below.
+2. Score the public tape: `$PY scripts/cvt_forecast.py --file tape.csv --out scored.csv` (columns ticker,request). Always beside a constant 0.5 AND the plain NBM/HRRR average.
+3. Do not trust it in the Rockies (worst calibration gap 8.2 points) or beyond 48 h ahead (untested).
+Lead's check 12-25: accuracy recomputed from test_scored.parquet (same numbers), 150 held-out points share none with the fit, live run on a New York market took 22 s.
+The agent's own kill rule ("under 90% of demo settlements reproduced: stop") fired at 68%; it amended the rule at 11:34Z, before any forecast was scored (test ran 12:39Z).
+I accept that: the miss is one constant per location, which moves truth and every forecast equally. It does mean step 1 is mandatory before any price is judged.

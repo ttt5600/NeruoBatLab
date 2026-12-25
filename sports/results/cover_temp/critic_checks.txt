@@ -1,0 +1,19 @@
+b2 raw NBM, one SD                            loss 5.835 | M3 minus it: all [-1.149 -1.213 -1.083] | 7-day blocks [-1.149 -1.255 -1.068] | held-out [-1.149 -1.23  -1.069] held-out 7-day [-1.149 -1.253 -1.03 ]
+NBM, bias+SD by lead x high/low               loss 5.784 | M3 minus it: all [-1.098 -1.162 -1.031] | 7-day blocks [-1.098 -1.221 -0.991] | held-out [-1.113 -1.202 -1.025] held-out 7-day [-1.113 -1.259 -0.966]
+50/50 average, one SD                         loss 5.091 | M3 minus it: all [-0.405 -0.452 -0.359] | 7-day blocks [-0.405 -0.467 -0.334] | held-out [-0.341 -0.394 -0.289] held-out 7-day [-0.341 -0.398 -0.279]
+50/50 average, bias+SD by lead x high/low     loss 4.984 | M3 minus it: all [-0.298 -0.329 -0.267] | 7-day blocks [-0.298 -0.337 -0.254] | held-out [-0.238 -0.275 -0.204] held-out 7-day [-0.238 -0.267 -0.205]
+M2 linear                                     loss 4.789 | M3 minus it: all [-0.103 -0.12  -0.088] | 7-day blocks [-0.103 -0.137 -0.078] | held-out [-0.052 -0.075 -0.031] held-out 7-day [-0.052 -0.083 -0.021]
+M3 frozen                                     loss 4.686 | M3 minus it: all [0. 0. 0.] | 7-day blocks [0. 0. 0.] | held-out [0. 0. 0.] held-out 7-day [0. 0. 0.]
+reliability worst / mean decile gap: all [3.62 1.85] held-out [4.26 2.25] | average baseline all [8.   4.04]
+   Great Lakes/Northeast [3.27 1.36] mean error 0.02
+   N Plains/Midwest [4.63 2.41] mean error 0.2
+   Pacific [4.98 2.37] mean error 0.07
+   Rockies [8.21 4.13] mean error 0.29
+   S Plains [4.58 1.55] mean error 0.03
+   Southeast [3.   1.16] mean error -0.04
+   Southwest [3.96 1.49] mean error -0.07
+held-out error SD, lead 6-12 M3 2.33 average 2.39 raw NBM 3.0
+held-out error SD, lead 13-24 M3 2.49 average 2.55 raw NBM 3.12
+held-out error SD, lead 25-48 M3 2.77 average 2.81 raw NBM 3.24
+outcome above the median 0.532 median miss 0.18
+daily lag-1 autocorrelation 0.47

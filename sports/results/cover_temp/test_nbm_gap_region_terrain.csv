@@ -1,0 +1,41 @@
+region,terrain,var,n,pts,nbm_minus_settle,sd,sd_model
+Great Lakes/Northeast,flat <25 m,high,5606,38,-0.91,2.36,2.06
+Great Lakes/Northeast,flat <25 m,low,5593,38,-0.14,2.94,2.56
+Great Lakes/Northeast,hilly 25-100 m,high,2778,19,-0.86,2.33,2.11
+Great Lakes/Northeast,hilly 25-100 m,low,2825,19,0.16,2.92,2.81
+Great Lakes/Northeast,mountain >100 m,high,139,1,-0.34,2.18,2.1
+Great Lakes/Northeast,mountain >100 m,low,155,1,-0.1,2.67,2.92
+N Plains/Midwest,flat <25 m,high,7929,54,-0.98,2.7,2.37
+N Plains/Midwest,flat <25 m,low,7989,54,0.16,2.97,2.7
+N Plains/Midwest,hilly 25-100 m,high,3227,22,-1.41,3.05,2.69
+N Plains/Midwest,hilly 25-100 m,low,3265,22,0.14,2.93,2.68
+Pacific,flat <25 m,high,423,3,-0.6,2.51,2.09
+Pacific,flat <25 m,low,462,3,1.38,3.05,2.57
+Pacific,hilly 25-100 m,high,1929,13,-0.51,2.26,2.04
+Pacific,hilly 25-100 m,low,1901,13,0.64,2.74,2.46
+Pacific,mountain >100 m,high,5497,37,-0.83,3.57,2.38
+Pacific,mountain >100 m,low,5412,37,0.13,3.6,2.67
+Rockies,flat <25 m,high,269,2,-1.78,2.72,2.39
+Rockies,flat <25 m,low,320,2,0.16,3.05,2.7
+Rockies,hilly 25-100 m,high,5953,41,-1.36,3.22,2.65
+Rockies,hilly 25-100 m,low,6127,41,0.11,3.41,2.91
+Rockies,mountain >100 m,high,9010,61,-0.38,3.58,2.54
+Rockies,mountain >100 m,low,8970,61,0.16,3.76,2.95
+S Plains,flat <25 m,high,6304,43,-0.84,2.67,2.38
+S Plains,flat <25 m,low,6353,43,0.65,2.8,2.34
+S Plains,hilly 25-100 m,high,1782,12,-0.71,2.96,2.22
+S Plains,hilly 25-100 m,low,1752,12,0.99,2.89,2.4
+S Plains,mountain >100 m,high,428,3,-1.66,2.69,2.24
+S Plains,mountain >100 m,low,456,3,0.88,2.41,2.06
+Southeast,flat <25 m,high,9271,63,-0.33,2.76,2.53
+Southeast,flat <25 m,low,9301,63,-0.38,2.8,2.49
+Southeast,hilly 25-100 m,high,1614,11,-1.28,2.7,2.52
+Southeast,hilly 25-100 m,low,1630,11,-0.94,2.79,2.43
+Southeast,mountain >100 m,high,563,4,-1.2,2.63,2.18
+Southeast,mountain >100 m,low,615,4,-0.99,3.46,2.51
+Southwest,flat <25 m,high,140,1,1.02,1.67,1.56
+Southwest,flat <25 m,low,154,1,1.77,2.2,2.29
+Southwest,hilly 25-100 m,high,914,6,-0.88,2.09,1.75
+Southwest,hilly 25-100 m,low,853,6,0.8,2.95,2.5
+Southwest,mountain >100 m,high,2318,16,-0.06,2.9,1.97
+Southwest,mountain >100 m,low,2396,16,0.42,3.57,2.82

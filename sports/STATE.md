@@ -1,5 +1,5 @@
-# fund STATE -- Updated: 2026-12-25T10:15Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
-Next: merge agent cover_temp (HRRR temperature forecaster for COVER-T, notes/cover_temp.md) when it reports; after 12-25 15:30Z check the snow and ILOCK-F loggers wrote good rows; then act on the user's answers below.
+# fund STATE -- Updated: 2026-12-25T13:00Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
+Next: after 12-25 15:30Z check the snow and ILOCK-F loggers wrote good rows; then act on the user's answers below.
 Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). User 12-25: backtest, then canary, then pilot, fast.
 
 ## Live money (Kalshi; launchd from ~/.claude/quant-kalshi)
@@ -12,7 +12,8 @@ Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). Use
 
 ## Tests in progress (each rule: notes/forward_review_2026-12-25.md, FUND_BOOK.md 3b)
 - COVER-T: Kalshi custom temperature markets are documented but not launched; they settle on NOAA HRRR. The rain sibling overpaid requesters for
-  ~3.5 weeks after launch. cover_watch.py (daily, series-watch job) alerts on launch; also watches flight covers. notes/cover_markets.md.
+  ~3.5 weeks after launch. cover_watch.py (daily, series-watch job) alerts on launch; also watches flight covers. Forecaster frozen 12-25; launch-day
+  steps: notes/cover_markets.md "Launch day".
 - Due next: L33 ~Jan 1-4, K50-NFL ~Jan 3 (76/100 on 12-25), K1 ~Jan 8, FXR1 01-15. Slower: L32b, E4-0600, E4C, E4P-C, Q017, L39, KFG1 paper 28/100.
 - ILOCK-F (international daily temperatures) paper logger live since 12-25, hourly :12; kill check at 40 bets, score at 90.
 - Snow logger fixed 12-25 (it had lost 33 days): first real SD2 rows are due after 15:30Z; check that FV is not null.

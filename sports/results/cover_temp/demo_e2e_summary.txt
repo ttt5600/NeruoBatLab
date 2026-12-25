@@ -1,0 +1,34 @@
+markets 696 not scored 0 events 442 days 16 runs 29
+result implied by settled value and strike = Kalshi result: 696 / 696
+with elevation shift bias -0.38 SD 2.27 MAE 1.73 n 442
+without it bias -0.05 SD 2.33 MAE 1.74 n 442
+raw HRRR bias -0.11 SD 2.84 MAE 2.04 n 442
+raw NBM bias -0.04 SD 2.62 MAE 2.03 n 442
+log loss on the demo strikes 0.186 vs 0.5: 0.693
+                  n      p    yes
+b                                
+(-0.001, 0.05]  213  0.005  0.005
+(0.05, 0.2]      44  0.112  0.023
+(0.2, 0.5]       59  0.363  0.322
+(0.5, 0.8]       57  0.653  0.491
+(0.8, 0.95]      43  0.886  0.767
+(0.95, 1.0]     280  0.995  0.986
+recomputed p matches the tool, max diff 0.0015
+demo strikes: log loss with shift 0.1858 without 0.177 difference by day [ 0.0088 -0.0025  0.017 ] by point [0.0088 0.0028 0.0173]
+all strikes: loss with shift 4.141 without 4.171 difference by day [-0.03  -0.285  0.13 ] by point [-0.03  -0.106  0.044]
+|shift| >= 0.5 events 96 points 7 bias with / without -0.28 0.94 MAE with / without 2.15 2.22
+others events 346 points 51 bias with / without -0.4 -0.32 MAE with / without 1.61 1.61
+bias with shift, by day [-0.38 -0.63  0.14] by point [-0.38 -0.69 -0.06] | without, by day [-0.05 -0.32  0.54] by point [-0.05 -0.44  0.33]
+markets with p .5-.95: 100 mean p 0.753 yes 0.61 gap by day [-0.143 -0.233  0.061]
+                n  bias  shift
+pt                            
+46085N118343W  23 -0.23  -0.04
+47001N117499W  23 -0.95  -0.08
+43387N124218W  24 -0.65   0.08
+45376N113957W  24 -0.88   2.18
+31311N92445W   24  0.18   0.04
+46231N119137W  24 -1.40   0.01
+29611N100832W  24  0.89   0.12
+43981N115499W  26  0.09   0.24
+44911N115709W  26 -0.48   1.07
+45009N114996W  26  1.08   0.63
