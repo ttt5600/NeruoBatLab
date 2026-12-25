@@ -21,8 +21,8 @@ Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). Use
   selling parlays, custom rain markets (easy money ended ~12-15).
 
 ## Waiting on user
-1. TODAY before 9 am PT: Christmas combo in the Kalshi app (user only). Repriced 09:18Z: 31% win / 41% one miss / 28% lose; expect
-   ~$75-78 back on $25, EV ~+$7-8; minimum payout $65. Credit program repeats on announced days to 2027-06-01.
+1. Christmas combo (Kalshi app, user only): 9 am PT version passed; a later one is valid until the earliest game IN the parlay starts (CFTC filing App. A s4).
+   Overs PHI-LAL 209.5, OKC-MIN 209.5, DEN-GSW 221.5, BUF-DEN 41.5, LAR-SEA 28.5: 31% / 41% / 28%, fair payout ~$78 on $25, minimum $65. Outcome unknown: ask.
 2. Cincinnati bet: OFF at 19:12Z 12-25, ask .66-.67 is above the .56 limit (our P .87 [.70,.95] before a haircut; not re-asked at the higher price).
 3. CAL-B1 muni funds, before 12-31: yes to score the sealed Januaries 2022-26 once; then yes/no on $500 (buy 12-31 close, sell 01-08 close;
    rerun scripts/cal_b_current.py after the 12-30 close; provisional NIM, NCA, NMI). Not distinguishable from holding SPY.
