@@ -1,0 +1,18 @@
+id: rcv_t_nbm
+family: kalshi_weather_cover
+dataset: rcv_tape
+rule: edgelab.rules.forward:unwired
+hypothesis: 'Rule T (agent rain_cover, prereg sports/notes/rain_cover.md). KXRFQRAIN/KXRFQRAINHOURS RFQ tape: follow the requester side at the executed
+  price when an NBM model calibrated to MRMS Pass2 outside the tape gives EV net of taker fee >= 5c. Null = MRMS climatology. Dev = window start
+  2026-11-19..12-12; sealed = 2026-12-13 onward.'
+decision_time: trade time, latest NBM 6-hourly cycle published by then
+price_model: taker
+split: vault:rcv_tape
+min_n: 200
+kill:
+  kind: roi_ci_below_zero
+  after_n: 200
+fee:
+  rounding: exact
+  contracts_per_order: 1
+legacy: 'new 2026-12-25 (agent rain_cover). Registered before forecasts or trade tape were joined to outcomes.'

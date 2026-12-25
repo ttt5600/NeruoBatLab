@@ -184,8 +184,10 @@ case "$job" in
   # ---- ops_series_watch (11-15, notes/ops_series_watch.md): READ-ONLY; installed by scripts/install_series_watch_agent.sh
   series-watch) # daily Kalshi new-series diff + E4-pattern score; launchd 07:00 PT (+ hourly retry until it succeeds)
     [ "$((10#$hm))" -ge 700 ] || exit 0
-    done_today series_watch_done && exit 0
     export SW_NO_MIRROR=1 PYTHONUNBUFFERED=1   # never open ~/Desktop from launchd (TCC open() hangs)
+    # 12-25: on-request products (KXRFQ*) are hidden from every feed series_watch reads; own done-flag, own retry
+    done_today cover_watch_done || { run scripts/cover_watch.py && echo "$d" > state/cover_watch_done; }
+    done_today series_watch_done && exit 0
     run scripts/series_watch.py run --date "$d" && echo "$d" > state/series_watch_done ;;
   # ---- ops_state_gas_book (11-15, notes/ops_state_gas_book.md): READ-ONLY; installed by scripts/install_state_gas_books_agent.sh
   state-gas-books)  # KXAAAGASCD* order books (all open state events, all 5 buckets, full depth), ~100 GETs/snapshot.

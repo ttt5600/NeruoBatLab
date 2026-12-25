@@ -12,6 +12,7 @@ yes_ask 2-15c with zero 24h volume >= 30% -> 2, >= 10% -> 1) + S5 cadence (>= 4 
 -3 penalty for category Sports / Politics / Elections or mention/say markets with no data domain.
 PROMISING = score >= 6 AND >= 2 open markets AND no penalty. Promising series get a ### heading in the digest and a line
 in notes/RESEARCH_QUEUE.md under "From series watch" (deduped by ticker). No outcome or settlement data is looked at.
+Known limit found 12-25: series starting KXRFQ (created on request) are left out of /series and /events, so this watcher cannot see them; scripts/cover_watch.py covers them.
 Known limits: S1/S2 are keyword maps on title + settlement sources + rules text (false positives likely, e.g. "gold"
 or "rain" in an unrelated title); S4 is a one-snapshot staleness proxy, not a quote-age measurement.
 

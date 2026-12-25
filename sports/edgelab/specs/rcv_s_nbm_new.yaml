@@ -1,0 +1,18 @@
+id: rcv_s_nbm_new
+family: kalshi_weather_cover
+dataset: rcv_tape
+rule: edgelab.rules.forward:unwired
+hypothesis: 'Rule S (agent rain_cover, notes/rain_cover.md SEALED PLAN). After the quoters repriced (trades from 2026-12-15 00Z on), the NBM model alone picks
+  the side at the executed price (+5c when it is not the side the requester bought), taker fee, EV >= 5c, first trade per market. Dev = old regime (starts
+  11-19..12-12: +27.1%, n 3,173); sealed = trades 2026-12-15 onward, not joined to forecasts.'
+decision_time: trade time, latest NBM 6-hourly cycle published by then
+price_model: taker
+split: vault:rcv_tape
+min_n: 200
+kill:
+  kind: roi_ci_below_zero
+  after_n: 200
+fee:
+  rounding: exact
+  contracts_per_order: 1
+legacy: 'new 2026-12-25 (agent rain_cover). Registered after dev, before any sealed forecast-outcome join. Role P&L of the sealed days (no forecast) had been seen.'
