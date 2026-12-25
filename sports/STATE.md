@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-25 ~08:20Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-25 ~08:30Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -40,6 +40,12 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
   scripts/cal_b_current.py after the 12-30 close for the final 3 (provisional NIM, NCA, NMI). NEEDS USER: yes to score sealed Januaries
   2022-26 once (can only weaken it), then yes/no on $500 of idle cash. Not distinguishable from holding SPY.
   Sealed-window note: the perps critic accidentally printed SPY perp marks for 12-10..12-24 (says unused; window recommended unspent).
+- 12-25 08:30Z new_series_nowcast DONE: no strategy passed. RMAX dead; ILOCK-F forward paper INSTALLED (launchd quant-sports-ilock-fwd, minute :12;
+  tested in scratch; first real pass 09:12Z -> check ~/.claude/quant-sports/results/new_series_nowcast/ilock_fwd.jsonl).
+  Two ONE-OFF bets, NEED USER (exp_exec cap spent; not a strategy, no sealed pass): O1 YES KXHDDCVG-KCVG-01OCT26-31DEC26-T1350 ("below 1,350") <= .56,
+  8 ct, max loss $4.62, wins $3.38. Agent P .76 [.63,.87]; lead's check 12-25 08:22Z ~.65-.70: ACIS 1,108 through 12-23 + TWC 24 = 1,132, needs < 218 in 7
+  days; ensembles ECMWF 210, GFS 208, ICON 219, GEM 245 (GEM runs cold there), NWS ~214. Rerun nsn_hddcvg.py + NWS before any order; skip if P < .65 or ask > .60.
+  O2 NO KXPJMEMERGENCY-26DEC31-T15 @ .97: lead recommends SKIP ($4.86 at risk for $0.14).
 - 12-25 NEEDS USER (policy unknown action): stop 7 loggers of finished tests: esports-pin, lx1, mc1, llm1, llm1-score, nhl-goalie, nfl-fade;
   since 07:55Z also state-gas-books (GS1 dead).
 - 12-25 CANARY BUDGET EXHAUSTED: exp_exec $50 cap (user 11-21) blocks KFG1 since 12-20 (skip_budget, room -0.2287). Raising = user

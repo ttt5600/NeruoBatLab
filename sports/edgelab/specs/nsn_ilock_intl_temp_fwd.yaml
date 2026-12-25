@@ -1,0 +1,19 @@
+id: nsn_ilock_intl_temp_fwd
+family: kalshi_weather_temp
+dataset: nsn_intl_temp_fwd
+rule: edgelab.rules.forward:unwired
+hypothesis: 'ILOCK forward (prereg sports/notes/new_series_nowcast.md sec 7). Same nowcast table and 3c edge rule as
+  nsn_ilock_intl_temp, two changes from the critic: METAR reports only (settlement ignores SPECIs, 99/99 dev events) and a
+  15-minute observation lag. One pass at 15/18/21h station-local by scripts/nsn_ilock_fwd.py, book size logged. Kill after 40
+  logged bets if profit capped at displayed size (max 5 lots) is under 50 USD a month; else score once at 90 bets.'
+decision_time: 15, 18, 21h station-local on the event day (logger pass at minute 12)
+price_model: book_quote
+split: vault:nsn_intl_temp_fwd
+min_n: 90
+kill:
+  kind: roi_ci_below_zero
+  after_n: 90
+fee:
+  rounding: exact
+  contracts_per_order: 1
+legacy: 'new 2026-12-25 (agent new_series_nowcast). Registered before any forward bet was logged; logger not scheduled yet.'

@@ -1,0 +1,20 @@
+id: nsn_ilock_intl_temp
+family: kalshi_weather_temp
+dataset: nsn_intl_temp
+rule: edgelab.rules.forward:unwired
+hypothesis: 'ILOCK (agent new_series_nowcast, prereg sports/notes/new_series_nowcast.md sec 4). KXHIGHC*/KXLOWC* international
+  daily high/low: at 15/18/21h station-local, nowcast P(final extreme) from the running extreme of the settlement source''s own
+  hourly observations (TWC) plus a METAR climatology of late-day extension; buy YES or NO at the real ask when p - ask - fee >= .03,
+  ask in [.05,.97], first trigger, one bet per market. Null control: persistence (yesterday''s extreme). Dev = event dates
+  <= 2026-12-21; sealed = 12-22 onward.'
+decision_time: 15:00, 18:00, 21:00 station-local on the event day
+price_model: taker
+split: vault:nsn_intl_temp
+min_n: 30
+kill:
+  kind: roi_ci_below_zero
+  after_n: 30
+fee:
+  rounding: exact
+  contracts_per_order: 1
+legacy: 'new 2026-12-25 (agent new_series_nowcast). Registered before any outcome or candle was read.'

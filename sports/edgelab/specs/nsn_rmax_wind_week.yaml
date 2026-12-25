@@ -1,0 +1,19 @@
+id: nsn_rmax_wind_week
+family: kalshi_weather_wind
+dataset: nsn_wind_week
+rule: edgelab.rules.forward:unwired
+hypothesis: 'RMAX (agent new_series_nowcast, prereg sports/notes/new_series_nowcast.md sec 4). KXWINDSPEED{NYC,BOS,CHI,SFO} weekly
+  max sustained wind: once a public METAR (IEM, kt to mph, obs + 15 min) has crossed a rung, buy YES at the next candle ask if
+  <= .97. Null control: lowest rung not yet crossed, same minute. Dev = weeks ending <= 2026-12-13; sealed = weeks ending 12-20
+  onward.'
+decision_time: first minute the public running max crosses the rung (obs + 15 min)
+price_model: taker
+split: vault:nsn_wind_week
+min_n: 15
+kill:
+  kind: roi_ci_below_zero
+  after_n: 15
+fee:
+  rounding: exact
+  contracts_per_order: 1
+legacy: 'new 2026-12-25 (agent new_series_nowcast). Registered before any outcome or candle was read.'

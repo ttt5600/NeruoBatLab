@@ -237,6 +237,9 @@ case "$job" in
     now=$(date +%s); last=$(cat state/crypto_barrier_settle_last 2>/dev/null || echo 0)
     if [ $((now - last)) -ge 3600 ]; then run scripts/crypto_barrier_forward.py settle && echo "$now" > state/crypto_barrier_settle_last; fi ;;
   # ---- ops_snow_logger (11-16, notes/snow_markets.md 'Ops'): READ-ONLY; installed by scripts/install_snow_markets_agent.sh
+  ilock-fwd)    # ILOCK-F forward paper (12-25, notes/new_series_nowcast.md sec 7): READ-ONLY; one pass at minute :12 of every hour;
+                # acts only for cities at local hour 15/18/21; exits by itself in the 03:00-06:00Z blackout (rc 1 = blackout line)
+    run scripts/nsn_ilock_fwd.py ;;
   oddlot)       # odd-lot tender watcher (notes/money_now.md section C): READ-ONLY EDGAR full-text search, once per PT day
                 # at the first run >= 07:15 PT; appends new Schedule TO filings to data/oddlot/filings.jsonl (stdlib only;
                 # no orders, no keys). New rows surface in the SessionStart hook (scripts/ctx_inject.py). launchd 1800 s.
