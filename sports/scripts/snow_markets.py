@@ -43,12 +43,12 @@ CLIM_SEASONS = list(range(1996, 2026))   # season s = Dec 1 s .. Apr 1 s+1  (199
 TZ = {"E": "America/New_York", "C": "America/Chicago", "M": "America/Denver", "P": "America/Los_Angeles"}
 LST_OFF = {"E": -5, "C": -6, "M": -7, "P": -8}
 ZONE = {**{s: "E" for s in "BOS PWM PVD NYC EWR TTN PHL PIT BWI DCA CLE CMH DTW IND ATL CLT CVG".split()},
-        **{s: "C" for s in "ORD MKE MSN MSP DSM AUS DFW HOU MCI BNA".split()},
+        **{s: "C" for s in "ORD MKE MSN MSP DSM AUS DFW HOU MCI BNA STL".split()},
         "DEN": "M", "SEA": "P", "PDX": "P"}
 # KXSNOWDAYS ticker suffix -> station (from rules_primary, census.json)
 SD_STN = {"ATL": "ATL", "AUS": "AUS", "BAL": "BWI", "BOS": "BOS", "CLT": "CLT", "CHI": "ORD", "CVG": "CVG", "CLE": "CLE",
           "DFW": "DFW", "DEN": "DEN", "DTW": "DTW", "HOU": "HOU", "IND": "IND", "KC": "MCI", "MSP": "MSP", "NASH": "BNA",
-          "NYC": "NYC", "PHL": "PHL", "PIT": "PIT", "PDX": "PDX", "SEA": "SEA", "DC": "DCA"}
+          "NYC": "NYC", "PHL": "PHL", "PIT": "PIT", "PDX": "PDX", "SEA": "SEA", "DC": "DCA", "STL": "STL"}  # STL added by Kalshi ~11-21; rules_primary: Lambert, KSTL
 
 
 def fee(p: float) -> float:
@@ -220,7 +220,10 @@ def cmd_log() -> int:
         rule = "SD1" if today <= SD_START else "SD2"
         for m in (kget("/markets", {"event_ticker": SD_EVENT, "limit": 100}) or {}).get("markets", []):
             suf = m["ticker"].split("-")[-1]
-            stn = SD_STN[suf]
+            stn = SD_STN.get(suf)
+            if stn is None or not (OUT / f"acis_{stn}.json").exists():  # one new city must not lose the whole run's rows
+                print(f"{rule}: skip {m['ticker']}: no station mapping / climatology", file=sys.stderr)
+                continue
             thr = 1.0 if "at least 1.0 inches" in m["rules_primary"] else 0.1
             lo, hi = float(m["custom_strike"]["scalar_floor"]), float(m["custom_strike"]["scalar_cap"])
             nobs, ok = 0, True

@@ -1,0 +1,13 @@
+games in window 86 | matched 86 | unmatched []
+empty candles: []
+       plays  home_candles  home_expected  home_nan_bid  home_nan_asklow
+count   86.0          86.0           86.0          86.0             86.0
+mean   167.7         198.7          209.8           0.0              0.0
+std     13.1          13.1           12.9           0.0              0.0
+min    143.0         174.0          184.0           0.0              0.0
+25%    159.2         190.8          202.5           0.0              0.0
+50%    167.5         197.0          208.0           0.0              0.0
+75%    174.0         204.8          216.0           0.0              0.0
+max    206.0         239.0          250.0           0.0              0.0
+by date {'26NOV01': 12, '26NOV02': 1, '26NOV05': 1, '26NOV08': 13, '26NOV09': 1, '26NOV12': 1, '26NOV15': 12, '26NOV16': 1, '26NOV19': 1, '26NOV22': 11, '26NOV23': 1, '26NOV25': 1, '26NOV26': 3, '26NOV27': 1, '26NOV29': 10, '26NOV30': 1, '26OCT22': 1, '26OCT25': 12, '26OCT26': 1, '26OCT29': 1}
+{'net': 289, 'hit': 0, '4xx': 114}

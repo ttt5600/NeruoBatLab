@@ -1,0 +1,8 @@
+F4_pmus_weather_paper: 459 forecast-rejected brackets on 278 city-nights; PM picks 179; Kalshi-quotable 53; both 47
+  T taker  : 177 settled, 177 wins, +4.045 units, ROI +2.29%, CI [+2.98, +5.32] p 0.000; avg NO 0.977
+  M maker  : 179 posted (of 179 picks), through-fills 88 (49%), at-or-through 118, size>=10 proxy 92; settled fills 88, 0 losses, +4.039 units; M - T (posted picks) -0.007
+  PAIRED   : 47 picks quoted on both; Kalshi minus PM NO taker cost -0.22c [-0.45, -0.00]; PM cheaper 7, equal 27, Kalshi cheaper 13
+  coverage : PM-only quotable 132, Kalshi-only 6
+  depth 1c : median PM 11, Kalshi 0, combined 14 contracts per PM pick
+  Kalshi K : 52 settled same-moment Kalshi picks, +2.050 units; settlement mismatches PM vs Kalshi 0
+  last tick 2026-12-25T07:13:55+00:00 (rows 459, city-nights 332)

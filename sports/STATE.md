@@ -1,4 +1,4 @@
-# fund STATE -- Updated: 2026-12-25 ~07:45Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
+# fund STATE -- Updated: 2026-12-25 ~07:50Z (session 11-19..12-25; previous STATE: notes/STATE_HISTORY_2026-11-19_to_21.md)
 Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: KFG1 Thanksgiving (11-26) + Sun
   11-29 live picks (auto, exp_exec); DK claim ~11-28 (one favourite .94-.97); weekly forward scorecards; next agents from
   STRATEGY_v2 / IDEA_PATTERNS "where to look next".
@@ -22,6 +22,20 @@ Next: both 11-24 agents merged (E4C paper arm live from 11-25; I4 dead). Then: K
   two more agents: rain_cover (KXRFQRAIN / KXRFQRAINHOURS custom rain markets, launched ~11-19, settle on free NOAA MRMS, public tape,
   40-67 ct trades; best family fit) and calendar_flow (TLT month-end 12-28..31, muni CEF January rebound entry 12-31, dividend payday).
   Codex's own estimate: none of its 12 ideas doubles the account; cover quoting ~$5/month (inferred, untested).
+- **12-25 07:45Z FORWARD REVIEW DONE (notes/forward_review_2026-12-25.md): nothing is ready for a live canary.** Killed / closed: F1, Q014-D,
+  ESP1, L32, NBA early form, Q004, L37, Q008, EV1/EV2. F4 (Polymarket US weather) meets a rule that barely tests an edge (~+0.4% planning ROI).
+  Still pending: K50-NFL (76/100, ~Jan 3) and L33 (~Jan 1-4), K1 (~Jan 8), FXR1 01-15. So the 'canary 100' ask waits until a test passes.
+- 12-25 DUL RETIRED EARLY by lead (agent_may retire_live_edge; LEAD_DISABLE_DUL): 18/40, -$10.51, CLV -1.33c [-2.04,-0.62]. Futility stop, not the
+  written 40-bet verdict; re-arming = user (remove_kill_file).
+- 12-25 LOGGERS FIXED + deployed (backup ~/.claude/quant-sports/backups/2026-12-25-logger-fix): NHL-om-A NaN gap was logged as a NO bet (8 rows
+  voided; 22 valid settled, 9 won, ROI -21.6%, n < 30 = insufficient); snow_markets crashed on the new STL city since 11-21 (SD2 lost
+  12-02..12-24; forward count starts 12-25). First real SD2 rows due after 15:30Z 12-25: CHECK FV is not null. On scratch data its 11 fires
+  were all YES = one bet on a snowier winter, so cluster by season.
+- 12-25 agent gs1_fit launched: overdue state-gas FIT (closed ~12-14) -> notes/state_gas.md.
+- 12-25 Christmas combo terms confirmed (CFTC filing rules12102667947 + the email): NBA and NFL picks can mix, credit goes to the Kalshi account,
+  never expires, one per day, do not sell early, bought before the first game (9 am PT). Program runs to 2027-06-01 on announced days
+  -> repeatable ~+$5-8 each; days are posted on kalshi.com/regulatory/notices >= 24 h ahead (429 to scripts; do not bypass).
+- 12-25 NEEDS USER (policy unknown action): stop 7 loggers of finished tests: esports-pin, lx1, mc1, llm1, llm1-score, nhl-goalie, nfl-fade.
 - 12-25 CANARY BUDGET EXHAUSTED: exp_exec $50 cap (user 11-21) blocks KFG1 since 12-20 (skip_budget, room -0.2287). Raising = user
   (raise_caps). KFG1 forward paper 28 settled: 17 won, +$1.58 on $14.94, mean CLV -0.38c (was +0.25c at 20) -> new canary money
   should go to a test that passes, not to KFG1.

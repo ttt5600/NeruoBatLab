@@ -1,0 +1,9 @@
+forward: 10-30 03:38..12-25 06:56Z, 1911 ticks, 54 op days quoted, 1537 ERCOT vintages
+  dm1    A06 (FROZEN): settled 152 bets / 33 days, win 0.283, avg ask 0.312, units -6.08, ROI -12.39% [-37.0, +10.9] p 0.855; open 7
+  dm1    A10 (FROZEN): settled 165 bets / 31 days, win 0.103, avg ask 0.175, units -13.01, ROI -43.35% [-71.9, -17.3] p 0.999; open 0
+  dm1    B06 (FROZEN): settled 15 bets / 11 days, win 1.000, avg ask 0.860, units +1.99, ROI +15.34% [+4.7, +30.8] p 0.000; open 0
+  dm1    B10 (FROZEN): settled 3 bets / 3 days, win 1.000, avg ask 0.930, units +0.20, ROI +7.01%; open 0
+  latest A06 (descriptive): settled 198 bets / 38 days, win 0.303, avg ask 0.360, units -13.37, ROI -18.23% [-36.1, -2.6] p 0.988; open 5
+  latest A10 (descriptive): settled 162 bets / 32 days, win 0.123, avg ask 0.186, units -11.31, ROI -36.13% [-62.4, -11.6] p 0.997; open 0
+  latest B06 (descriptive): settled 28 bets / 15 days, win 1.000, avg ask 0.882, units +3.13, ROI +12.60% [+5.6, +24.4] p 0.000; open 0
+  latest B10 (descriptive): settled 2 bets / 2 days, win 1.000, avg ask 0.955, units +0.08, ROI +4.38%; open 0

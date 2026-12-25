@@ -165,6 +165,8 @@ def tick():
         pool.append(dict(tip=tip, Tdec=tA, diff=m - L))
         if not np.isfinite(c):
             new.append(clean({**row, "status": "no c"})); continue
+        if not np.isfinite(gap):  # no ladder median: abs(nan) < K is False, so this used to be logged as a "no" bet (8 rows, voided 12-25)
+            new.append(clean({**row, "status": "no L_K"})); continue
         if abs(gap) < K:
             new.append(clean({**row, "status": "skip gap"})); continue
         over = gap > 0
@@ -179,6 +181,8 @@ def tick():
     fin = {event_of(g): g for g in S.itertuples()}
     for k, p in picked.items():
         if p.get("status") != "bet" or k in settled or t_now < ts(p["event_start"]) + 3 * 3600:
+            continue
+        if p.get("L_K") is None:   # void: never a valid bet under the rule (see kind="void" rows)
             continue
         kr, kst = market_result(p["ticker"])
         if kr not in ("yes", "no"):

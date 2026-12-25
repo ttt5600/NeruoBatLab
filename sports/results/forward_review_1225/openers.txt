@@ -1,0 +1,38 @@
+L32 picks 245 settled 242 usable 242
+L32            ALL       n 242 dates  55 | ROI -3.9% [-15.6%,+7.4%] p 0.751 | CLV -0.0103 [-0.2920,+0.2731] p 0.535 | 2026-10-26..2026-12-23
+L32            first 100 n 100 dates  22 | ROI +0.5% [-17.1%,+18.1%] p 0.471 | CLV +0.1750 [-0.2747,+0.5928] p 0.219 | 2026-10-26..2026-11-17
+L32            first 200 n 200 dates  46 | ROI -3.8% [-16.1%,+8.2%] p 0.726 | CLV -0.0500 [-0.3775,+0.2756] p 0.614 | 2026-10-26..2026-12-14
+L32-bc picks 115 settled 113 usable 113
+L32-bc         ALL       n 113 dates  42 | ROI -8.0% [-24.1%,+9.2%] p 0.821 | CLV +0.4336 [+0.0454,+0.8396] p 0.015 | 2026-10-31..2026-12-23
+L32-bc         first 100 n 100 dates  38 | ROI -6.1% [-23.2%,+10.9%] p 0.757 | CLV +0.6200 [+0.2287,+1.0385] p 0.001 | 2026-10-31..2026-12-16
+Q004-NBA       ALL       n 195 dates  44 | ROI -5.4% [-19.9%,+8.9%] p 0.765 | CLV -0.1333 [-0.4290,+0.1410] p 0.817 | 2026-10-30..2026-12-23
+Q004-NBA       first 100 n 100 dates  21 | ROI -0.6% [-19.8%,+16.6%] p 0.516 | CLV -0.0650 [-0.4958,+0.3391] p 0.606 | 2026-10-30..2026-11-20
+L33            ALL       n  86 dates  21 | ROI -0.1% [-18.9%,+17.1%] p 0.539 | CLV +0.0349 [-0.3175,+0.3140] p 0.436 | 2026-11-01..2026-12-24
+Q004-NFL       ALL       n  64 dates  15 | ROI +2.1% [-25.9%,+24.7%] p 0.456 | CLV +0.1562 [-0.3229,+0.4941] p 0.256 | 2026-11-05..2026-12-24
+   unsettled pick_tight: 12 past-date: 0
+L34            ALL       n 503 dates  54 | ROI -0.2% [-10.5%,+9.8%] p 0.519 | CLV +0.0008 [-0.0010,+0.0027] p 0.181 | 2026-10-27..2026-12-22
+L34            first 100 n 100 dates  12 | ROI -16.9% [-37.0%,+2.6%] p 0.957 | CLV -0.0007 [-0.0052,+0.0047] p 0.624 | 2026-10-27..2026-11-07
+Q004-NHL       ALL       n 433 dates  50 | ROI -3.9% [-13.0%,+5.3%] p 0.797 | CLV +0.0018 [-0.0002,+0.0037] p 0.043 | 2026-10-29..2026-12-22
+Q004-NHL       first 100 n 100 dates  15 | ROI -27.5% [-42.0%,-13.0%] p 1.000 | CLV -0.0020 [-0.0063,+0.0020] p 0.840 | 2026-10-29..2026-11-12
+   unsettled pick_tight: 11 past-date: 0
+Q004 POOLED (rule pools the three leagues; CLV units differ: points NBA/NFL, prob NHL -> sign only)
+   n 692 ROI -3.8% [-11.1%,+3.5%] p 0.848; mean CLV sign by league {'nba': -0.1333, 'nfl': 0.1562, 'nhl': 0.0018}
+L32b           ALL       n 122 dates  42 | ROI -1.6% [-18.9%,+14.6%] p 0.579 | CLV +0.3607 [+0.0227,+0.7009] p 0.020 | 2026-10-31..2026-12-23
+L32b           first 100 n 100 dates  36 | ROI -0.1% [-20.1%,+18.6%] p 0.501 | CLV +0.4600 [+0.1250,+0.8073] p 0.005 | 2026-10-31..2026-12-13
+K1             ALL       n  74 dates  29 | ROI -4.9% [-24.8%,+14.6%] p 0.685 | CLV +0.5270 [+0.1462,+0.9036] p 0.005 | 2026-11-13..2026-12-24
+K1             first 60  n  60 dates  24 | ROI +1.3% [-20.2%,+23.0%] p 0.449 | CLV +0.7500 [+0.3100,+1.1964] p 0.001 | 2026-11-13..2026-12-17
+   Kalshi own close mid - (ask+fee): -3.08c [-4.21,-1.95] n 74 (descriptive)
+   bets 76 pending 2 of which event already started: 0
+K-NFL          ALL       n  45 dates  12 | ROI -1.0% [-30.8%,+20.7%] p 0.569 | CLV +0.0444 [-0.6333,+0.4643] p 0.473 | 2026-11-20..2026-12-25
+   Kalshi own close mid - (ask+fee): -4.29c [-5.68,-3.09] n 44 (descriptive)
+   bets 51 pending 6 of which event already started: 0
+K50-NFL        ALL       n  76 dates  18 | ROI +11.9% [-6.9%,+26.6%] p 0.102 | CLV +0.1250 [-0.3200,+0.3735] p 0.251 | 2026-11-15..2026-12-25
+K50-NFL        first 60  n  60 dates  13 | ROI +16.6% [-8.1%,+38.0%] p 0.086 | CLV +0.2417 [-0.2097,+0.5091] p 0.111 | 2026-11-15..2026-12-13
+   Kalshi own close mid - (ask+fee): -3.77c [-5.94,-2.08] n 75 (descriptive)
+   bets 88 pending 12 of which event already started: 0
+K-CFB          ALL       n  31 dates  11 | ROI -26.0% [-47.0%,+18.6%] p 0.906 | CLV +0.8065 [-0.3590,+2.1000] p 0.094 | 2026-11-13..2026-12-06
+   Kalshi own close mid - (ask+fee): -9.21c [-12.90,-2.95] n 31 (descriptive)
+   bets 31 pending 0 of which event already started: 0
+NHL-om-A       ALL       n  11 dates   6 | ROI -50.2% [-80.2%,-8.7%] p 0.992 | CLV +3.3182 [+1.3333,+5.6500] p 0.000 | 2026-11-16..2026-11-24
+   Kalshi own close mid - (ask+fee): +0.12c [-1.74,+2.32] n 11 (descriptive)
+   bets 30 pending 19 of which event already started: 19
