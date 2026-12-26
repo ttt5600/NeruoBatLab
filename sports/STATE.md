@@ -1,11 +1,11 @@
-# fund STATE -- Updated: 2026-12-25T19:15Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
-Next: 12-27 read the demo forecast trial (`cvt_demo_fwd.py settle`; first 20 events settle ~12-27 02Z); check that KXHIGH 12-25 bets settled; then the user's answers below.
+# fund STATE -- Updated: 2026-12-26T10:15Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
+Next: test the one-leg-miss parlays (KXMVECROSSCATEGORY-1MISS, new 12-03, never tested; reuse the combo_seller scripts, prereg first); after 14Z check the 12-25 weather bets; 12-27 02Z read the demo forecast trial; then the user's answers below.
 Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). User 12-25: backtest, then canary, then pilot, fast.
 
 ## Live money (Kalshi; launchd from ~/.claude/quant-kalshi)
-- Main strategy: E4 orig7 weather (maker NO). 223 live weather bets settled, 216 won, +$42.02; orig7 129 / +$47.41 (12-25). Exchange $463.00.
+- Main strategy: E4 orig7 weather (maker NO). 223 live weather bets settled, 216 won, +$42.02; orig7 129 / +$47.41 (12-25). Balance $366.21, 4 open positions (12-26 10:12Z).
 - Also armed, tiny caps (ACT_LIST tier B): L39 monthly rain/snow ($3 an order, $15 a month), TSA counts maker ($1 an order, $8 a week). 4-0 each, +$0.35 total.
-- 12-25 night orders: CHI B39.5 x7, AUS B65.5 x19, DEN B56.5 x19. Settings: bankroll 750, day/open cap $281, order $49.60, 48 ct at >= .97, band
+- Open: 12-25 CHI B39.5 x7, AUS B65.5 x19, DEN B56.5 x19 (settle 12-14Z 12-26); 12-26 NY B50.5 x48, PHIL T51 x48, AUS B77.5 x15 (settle 12-27). Settings: bankroll 750, day/open cap $281, order $49.60, 48 ct at >= .97, band
   caps since 12-18. Revert lines on orig7 P&L: -$15.12 (step3.json), -$50.14 (step3b.json). Daily stop -$37.50, weekly -$75 -> KILL.
 - Off: DUL (retired 12-25), NHL, NFLF, X1, E5 ForecastEx, KFG1 live (experiment cap: $50.23 of $50 spent). Re-arming any = user.
 - Nights are missed when the laptop is offline or asleep (last: 12-24Z). DNS fix for Kalshi: /etc/resolver/kalshi.com.
@@ -30,7 +30,7 @@ Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). Use
 5. Re-lock GOAL.md (hub doctor FAIL): it carries the user's 11-05 and 11-18 amendments. The 11-27 and 12-02 size steps appear to go past its
    "one early step of at most 2x" wording, so settle that in the same review.
 6. No date: canary budget (ask again when a test passes), vault.yaml split windows for forward trials, LX2 hurricane sealed run, NFLF / X1 re-arm,
-   Metaculus bot account.
+   Metaculus bot account (two bugs fixed 12-26 in ad6d6a0, deployed copy updated; still parked, never run live).
 
 ## Rules that bind
 - Sealed windows, live size, caps, deposits, new venues, kill-file removal, logins: user only (`hub verify fund --action X`; unknown = park).
