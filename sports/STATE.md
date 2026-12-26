@@ -1,11 +1,11 @@
-# fund STATE -- Updated: 2026-12-26T12:37Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
-Next: after 14Z check the 12-25 weather bets; 12-27 02Z read the demo forecast trial; then the user's answers below.
+# fund STATE -- Updated: 2026-12-26T14:13Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
+Next: 12-27 after 02Z read the demo forecast trial (`cvt_demo_fwd.py settle`); after 14Z check the 12-26 weather bets; then the user's answers below.
 Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). User 12-25: backtest, then canary, then pilot, fast.
 
 ## Live money (Kalshi; launchd from ~/.claude/quant-kalshi)
-- Main strategy: E4 orig7 weather (maker NO). 223 live weather bets settled, 216 won, +$42.02; orig7 129 / +$47.41 (12-25). Balance $366.21, 4 open positions (12-26 10:12Z).
+- Main strategy: E4 orig7 weather (maker NO). 225 live weather bets settled, 218 won, +$43.92 (12-26 14:12Z; orig7 was 129 / +$47.41 before the last two). Balance $404.21, 2 open positions.
 - Also armed, tiny caps (ACT_LIST tier B): L39 monthly rain/snow ($3 an order, $15 a month), TSA counts maker ($1 an order, $8 a week). 4-0 each, +$0.35 total.
-- Open: 12-25 CHI B39.5 x7, AUS B65.5 x19, DEN B56.5 x19 (settle 12-14Z 12-26); 12-26 NY B50.5 x48, PHIL T51 x48, AUS B77.5 x15 (settle 12-27). Settings: bankroll 750, day/open cap $281, order $49.60, 48 ct at >= .97, band
+- 12-25: AUS B65.5 +$1.14 and DEN B56.5 +$0.76 won; CHI B39.5 never filled. Open 12-26: NY B50.5 x48, AUS B77.5 x15 filled, PHIL T51 x48 resting unfilled (settle 12-27). Settings: bankroll 750, day/open cap $281, order $49.60, 48 ct at >= .97, band
   caps since 12-18. Revert lines on orig7 P&L: -$15.12 (step3.json), -$50.14 (step3b.json). Daily stop -$37.50, weekly -$75 -> KILL.
 - Off: DUL (retired 12-25), NHL, NFLF, X1, E5 ForecastEx, KFG1 live (experiment cap: $50.23 of $50 spent). Re-arming any = user.
 - Nights are missed when the laptop is offline or asleep (last: 12-24Z). DNS fix for Kalshi: /etc/resolver/kalshi.com.
@@ -21,8 +21,8 @@ Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). Use
   resting orders in new series' first 48 h (notes/launch_maker.md). Broad scans must call scripts/reserved.py (two slips on 12-26).
 
 ## Waiting on user
-1. Christmas combo (Kalshi app, user only): 9 am PT version passed; a later one is valid until the earliest game IN the parlay starts (CFTC filing App. A s4).
-   Overs PHI-LAL 209.5, OKC-MIN 209.5, DEN-GSW 221.5, BUF-DEN 41.5, LAR-SEA 28.5: 31% / 41% / 28%, fair payout ~$78 on $25, minimum $65. Outcome unknown: ask.
+1. Christmas combo (Kalshi app, user only): offer ended 12-25; ask whether they placed it. Rule for the next one: valid until the earliest game IN the parlay (CFTC filing App. A s4).
+   Suggested overs were PHI-LAL 209.5, OKC-MIN 209.5, DEN-GSW 221.5, BUF-DEN 41.5, LAR-SEA 28.5.
 2. Cincinnati bet: OFF at 19:12Z 12-25, ask .66-.67 is above the .56 limit (our P .87 [.70,.95] before a haircut; not re-asked at the higher price).
 3. CAL-B1 muni funds, before 12-31: yes to score the sealed Januaries 2022-26 once; then yes/no on $500 (buy 12-31 close, sell 01-08 close;
    rerun scripts/cal_b_current.py after the 12-30 close; provisional NIM, NCA, NMI). Not distinguishable from holding SPY.
