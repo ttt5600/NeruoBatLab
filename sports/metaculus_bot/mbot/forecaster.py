@@ -10,7 +10,7 @@ from . import aggregate as agg
 from . import cdf as cdfm
 from .config import Config
 from .ledger import Ledger, SpendCapExceeded, SpendGuard
-from .llm import BaseLLM, LLMRefusal
+from .llm import BaseLLM, LLMError, LLMRefusal, maybe_billed
 from .metaculus_api import forecast_payload
 from .parsing import ParseError, claims_resolved, parse_binary, parse_multiple_choice, parse_percentiles
 from .prompts import SYSTEM, build_prompt
@@ -110,21 +110,26 @@ class Forecaster:
         llm = self.llms[i % len(self.llms)]
         s = Sample(idx=i, llm=llm.name)
         worst = llm.worst_case_cost(prompt)
-        res.take(worst)                      # raises SpendCapExceeded before any money is spent
+        hold = worst * llm.max_attempts       # a client may send the prompt again after a timeout: reserve every attempt
+        res.take(hold)                       # raises SpendCapExceeded before any money is spent
         try:
             r = llm.complete(prompt, system=SYSTEM)
         except Exception as e:  # noqa: BLE001
-            timeout_like = "timeout" in type(e).__name__.lower()
-            cost = worst if timeout_like else 0.0      # a timed-out call may still be billed: count the worst case
-            res.settle(worst, {"kind": "llm_error", "run_id": run_id, "question_id": q.question_id, "sample": i,
+            if isinstance(e, LLMError):                # the client counted its attempts that may have been billed
+                cost = e.cost_usd + e.maybe_billed * worst
+            else:
+                cost = worst if maybe_billed(e) else 0.0
+            res.settle(hold, {"kind": "llm_error", "run_id": run_id, "question_id": q.question_id, "sample": i,
                                "llm": llm.name, "error": f"{type(e).__name__}: {str(e)[:200]}", "cost_usd": cost,
                                "refusal": isinstance(e, LLMRefusal)})
             s.error, s.cost_usd = f"{type(e).__name__}: {str(e)[:200]}", cost
             return s
-        s.cost_usd, s.tokens_in, s.tokens_out = r.cost_usd, r.input_tokens, r.output_tokens
-        res.settle(worst, {"kind": "llm_call", "run_id": run_id, "question_id": q.question_id, "sample": i,
+        cost = r.cost_usd + r.maybe_billed * worst     # the answer plus earlier attempts that timed out
+        s.cost_usd, s.tokens_in, s.tokens_out = cost, r.input_tokens, r.output_tokens
+        res.settle(hold, {"kind": "llm_call", "run_id": run_id, "question_id": q.question_id, "sample": i,
                            "llm": llm.name, "served_model": r.model, "tokens_in": r.input_tokens,
-                           "tokens_out": r.output_tokens, "cost_usd": r.cost_usd, "stop_reason": r.stop_reason})
+                           "tokens_out": r.output_tokens, "cost_usd": cost, "timed_out_attempts": r.maybe_billed,
+                           "stop_reason": r.stop_reason})
         text = r.text or ""
         s.claims_resolved = claims_resolved(text)
         s.excerpt = text[-700:]

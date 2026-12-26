@@ -99,3 +99,9 @@ bind mid-month; a hard stop then zeroes every remaining question. The bot switch
 ### anthropic SDK 2.x ships on httpx2
 anthropic 2.14.0 imports `httpx2` (site-packages has httpx2 2.16.2, no httpx). Tests or proxies that build an
 `httpx.Client` for it need `httpx2`; a pytest.importorskip("httpx") silently skips the test instead.
+
+## Fixed 2026-12-26, before any live run (bugs found by the compete session; the bot is still parked, no account, nothing spent)
+- **GO after one round.** `decide()` never counted rounds, so one good round with 40 scores gave GO (and a bad one gave KILL). Now `collect()` counts complete rounds (14-day blocks with questions, ended, nothing open)
+  and every verdict is PENDING before two, except the coverage and spend stops. Scores come from the judging window only. The thresholds did not change. After a HOLD, pass `--since` = the start of the next round.
+- **Timeouts booked at $0.** Both clients now count attempts that were sent and then lost, also before a success, and each is booked at the worst case. The spend guard reserves all three attempts, so the cap holds. A paid refusal is booked at its cost.
+- Tests: tests/test_rounds_and_timeouts.py (10 of 12 failed on the old code). Suite passes, also with the real `anthropic` package; 4 parity tests skipped (forecasting-tools not installed). One old test passed only in November 2026 (real clock); fixed.

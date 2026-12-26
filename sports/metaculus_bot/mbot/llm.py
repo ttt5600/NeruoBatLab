@@ -49,7 +49,11 @@ _FALLBACK_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "cla
 
 
 class LLMError(RuntimeError):
-    pass
+    """cost_usd = known cost of a failed call; maybe_billed = attempts that were sent and then lost (timeout, dropped line)."""
+
+    def __init__(self, *args, cost_usd: float = 0.0, maybe_billed: int = 0):
+        super().__init__(*args)
+        self.cost_usd, self.maybe_billed = float(cost_usd), int(maybe_billed)
 
 
 class LLMRefusal(LLMError):
@@ -66,6 +70,24 @@ class LLMResponse:
     cost_usd: float = 0.0
     stop_reason: str | None = None
     extra: dict = field(default_factory=dict)
+    maybe_billed: int = 0                 # earlier attempts of this call that may have been billed (book worst case each)
+
+
+MAX_ATTEMPTS = 3
+_NEVER_SENT = {"ConnectTimeout", "ConnectTimeoutError", "ConnectError", "NewConnectionError", "NameResolutionError"}
+_LOST = {"ConnectionError", "APIConnectionError", "ProtocolError", "RemoteProtocolError", "RemoteDisconnected",
+         "ChunkedEncodingError", "IncompleteRead", "ReadError"}
+
+
+def maybe_billed(e: BaseException) -> bool:
+    """True when the request may have reached the provider before the line went dead, so it may still be charged."""
+    names, todo = set(), [e]
+    while todo and len(names) < 50:
+        x = todo.pop()
+        if isinstance(x, BaseException) and type(x).__name__ not in names:
+            names.add(type(x).__name__)
+            todo += [x.__cause__, x.__context__, getattr(x, "reason", None), *x.args]
+    return not names & _NEVER_SENT and any(n in _LOST or "timeout" in n.lower() for n in names)
 
 
 def openrouter_prices() -> dict[str, tuple[float, float]]:
@@ -106,6 +128,7 @@ def estimate_tokens(text: str) -> int:
 
 class BaseLLM:
     provider = "base"
+    max_attempts = 1                      # how often complete() may send the prompt; the spend guard reserves all of them
 
     def __init__(self, model: str, max_tokens: int = 16000, effort: str | None = "high"):
         self.model = model
@@ -185,6 +208,8 @@ class AnthropicLLM(BaseLLM):
     """Claude through the official `anthropic` Python SDK (optional dependency, imported lazily)."""
     provider = "anthropic"
 
+    max_attempts = MAX_ATTEMPTS
+
     def __init__(self, model: str, api_key: str | None = None, base_url: str | None = None,
                  extra_headers: dict | None = None, max_tokens: int = 16000, effort: str | None = "high",
                  use_fallbacks: bool = True, client=None, provider_label: str = "anthropic"):
@@ -197,7 +222,7 @@ class AnthropicLLM(BaseLLM):
     def _get_client(self):
         if self._client is None:
             import anthropic  # optional dependency: `pip install anthropic`
-            kw = {"max_retries": 2, "timeout": 600.0}
+            kw = {"max_retries": 0, "timeout": 600.0}     # complete() retries itself, so lost attempts are counted
             if self._api_key:
                 kw["api_key"] = self._api_key
             if self._base_url:
@@ -222,23 +247,31 @@ class AnthropicLLM(BaseLLM):
     def complete(self, prompt: str, system: str | None = None) -> LLMResponse:
         client = self._get_client()
         kw = self.request_kwargs(prompt, system)
+        lost = 0
 
         def call(kw):   # streamed (long thinking at high effort can outlast a plain request's timeout)
             api = client.beta.messages if "betas" in kw else client.messages
             with api.stream(**kw) as stream:
                 return stream.get_final_message()
-        try:
-            resp = call(kw)
-        except Exception as e:  # noqa: BLE001 -- downgrade once if the beta/fallback params are refused
-            # 400 = API refused the beta; TypeError = an older SDK without the `fallbacks` kwarg (raised before sending)
-            if "betas" in kw and (getattr(e, "status_code", None) == 400 or isinstance(e, TypeError)):
-                self.use_fallbacks = False
-                kw = self.request_kwargs(prompt, system)
+        attempt = 0
+        while True:
+            try:
                 resp = call(kw)
-            else:
-                raise
-        if getattr(resp, "stop_reason", None) == "refusal":
-            raise LLMRefusal(f"refusal ({getattr(getattr(resp, 'stop_details', None), 'category', None)})")
+                break
+            except Exception as e:  # noqa: BLE001 -- downgrade once if the beta/fallback params are refused
+                status = getattr(e, "status_code", None)
+                # 400 = API refused the beta; TypeError = an older SDK without the `fallbacks` kwarg (raised before sending)
+                if "betas" in kw and (status == 400 or isinstance(e, TypeError)):
+                    self.use_fallbacks = False
+                    kw = self.request_kwargs(prompt, system)
+                    continue
+                lost += maybe_billed(e)
+                attempt += 1
+                transient = status in (408, 409, 429) or (status or 0) >= 500 or (
+                    status is None and any(w in type(e).__name__ for w in ("Timeout", "Connect", "Protocol", "ReadError")))
+                if not transient or attempt >= self.max_attempts:
+                    raise LLMError(f"{type(e).__name__}: {str(e)[:300]}", maybe_billed=lost) from e
+                time.sleep(3 * attempt)
         text = "".join(getattr(b, "text", "") for b in resp.content if getattr(b, "type", "") == "text")
         u = resp.usage
         tin = int(getattr(u, "input_tokens", 0) or 0)
@@ -248,12 +281,16 @@ class AnthropicLLM(BaseLLM):
         served = getattr(resp, "model", None) or self.model
         pin, pout = price_for(self.provider, served)
         cost = (tin * pin + tcache_w * pin * 1.25 + tcache_r * pin * 0.1 + tout * pout) / 1e6
+        if getattr(resp, "stop_reason", None) == "refusal":      # refused, but the tokens are charged
+            raise LLMRefusal(f"refusal ({getattr(getattr(resp, 'stop_details', None), 'category', None)})",
+                             cost_usd=cost, maybe_billed=lost)
         return LLMResponse(text=text, model=served, provider=self.provider, input_tokens=tin + tcache_r + tcache_w,
-                           output_tokens=tout, cost_usd=cost, stop_reason=getattr(resp, "stop_reason", None))
+                           output_tokens=tout, cost_usd=cost, stop_reason=getattr(resp, "stop_reason", None), maybe_billed=lost)
 
 
 class OpenAICompatLLM(BaseLLM):
     """OpenAI-compatible /chat/completions over plain HTTP (OpenRouter, OpenAI, Metaculus proxy)."""
+    max_attempts = MAX_ATTEMPTS
 
     def __init__(self, model: str, api_key: str, base_url: str, provider_label: str = "openrouter",
                  auth_scheme: str = "Bearer", max_tokens: int = 16000, effort: str | None = "high",
@@ -282,12 +319,13 @@ class OpenAICompatLLM(BaseLLM):
     def complete(self, prompt: str, system: str | None = None) -> LLMResponse:
         url = f"{self.base_url}/chat/completions"
         body = self.body(prompt, system)
-        last = None
-        for attempt in range(3):
+        last, lost = None, 0
+        for attempt in range(self.max_attempts):
             try:
                 r = self._post(url, json=body, headers=self._headers, timeout=self.timeout)
             except requests.RequestException as e:
                 last = e
+                lost += maybe_billed(e)
                 time.sleep(2 * (attempt + 1))
                 continue
             if r.status_code == 429 or r.status_code >= 500:
@@ -295,8 +333,11 @@ class OpenAICompatLLM(BaseLLM):
                 time.sleep(3 * (attempt + 1))
                 continue
             if r.status_code >= 400:
-                raise LLMError(f"HTTP {r.status_code}: {r.text[:300]}")
-            j = r.json()
+                raise LLMError(f"HTTP {r.status_code}: {r.text[:300]}", maybe_billed=lost)
+            try:
+                j = r.json()
+            except ValueError as e:                    # a 200 with a broken body was still answered, so count it
+                raise LLMError(f"unreadable answer: {r.text[:200]}", maybe_billed=lost + 1) from e
             choice = (j.get("choices") or [{}])[0]
             text = ((choice.get("message") or {}).get("content")) or ""
             if isinstance(text, list):
@@ -306,11 +347,11 @@ class OpenAICompatLLM(BaseLLM):
             reported = u.get("cost")
             cost = float(reported) if isinstance(reported, (int, float)) else cost_usd(self.provider, self.model, tin, tout)
             if choice.get("finish_reason") in ("content_filter",):
-                raise LLMRefusal("content_filter")
+                raise LLMRefusal("content_filter", cost_usd=cost, maybe_billed=lost)
             return LLMResponse(text=text, model=j.get("model") or self.model, provider=self.provider,
                                input_tokens=tin, output_tokens=tout, cost_usd=cost,
-                               stop_reason=choice.get("finish_reason"))
-        raise LLMError(f"gave up after retries: {last}")
+                               stop_reason=choice.get("finish_reason"), maybe_billed=lost)
+        raise LLMError(f"gave up after retries: {last}", maybe_billed=lost)
 
 
 METACULUS_PROXY_ANTHROPIC = "https://llm-proxy.metaculus.com/proxy/anthropic"

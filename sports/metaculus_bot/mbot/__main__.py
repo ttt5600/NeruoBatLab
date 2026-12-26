@@ -135,7 +135,7 @@ def cmd_evaluate(cfg: Config, args) -> int:
         return 2
     got = ev.collect(MetaculusAPI(cfg.metaculus_token), led, args.tournament or cfg.tournaments, since)
     res = ev.decide(got["eligible"], got["forecast"], got["scores"], ev.monthly_spend(led), cfg.monthly_cap_usd,
-                    previous_verdict=args.previous)
+                    previous_verdict=args.previous, rounds_complete=got["rounds_complete"])
     res["since"] = since.isoformat()
     print(json.dumps(res, indent=1, default=str))
     led.append({"kind": "evaluation", **res})
@@ -151,13 +151,17 @@ def cmd_smoke(cfg: Config, args) -> int:
     rc = 0
     for l in fc.llms:
         try:
-            guard.check(l.worst_case_cost(prompt))
+            worst = l.worst_case_cost(prompt)
+            guard.check(worst * l.max_attempts)
             r = l.complete(prompt)
             guard.record({"kind": "llm_call", "question_id": None, "llm": l.name, "served_model": r.model,
-                          "tokens_in": r.input_tokens, "tokens_out": r.output_tokens, "cost_usd": r.cost_usd, "smoke": True})
+                          "tokens_in": r.input_tokens, "tokens_out": r.output_tokens, "cost_usd": r.cost_usd + r.maybe_billed * worst, "smoke": True})
             print(f"OK   {l.name} -> {r.text.strip()[:60]!r}  ${r.cost_usd:.5f}")
         except Exception as e:  # noqa: BLE001
             rc = 1
+            if isinstance(e, LLMError) and (e.cost_usd or e.maybe_billed):
+                guard.record({"kind": "llm_error", "question_id": None, "llm": l.name, "error": str(e)[:200],
+                              "cost_usd": e.cost_usd + e.maybe_billed * worst, "smoke": True})
             print(f"FAIL {l.name}: {type(e).__name__}: {str(e)[:200]}")
     return rc
 

@@ -16,7 +16,8 @@ def test_dedupe_and_torn_line(tmp_path):
 
 
 def test_spend_cap_from_log_month_scoped(tmp_path):
-    led = Ledger(tmp_path / "f.jsonl")
+    now = lambda: datetime(2026, 11, 20, tzinfo=timezone.utc)  # noqa: E731
+    led = Ledger(tmp_path / "f.jsonl", now_fn=now)             # without this the test only passed in November 2026
     with open(led.path, "w") as f:   # rows from last month do not count
         f.write('{"ts": "2026-10-31T23:59:00+00:00", "kind": "llm_call", "cost_usd": 40.0}\n')
         f.write('{"ts": "2026-11-02T10:00:00+00:00", "kind": "llm_call", "cost_usd": 30.0}\n')

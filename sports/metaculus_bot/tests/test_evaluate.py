@@ -10,14 +10,14 @@ from mbot.ledger import Ledger
 
 def test_rule_zones():
     ok_spend = {"2026-12": 30.0}
-    assert ev.decide(10, 10, [5.0] * 10, ok_spend, 50)["verdict"] == "PENDING"
-    assert ev.decide(60, 58, [6.0] * 45, ok_spend, 50)["verdict"] == "GO"            # 96.7% coverage, mean +6
-    assert ev.decide(60, 58, [2.0] * 45, ok_spend, 50)["verdict"] == "HOLD"           # mean in [0, 5)
-    assert ev.decide(60, 56, [6.0] * 45, ok_spend, 50)["verdict"] == "HOLD"           # coverage 93.3%
-    assert ev.decide(60, 58, [2.0] * 45, ok_spend, 50, previous_verdict="HOLD")["verdict"] == "KILL"
-    assert ev.decide(60, 58, [-1.0] * 45, ok_spend, 50)["verdict"] == "KILL"          # mean < 0
-    assert ev.decide(60, 50, [9.0] * 45, ok_spend, 50)["verdict"] == "KILL"           # coverage 83%
-    assert ev.decide(60, 58, [9.0] * 45, {"2026-12": 50.5}, 50)["verdict"] == "KILL"  # over the cap
+    assert ev.decide(10, 10, [5.0] * 10, ok_spend, 50, rounds_complete=2)["verdict"] == "PENDING"
+    assert ev.decide(60, 58, [6.0] * 45, ok_spend, 50, rounds_complete=2)["verdict"] == "GO"            # 96.7% coverage, mean +6
+    assert ev.decide(60, 58, [2.0] * 45, ok_spend, 50, rounds_complete=2)["verdict"] == "HOLD"           # mean in [0, 5)
+    assert ev.decide(60, 56, [6.0] * 45, ok_spend, 50, rounds_complete=2)["verdict"] == "HOLD"           # coverage 93.3%
+    assert ev.decide(60, 58, [2.0] * 45, ok_spend, 50, previous_verdict="HOLD", rounds_complete=2)["verdict"] == "KILL"
+    assert ev.decide(60, 58, [-1.0] * 45, ok_spend, 50, rounds_complete=2)["verdict"] == "KILL"          # mean < 0
+    assert ev.decide(60, 50, [9.0] * 45, ok_spend, 50, rounds_complete=2)["verdict"] == "KILL"           # coverage 83%
+    assert ev.decide(60, 58, [9.0] * 45, {"2026-12": 50.5}, 50, rounds_complete=2)["verdict"] == "KILL"  # over the cap
     early = ev.decide(5, 2, [9.0], ok_spend, 50)                                      # too few to judge coverage
     assert early["verdict"] == "PENDING"
 
@@ -32,7 +32,7 @@ class FakeAPI:
         self.posts = posts
 
     def list_posts(self, t, statuses="open", page_size=50, max_pages=20, extra=None):
-        assert set(statuses) == {"closed", "resolved"}
+        assert set(statuses) == {"open", "closed", "resolved"}     # open ones tell whether a round is over
         return self.posts
 
 
