@@ -24,3 +24,6 @@ And it is new: the rain product mispriced requests for ~3.5 weeks after launch (
   **LEAD (buyer)** if M3's lower bound > 0 and the markout agrees. **KILL** if none qualifies. The realised result is descriptive only (1.5 days cannot carry it: combo_seller.md, Learnings).
 - **What a lead would NOT show:** that this account can win the flow (needs the authenticated quote feed and the user's OK), or that favourites' mids are fair
   (mids of heavy favourites may be off by a cent; a one-miss parlay multiplies that by the leg count). So a lead goes to a critic and then to a forward shadow log, not to money.
+- **Amendment 2026-12-26T10:24Z, still before any price-versus-fair comparison (seen: row counts, leg types, delays).** Of 372 traded combos so far only 71 have every leg in a different game, so M1-M3
+  would rest on a few dozen bets. Added: 6 more random 90 s windows per hour over the same 35 hours (seed 20261227), fetching only cross-game combos with 2-10 legs. Same rules, trials and bars.
+  Windows overlapping an earlier one are de-duplicated by combo. A window that had not ended when it was pulled is pulled again.

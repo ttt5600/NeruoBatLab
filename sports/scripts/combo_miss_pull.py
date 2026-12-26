@@ -1,6 +1,6 @@
 """One-leg-miss parlays (KXMVECROSSCATEGORY-1MISS): sample traded markets by creation time, with legs and same-minute leg quotes.
 Plan: notes/combo_miss.md. Never requests creation times 2026-12-07 .. 2026-12-24 (reserved window). Results go to <key>.res, apart from prices.
-usage: combo_miss_pull.py            (public GETs through combo_pull.get: throttled, none at 03-06Z or in minutes :00-:09)
+usage: combo_miss_pull.py [extra]    (extra = the amendment: more windows, cross-game combos only)  (public GETs through combo_pull.get: throttled, none at 03-06Z or in minutes :00-:09)
 """
 import datetime as dt
 import json
@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from combo_build import leg_info  # noqa: E402
 from combo_pull import get  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "combo_miss"
@@ -27,6 +28,17 @@ def windows():
     w = [(ts("2026-12-25T00:00") + 3600 * h + 60 * int(rng.integers(10, 58)), 90) for h in range(35)]
     w = [w[i] for i in rng.permutation(len(w))]
     return w + [(ts("2026-12-03T19:00") + 6 * 3600 * i, 6 * 3600) for i in range(13)] + [(ts("2026-12-07T00:00") - 5 * 3600, 5 * 3600)]
+
+
+def extra_windows():
+    rng = np.random.default_rng(20261227)
+    w = [(ts("2026-12-25T00:00") + 3600 * h + int(x), 90) for h in range(35) for x in rng.integers(0, 3510, 6)]
+    return [w[i] for i in rng.permutation(len(w))]
+
+
+def cross_game(m):
+    g = [leg_info(x["event_ticker"])[1] for x in m.get("mve_selected_legs") or []]
+    return 2 <= len(g) <= 10 and None not in g and len(set(g)) == len(g)
 
 
 def listing(t0, dur):
@@ -57,16 +69,19 @@ def quotes(legs, me, lo=None):
     return out
 
 
-def main():
-    raw = OUT / "raw"
+def main(extra=False):
+    raw = OUT / ("raw_extra" if extra else "raw")
     raw.mkdir(parents=True, exist_ok=True)
-    for i, (t0, dur) in enumerate(windows()):
+    for i, (t0, dur) in enumerate(extra_windows() if extra else windows()):
         f = raw / f"{t0}.json"
         if f.exists():
             continue
+        if t0 + dur > dt.datetime.now(UTC).timestamp() - 1200:      # needs its trades and the 15-minute markout
+            print("not over yet, skipped", t0, flush=True)
+            continue
         ms = listing(t0, dur)
         assert all(not ("2026-12-07" <= m["created_time"][:10] <= "2026-12-24") for m in ms)
-        v = [m for m in ms if float(m.get("volume_fp") or 0) > 0]
+        v = [m for m in ms if float(m.get("volume_fp") or 0) > 0 and (not extra or cross_game(m))]
         rows, res = [], {}
         for m in v:
             tr = (get("/markets/trades", {"ticker": m["ticker"], "limit": 1000}) or {}).get("trades", [])
@@ -91,4 +106,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main("extra" in sys.argv)
