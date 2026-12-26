@@ -35,3 +35,5 @@ next /clear; the files below are what survives.
 - Too-good results are bugs until the rows are inspected.
 - Register any new trial in edgelab (`cd sports && ../.venv_quant/bin/python -m edgelab ...`) so the family bar counts it.
 - Write scratch files to sports/results/<agent_topic>/, not the repo root.
+
+- **Reserved windows (12-26):** any scan over many Kalshi series calls `scripts/reserved.py` (`reserved(event_ticker, trade_time)`) before it looks at a price or result, and every prereg that reserves a window adds a line there. Two broad scans read reserved rows on 12-26 because the reservation was only a sentence in a note.

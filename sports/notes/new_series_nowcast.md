@@ -179,3 +179,7 @@ The 12.9 HDD cold bias at KCVG was mostly GEM (-21 at leads 0-6; GFS and ICON ab
 1,902 series were new since 11-16, but only daily and weekly weather series had enough settled events to test (58 series checked, section 1).
 ### Year-end one-offs with a public source are almost all priced
 1,936 sides (504 series) asked .80-.975 with >= 2c left. Of the dozen or so I checked against an official source, only two one-offs survived a critic, and both are small (sections 2 and 8).
+
+## 8. Reserved days partly seen (2026-12-26T12:35Z)
+- notes/launch_maker.md read trades and results of international temperature events 12-23, 12-24 (ILOCK sealed) and 12-25 (ILOCK-F forward), and wind weeks 12-20 and 12-27 (RMAX sealed), as part of a pooled comparison. Shown: pooled taker ROI over all
+  weather series, +2.1% [-6.6, +13.0]. No ILOCK / RMAX rule was applied to them and ILOCK-F's rule was already frozen. If the sealed days are ever scored, say this next to the number. Guard since then: scripts/reserved.py.

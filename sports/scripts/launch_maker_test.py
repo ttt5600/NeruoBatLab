@@ -12,6 +12,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reserved import reserved  # noqa: E402
+
 OUT = Path(__file__).resolve().parents[1] / "results" / "launch_maker"
 P = lambda s: dt.datetime.fromisoformat(s.replace("Z", "+00:00"))  # noqa: E731
 
@@ -32,7 +34,7 @@ def universe():
         if not ms or new[t][0] > "2026-12-05":            # held out: not even listed here
             continue
         o0 = min(P(m["open_time"]) for m in ms)
-        out += [dict(m, series=t, freq=new[t][1], cat=new[t][2], o0=o0) for m in ms if float(m["volume_fp"] or 0) > 0 and m["status"] in ("finalized", "settled")]
+        out += [dict(m, series=t, freq=new[t][1], cat=new[t][2], o0=o0) for m in ms if float(m["volume_fp"] or 0) > 0 and m["status"] in ("finalized", "settled") and not reserved(m["event_ticker"])]
     return out
 
 

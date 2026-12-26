@@ -9,6 +9,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from combo_build import leg_info, leg_prob, sport  # noqa: E402
+from reserved import reserved  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "combo_miss"
 TICK = 0.001
@@ -65,7 +66,7 @@ def load():
             rows.append(d)
     df = pd.DataFrame(rows).drop_duplicates("ticker").reset_index(drop=True)
     df["ts"] = pd.to_datetime(df.ts, format="ISO8601", utc=True)
-    held = df.ts.between("2026-12-07", "2026-12-25", inclusive="left")      # first trade inside the reserved window: drop, count
+    held = pd.Series([bool(reserved(t, x)) for t, x in zip(df.ticker, df.ts)], index=df.index)      # first trade inside the reserved window
     print("dropped, first trade 12-07..12-24:", int(held.sum()))
     df = df[~held].reset_index(drop=True)
     df["created"] = pd.to_datetime(df.created, format="ISO8601", utc=True)
