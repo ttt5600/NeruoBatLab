@@ -1,0 +1,42 @@
+fair1 = enumeration for 2-8 legs
+dropped, first trade 12-07..12-24: 27
+traded combos 2133 taker {'yes': 1958, 'no': 175} class {'X': 1485, 'S': 608, 'O': 40} block 0
+eligible 1707 quoted 0.967 steady 0.65
+
+TRIALS (steady, every leg a different game, 12-25 and 12-26)
+M1 seller, one tick cheaper        n   223 hours  34    +0.38%  95% [+0.12, +0.63]  98.33% [+0.06, +0.67]  median +0.36%
+M2 seller, >= 5 legs               n   192 hours  34    +0.47%  95% [+0.25, +0.67]  98.33% [+0.20, +0.71]  median +0.37%
+M3 buyer after fee                 n   223 hours  34    -9.12%  95% [-10.00, -8.28]  98.33% [-10.20, -8.07]  median -8.54%
+
+MARKOUT, same bets 15 minutes later
+M1 at trade, bets with a markout   n   214 hours  34    +0.38%  95% [+0.11, +0.62]  98.33% [+0.05, +0.67]  median +0.36%
+M1 at +15 min                      n   214 hours  34    +0.63%  95% [+0.07, +1.27]  98.33% [-0.05, +1.45]  median +0.32%
+M2 at trade, bets with a markout   n   184 hours  34    +0.46%  95% [+0.24, +0.66]  98.33% [+0.18, +0.70]  median +0.36%
+M2 at +15 min                      n   184 hours  34    +0.52%  95% [+0.22, +0.81]  98.33% [+0.16, +0.87]  median +0.32%
+M3 at +15 min                      n   214 hours  34    -9.68%  95% [-10.69, -8.77]  98.33% [-10.95, -8.57]  median -8.90%
+
+BY DAY / LEGS / PRICE
+seller 12-25                       n   121 hours  23    +0.20%  95% [-0.16, +0.56]  98.33% [-0.25, +0.64]  median +0.32%
+seller 12-26                       n   102 hours  11    +0.61%  95% [+0.31, +0.86]  98.33% [+0.26, +0.91]  median +0.39%
+seller 3 legs (mean price 0.46)    n    19 hours  10    -0.59%  95% [-2.03, +1.07]  98.33% [-2.32, +1.35]  median -0.06%
+seller 4 legs (mean price 0.53)    n    12 hours   8    +0.60%  95% [+0.09, +1.12]  98.33% [-0.02, +1.20]  median +0.68%
+seller 5 legs (mean price 0.35)    n    41 hours  25    +0.60%  95% [-0.24, +1.33]  98.33% [-0.46, +1.53]  median +0.64%
+seller 6 legs (mean price 0.23)    n    32 hours  19    +0.36%  95% [+0.04, +0.59]  98.33% [-0.05, +0.63]  median +0.41%
+seller 7 legs (mean price 0.17)    n    28 hours  18    +0.62%  95% [+0.26, +1.01]  98.33% [+0.20, +1.11]  median +0.32%
+seller 8 legs (mean price 0.12)    n    40 hours  23    +0.39%  95% [+0.20, +0.59]  98.33% [+0.16, +0.65]  median +0.28%
+seller 9 legs (mean price 0.11)    n    22 hours  12    +0.42%  95% [+0.21, +0.68]  98.33% [+0.16, +0.75]  median +0.25%
+seller 10 legs (mean price 0.06)   n    29 hours  20    +0.39%  95% [+0.22, +0.61]  98.33% [+0.19, +0.67]  median +0.31%
+seller price (0.0, 0.3]            n   159 hours  34    +0.35%  95% [+0.28, +0.43]  98.33% [+0.26, +0.45]  median +0.31%
+seller price (0.3, 0.5]            n    41 hours  18    +0.57%  95% [-0.09, +1.25]  98.33% [-0.22, +1.37]  median +0.90%
+seller price (0.5, 0.7]            n    14 hours  11    +0.05%  95% [-0.66, +0.72]  98.33% [-0.80, +0.88]  median +0.28%
+seller price (0.7, 0.85]           n     6 hours   5    +1.12%  95% [-2.30, +3.27]  98.33% [-2.89, +3.53]  median +0.87%
+seller price (0.85, 0.95]          n     3 hours   3    -0.29%  95% [+nan, +nan]  98.33% [+nan, +nan]  median +2.14%
+markup on price (not a trial)      n   223 hours  34    +4.89%  95% [+3.87, +6.14]  98.33% [+3.66, +6.52]  median +3.70%
+
+NO CLAIM: other groups
+same-game, plain formula           n    98 hours  25    +3.04%  95% [+2.30, +3.97]  98.33% [+2.14, +4.24]  median +2.38%
+other, plain formula               n 0
+cross-game quoted, not steady      n   105 hours  32    +1.62%  95% [+0.93, +2.44]  98.33% [+0.79, +2.67]  median +0.80%
+launch days 12-03..06, cross-game  n   876 hours  42   -24.15%  95% [-31.77, -12.49]  98.33% [-33.23, -9.88]  median -30.45%
+
+size: median contracts 42.18  median premium $ 4.78  median seller collateral $ 30.2

@@ -27,7 +27,7 @@ def windows():
     rng = np.random.default_rng(20261226)
     w = [(ts("2026-12-25T00:00") + 3600 * h + 60 * int(rng.integers(10, 58)), 90) for h in range(35)]
     w = [w[i] for i in rng.permutation(len(w))]
-    return w + [(ts("2026-12-03T19:00") + 6 * 3600 * i, 6 * 3600) for i in range(13)] + [(ts("2026-12-07T00:00") - 5 * 3600, 5 * 3600)]
+    return w + [(ts("2026-12-03T19:00") + 6 * 3600 * i, 6 * 3600) for i in range(12)] + [(ts("2026-12-07T00:00") - 5 * 3600, 5 * 3600)]
 
 
 def extra_windows():

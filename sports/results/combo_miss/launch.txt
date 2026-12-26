@@ -1,0 +1,7 @@
+dropped, first trade 12-07..12-24: 27
+launch days 12-04..12-06: 742 steady cross-game buys, 598 priced like a plain parlay (81%), buyer EV > 0 after fee: 600, median P/fair 0.29, lowest P/fair 0.13
+   first 12-05 08:28Z last 12-06 13:27Z  median price 0.122, plain 0.114, fair 0.484; cost with fee $10,654, model value $40,905
+   settled 598: cost $10,654, paid $24,513; per combo: mean price+fee 0.148, mean fair 0.478, mean payout 0.318
+   by 3 h (n, share priced as plain): {'12-04 21': (10, np.float64(0.0)), '12-05 00': (40, np.float64(0.0)), '12-05 03': (12, np.float64(0.0)), '12-05 06': (3, np.float64(0.33)), '12-05 09': (3, np.float64(1.0)), '12-05 12': (12, np.float64(0.5)), '12-05 15': (141, np.float64(0.89)), '12-05 18': (15, np.float64(0.73)), '12-05 21': (6, np.float64(0.83)), '12-06 00': (8, np.float64(0.0)), '12-06 03': (2, np.float64(0.0)), '12-06 06': (49, np.float64(0.82)), '12-06 09': (370, np.float64(0.99)), '12-06 12': (41, np.float64(1.0)), '12-06 15': (16, np.float64(0.0)), '12-06 18': (5, np.float64(0.0)), '12-06 21': (9, np.float64(0.0))}
+   largest single buys, contracts: [479.0, 479.0, 479.0, 479.0, 479.0] median 73.14
+12-25 and 12-26: 252 steady cross-game buys, 0 priced like a plain parlay (0%), buyer EV > 0 after fee: 6, median P/fair 1.04, lowest P/fair 0.91

@@ -65,6 +65,9 @@ def load():
             rows.append(d)
     df = pd.DataFrame(rows).drop_duplicates("ticker").reset_index(drop=True)
     df["ts"] = pd.to_datetime(df.ts, format="ISO8601", utc=True)
+    held = df.ts.between("2026-12-07", "2026-12-25", inclusive="left")      # first trade inside the reserved window: drop, count
+    print("dropped, first trade 12-07..12-24:", int(held.sum()))
+    df = df[~held].reset_index(drop=True)
     df["created"] = pd.to_datetime(df.created, format="ISO8601", utc=True)
     df["hour"], df["day"] = df.created.dt.floor("h"), df.created.dt.strftime("%m-%d")
     df["steady"] = df.quoted & (df.hi / df.lo - 1 <= .02) & (df.max_spread <= .10)

@@ -6,6 +6,8 @@ requesters made about +23% (notes/rain_cover.md). They DO show up in three publi
   1. the three availability endpoints (no key): which variables, covers and regions can be created
   2. GET /series/<code> for every KXRFQ code named in the docs, plus a few guesses
   3. docs.kalshi.com: KXRFQ codes in the API spec / changelog / weather guide, and guide pages named *_rfqs.md
+  4. (12-26) parlay products: every KXMVE* series in GET /series, and which of them have markets. The one-miss parlay was priced like a
+     plain parlay for about 27 hours after its launch (notes/combo_miss.md); KXMVECROSSCATEGORY-2MISS is listed but has no markets yet.
 A failed fetch is reported and keeps the old value (it never counts as "gone"). First run = baseline, no alert.
 
     cover_watch.py [--state FILE] [--quiet]     exit 0 = every source read, 1 = something could not be read (launchd retries hourly)
@@ -80,6 +82,15 @@ def collect(old: dict) -> tuple[dict, list[str]]:
             live.append(c)
     if not any(b.startswith("markets ") for b in bad):
         cur["codes with markets"] = live
+    sl = (kget("/series", {}) or {}).get("series")
+    mve = sorted({x["ticker"] for x in sl or [] if x["ticker"].startswith("KXMVE")})
+    if not mve:                                                   # there are always some: an empty answer is a failed read
+        return cur, bad + ["series list"]
+    cur["parlay products"] = mve
+    got = {c: (kget("/markets", {"series_ticker": c, "limit": 1}) or {}).get("markets") for c in mve}
+    bad += [f"parlay markets {c}" for c, m in got.items() if m is None]
+    if None not in got.values():                                  # once traded, stays listed: old markets drop out of the feed
+        cur["parlay products with markets"] = sorted({c for c, m in got.items() if m} | set(old.get("parlay products with markets", [])))
     return cur, bad
 
 
@@ -114,7 +125,7 @@ def main() -> int:
             g.write(json.dumps({"ts": ts, "changes": ch}) + "\n")
         if not a.quiet and any("NEW" in c for c in ch):
             from om_fetch import notify
-            notify("Kalshi on-request markets changed", "; ".join(c for c in ch if "NEW" in c)[:200])
+            notify("Kalshi: new product or new cover", "; ".join(c for c in ch if "NEW" in c)[:200])
     tmp = f.with_suffix(".tmp")
     tmp.write_text(json.dumps({**old, **cur}, indent=1))
     tmp.replace(f)
