@@ -1,5 +1,5 @@
-# fund STATE -- Updated: 2026-12-26T10:15Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
-Next: test the one-leg-miss parlays (KXMVECROSSCATEGORY-1MISS, new 12-03, never tested; reuse the combo_seller scripts, prereg first); after 14Z check the 12-25 weather bets; 12-27 02Z read the demo forecast trial; then the user's answers below.
+# fund STATE -- Updated: 2026-12-26T11:40Z (older log: notes/STATE_HISTORY_2026-11-21_to_12-25.md)
+Next: score launch_maker (notes/launch_maker.md; `launch_maker_test.py pull` resumes, then `score`; held-out launches only if dev passes); after 14Z check the 12-25 weather bets; 12-27 02Z read the demo forecast trial; then the user's answers below.
 Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). User 12-25: backtest, then canary, then pilot, fast.
 
 ## Live money (Kalshi; launchd from ~/.claude/quant-kalshi)
@@ -13,12 +13,12 @@ Goal: double a $1-2k unlevered bankroll in 12 months, proven live (GOAL.md). Use
 ## Tests in progress (each rule: notes/forward_review_2026-12-25.md, FUND_BOOK.md 3b)
 - COVER-T: Kalshi custom temperature markets are documented but not launched; they settle on NOAA HRRR. The rain sibling overpaid requesters for
   ~3.5 weeks after launch. cover_watch.py (daily, series-watch job) alerts on launch; also watches flight covers. Forecaster frozen 12-25; launch-day
-  steps: notes/cover_markets.md "Launch day". Demo trial logs daily (series-watch job).
+  steps: notes/cover_markets.md "Launch day". Since 12-26 it also alerts on new parlay types (steps: notes/combo_miss.md). Demo trial logs daily (series-watch job).
 - Due next: L33 ~Jan 1-4, K50-NFL ~Jan 3 (76/100 on 12-25), K1 ~Jan 8, FXR1 01-15. Slower: L32b, E4-0600, E4C, E4P-C, Q017, L39, KFG1 paper 28/100.
 - ILOCK-F (international daily temperatures) paper logger live since 12-25, hourly :12; kill check at 40 bets, score at 90.
 - Snow logger confirmed 12-25 15:56Z: 23 rows, 17 with a fair value. ILOCK-F: 288 rows, 7 picks.
 - Dead 12-25: F1, Q014-D, ESP1, L32, NBA early form, Q004, L37, EV1/EV2, GS1 state gas, RMAX, TLT month-end, dividend payday, Kalshi perps,
-  selling parlays, custom rain markets (easy money ended ~12-15).
+  selling parlays, custom rain markets (easy money ended ~12-15). Dead 12-26: one-leg-miss parlays (mispriced only ~27 h after launch, 12-05/06).
 
 ## Waiting on user
 1. Christmas combo (Kalshi app, user only): 9 am PT version passed; a later one is valid until the earliest game IN the parlay starts (CFTC filing App. A s4).
